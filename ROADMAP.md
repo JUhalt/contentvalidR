@@ -1063,7 +1063,9 @@ CRAN submission follows it.
       one form for `benchmark_set` in the two workflows (each help page now
       says which form it holds), one separator for tied competitors, and,
       jointly with nomologR, which columns the shared table printer drops
-      first on a narrow console.
+      first on a narrow console. They are recorded in
+      [#111](https://github.com/JUhalt/contentvalidR/issues/111), under
+      Future research.
 - [x] Require R 4.5.0 or later (`Depends: R (>= 4.5.0)`, up from 4.0.0), the
       minimum the maintainer set on 2026-12-20 for all of their packages, and
       add an R 4.5.0 job to the checks on GitHub Actions
@@ -1114,6 +1116,13 @@ is parked and what would move it into a release.
       each shortcoming with page references.
 - [ ] **rWG within-group agreement** (James, Demaree & Wolf, 1984). Designed for
       aggregating group ratings; no content-validity application was verified.
+- [ ] **Three forms left as they were in 1.0.1**
+      ([#111](https://github.com/JUhalt/contentvalidR/issues/111)): one form
+      for `benchmark_set` in the two workflows, one separator for tied
+      competitors, and, jointly with nomologR, which columns the shared table
+      printer drops first on a narrow console. Each changes a documented
+      value, so each waits for a decision on its form and then follows the
+      deprecation cycle in `?contentvalidR`.
 - [ ] Interactive teaching applications, a methodological package paper, and
       research on whether guided output improves applied decisions. These are
       not methods questions and are scoped separately.
