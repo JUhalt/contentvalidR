@@ -42,6 +42,10 @@ the output can be read without first consulting the source papers.
 
 ## Installation
 
+From version 1.0.1, contentvalidR requires R 4.5.0 or later. On an older
+R, install 1.0.0 from GitHub with
+`remotes::install_github("JUhalt/contentvalidR@v1.0.0")`.
+
 Install from CRAN:
 
 ``` r

@@ -201,9 +201,10 @@ neither should be matched on.
 
 \section{Versions of R}{
 
-The current R release and the one before it are supported and tested, along
-with R-devel. Support for an older R is dropped only when it prevents a
-correct implementation, and the release notes say so.
+contentvalidR requires R 4.5.0 or later and does not install on an older
+R. On GitHub Actions, R 4.5.0, the current R release, the one before it and
+R-devel are tested. The minimum is raised only in a release whose notes say
+so.
 }
 
 \seealso{
