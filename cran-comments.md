@@ -3,8 +3,8 @@
 This is an update of contentvalidR from 0.4.0, on CRAN since 2026-09-28, to
 1.0.1. The versions in between, 0.5.0 through 1.0.0, were released on GitHub
 and R-universe only. 1.0.1 is the stable 1.0.0 with APA's table forms in
-`content_report()` and the fixes from a last review before this submission;
-NEWS.md lists both.
+`content_report()`, the fixes from a last review before this submission, and
+R 4.5.0 as the minimum version of R; NEWS.md lists each.
 
 * One exported function is removed: `agreement_summary()`. It was deprecated
   in 0.9.0, with a warning naming its replacement, `panel_agreement()`. That
@@ -42,6 +42,9 @@ NEWS.md lists both.
   or parallel analysis inside `withr::with_seed()`, which leaves the
   session's random stream as it was; the package does not write to the
   global environment.
+* The package now depends on R (>= 4.5.0), up from R (>= 4.0.0) in 0.4.0.
+  No code needed a newer R; R 4.5.0 is now the minimum for every R package
+  by the same maintainer, and a job on GitHub Actions checks it.
 
 ## Test environments
 
@@ -49,8 +52,8 @@ NEWS.md lists both.
   tarball, with the incoming checks run remotely
 * win-builder: R-devel and R-release
 * GitHub Actions: Windows, macOS and Ubuntu with R release; Ubuntu with R
-  oldrel-1 and R devel; Ubuntu R devel with `--as-cran`, configured to fail on
-  any NOTE
+  oldrel-1, R 4.5.0 (the minimum in Depends) and R devel; Ubuntu R devel with
+  `--as-cran`, configured to fail on any NOTE
 * R-universe: Linux, macOS and Windows binaries with R release and devel, and
   oldrel on macOS and Windows
 

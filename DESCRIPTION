@@ -37,7 +37,7 @@ License: GPL-3
 Encoding: UTF-8
 Language: en-US
 Roxygen: list(markdown = TRUE)
-Depends: R (>= 4.0.0)
+Depends: R (>= 4.5.0)
 Imports:
     stats,
     withr (>= 2.5.0)

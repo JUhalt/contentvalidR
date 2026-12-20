@@ -3,8 +3,21 @@
 The update that goes to CRAN, which has 0.4.0; it is released on GitHub and
 R-universe first. Read it with the 1.0.0 notes below, which list every
 change since 0.10.1. 1.0.1 adds the table forms of APA style and the fixes
-from a last review before the CRAN submission. No computed value changes,
-and the handoff is unchanged.
+from a last review before the CRAN submission, and it requires R 4.5.0 or
+later. No computed value changes, and the handoff is unchanged.
+
+## A newer version of R
+
+* contentvalidR now requires R 4.5.0 or later; 1.0.0 required R 4.0.0 or
+  later ([#109](https://github.com/JUhalt/contentvalidR/issues/109)). No
+  code needed the change: R 4.5.0 is now the minimum for every R package by
+  the same maintainer. On an older R,
+  `remotes::install_github("JUhalt/contentvalidR@v1.0.0")` installs 1.0.0
+  from GitHub. The checks on GitHub Actions add R 4.5.0 to
+  the current R release, the one before it and R-devel, and the "Versions
+  of R" section of `?contentvalidR` now states the requirement instead of
+  saying that an older R is dropped only when it prevents a correct
+  implementation.
 
 ## APA table forms
 

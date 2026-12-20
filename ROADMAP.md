@@ -1064,6 +1064,10 @@ CRAN submission follows it.
       says which form it holds), one separator for tied competitors, and,
       jointly with nomologR, which columns the shared table printer drops
       first on a narrow console.
+- [x] Require R 4.5.0 or later (`Depends: R (>= 4.5.0)`, up from 4.0.0), the
+      minimum the maintainer set on 2026-12-20 for all of their packages, and
+      add an R 4.5.0 job to the checks on GitHub Actions
+      ([#109](https://github.com/JUhalt/contentvalidR/issues/109)).
 - [ ] Submit 1.0.1 to CRAN once its checks are clean, and update the README
       and `tools/cran-release-date` when CRAN accepts it
       ([#107](https://github.com/JUhalt/contentvalidR/issues/107)).
