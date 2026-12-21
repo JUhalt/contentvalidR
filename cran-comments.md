@@ -48,9 +48,9 @@ R 4.5.0 as the minimum version of R; NEWS.md lists each.
 
 ## Test environments
 
-* Local: Windows 11, R 4.6.1, `R CMD check --as-cran` on the built source
+* Local: Windows 11, R 4.6.2, `R CMD check --as-cran` on the built source
   tarball, with the incoming checks run remotely
-* win-builder: R-devel and R-release
+* win-builder: R-devel (2026-12-18 r91115) and R-release (R 4.6.2)
 * GitHub Actions: Windows, macOS and Ubuntu with R release; Ubuntu with R
   oldrel-1, R 4.5.0 (the minimum in Depends) and R devel; Ubuntu R devel with
   `--as-cran`, configured to fail on any NOTE
