@@ -50,7 +50,7 @@
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>contentvalidR development roadmap</h1>
-      <small class="dont-index">Source: <a href="https://github.com/JUhalt/contentvalidR/blob/v1.0.2/ROADMAP.md" class="external-link"><code>ROADMAP.md</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/JUhalt/contentvalidR/blob/master/ROADMAP.md" class="external-link"><code>ROADMAP.md</code></a></small>
     </div>
 
 <div id="contentvalidr-development-roadmap" class="section level1">
@@ -317,7 +317,7 @@
 </div>
 <div class="section level2">
 <h2 id="v040---handoff-to-empirical-validation">v0.4.0 - Handoff to empirical validation<a class="anchor" aria-label="anchor" href="#v040---handoff-to-empirical-validation"></a></h2>
-<p><strong>Status:</strong> Released (0.4.0 on 2026-09-16; submitted to CRAN the same day) <strong>Milestone:</strong> <a href="https://github.com/JUhalt/contentvalidR/milestone/4" class="external-link">v0.4.0</a> <strong>Version:</strong> <code>0.4.0</code></p>
+<p><strong>Status:</strong> Released (0.4.0 on 2026-09-16; on CRAN since 2026-09-28) <strong>Milestone:</strong> <a href="https://github.com/JUhalt/contentvalidR/milestone/4" class="external-link">v0.4.0</a> <strong>Version:</strong> <code>0.4.0</code></p>
 <div class="section level3">
 <h3 id="handoff-to-nomologr">Handoff to nomologR<a class="anchor" aria-label="anchor" href="#handoff-to-nomologr"></a></h3>
 <p>Tracking: <a href="https://github.com/JUhalt/contentvalidR/issues/27" class="external-link">#27</a>, with the downstream companion in <a href="https://github.com/JUhalt/nomologR/issues/46" class="external-link">JUhalt/nomologR#46</a>, which holds the agreed exchange schema.</p>
@@ -496,7 +496,7 @@ Release-candidate day came early, on 2026-11-21. Because 1.0.0 followed the cand
 <div class="section level2">
 <h2 id="v101---apa-number-forms-and-the-cran-update">v1.0.1 - APA number forms and the CRAN update<a class="anchor" aria-label="anchor" href="#v101---apa-number-forms-and-the-cran-update"></a></h2>
 <p><strong>Status:</strong> Released (1.0.1 on 2026-12-21, on GitHub and R-universe) <strong>Version:</strong> <code>1.0.1</code> <strong>Milestone:</strong> <a href="https://github.com/JUhalt/contentvalidR/milestone/9" class="external-link">v1.0.1</a></p>
-<p>The release that goes to CRAN as the update from 0.4.0, on GitHub and R-universe first, as the maintainer decided on 2026-10-09. nomologR’s first CRAN submission follows it.</p>
+<p>Planned as the CRAN update from 0.4.0, on GitHub and R-universe first, as the maintainer decided on 2026-10-09. 1.0.2 was submitted in its place, and nomologR’s first CRAN submission follows that one.</p>
 <ul class="task-list"><li>
 <label><input type="checkbox" checked>Print numbers in the forms of APA style, as the maintainer decided on 2026-11-22 for both packages. In October both had kept three forms for 1.0 (nomologR’s audit items apa-7, apa-12, and apa-13), and nomologR’s review before CRAN reopened them. Agreed with nomologR, which follows the same rules:</label>
 <ul class="task-list"><li><label><input type="checkbox" checked>no leading zero for any statistic that cannot exceed 1 (the console already followed it; one fallback table and one help page did not);</label></li>
@@ -509,14 +509,15 @@ Release-candidate day came early, on 2026-11-21. Because 1.0.0 followed the cand
 </ul><hr></div>
 <div class="section level2">
 <h2 id="v102---fixes-found-after-101">v1.0.2 - Fixes found after 1.0.1<a class="anchor" aria-label="anchor" href="#v102---fixes-found-after-101"></a></h2>
-<p><strong>Status:</strong> Released (1.0.2 on 2026-12-21, on GitHub, from which R-universe builds it); the CRAN submission is open <strong>Version:</strong> <code>1.0.2</code> <strong>Milestone:</strong> <a href="https://github.com/JUhalt/contentvalidR/milestone/10" class="external-link">v1.0.2</a></p>
+<p><strong>Status:</strong> Released (1.0.2 on 2026-12-21, on GitHub and R-universe); submitted to CRAN the same day and waiting for its decision <strong>Version:</strong> <code>1.0.2</code> <strong>Milestone:</strong> <a href="https://github.com/JUhalt/contentvalidR/milestone/10" class="external-link">v1.0.2</a></p>
 <p>After 1.0.1 was tagged, the indices, tests, and power functions were checked against independent calculations on random data, and every workflow was run on shuffled rows and awkward labels. No wrong statistic was found beyond a rounding error in the last place. Four small faults were:</p>
 <ul class="task-list"><li><label><input type="checkbox" checked>Store a modified kappa of exactly 0 for 1 relevant rating of 4 on every R (<a href="https://github.com/JUhalt/contentvalidR/issues/113" class="external-link">#113</a>).</label></li>
 <li><label><input type="checkbox" checked>List tied competitors alphabetically in every workflow, whatever the order of the rows (<a href="https://github.com/JUhalt/contentvalidR/issues/117" class="external-link">#117</a>).</label></li>
 <li><label><input type="checkbox" checked>Show a label as it was given in Markdown reports (<a href="https://github.com/JUhalt/contentvalidR/issues/119" class="external-link">#119</a>).</label></li>
 <li><label><input type="checkbox" checked>Keep item names as given in the note of the APA table (<a href="https://github.com/JUhalt/contentvalidR/issues/121" class="external-link">#121</a>).</label></li>
 <li><label><input type="checkbox" checked>Release 1.0.2 on GitHub. The maintainer decided on 2026-12-21 to release it.</label></li>
-<li><label><input type="checkbox">Submit 1.0.2 to CRAN, and update the README and <code>tools/cran-release-date</code> when CRAN accepts it (<a href="https://github.com/JUhalt/contentvalidR/issues/107" class="external-link">#107</a>).</label></li>
+<li><label><input type="checkbox" checked>Submit 1.0.2 to CRAN (2026-12-21).</label></li>
+<li><label><input type="checkbox">Update the README and <code>tools/cran-release-date</code> when CRAN accepts it (<a href="https://github.com/JUhalt/contentvalidR/issues/107" class="external-link">#107</a>).</label></li>
 </ul><hr></div>
 <div class="section level2">
 <h2 id="future-research">Future research<a class="anchor" aria-label="anchor" href="#future-research"></a></h2>

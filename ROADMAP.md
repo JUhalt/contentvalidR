@@ -636,8 +636,8 @@ replaces them with full URLs.
 
 ## v0.4.0 - Handoff to empirical validation
 
-**Status:** Released (0.4.0 on 2026-09-16; submitted to CRAN the same
-day) **Milestone:**
+**Status:** Released (0.4.0 on 2026-09-16; on CRAN since 2026-09-28)
+**Milestone:**
 [v0.4.0](https://github.com/JUhalt/contentvalidR/milestone/4)
 **Version:** `0.4.0`
 
@@ -1315,9 +1315,9 @@ decision rule counts.
 **Version:** `1.0.1` **Milestone:**
 [v1.0.1](https://github.com/JUhalt/contentvalidR/milestone/9)
 
-The release that goes to CRAN as the update from 0.4.0, on GitHub and
-R-universe first, as the maintainer decided on 2026-10-09. nomologR’s
-first CRAN submission follows it.
+Planned as the CRAN update from 0.4.0, on GitHub and R-universe first,
+as the maintainer decided on 2026-10-09. 1.0.2 was submitted in its
+place, and nomologR’s first CRAN submission follows that one.
 
 Print numbers in the forms of APA style, as the maintainer decided on
 2026-11-22 for both packages. In October both had kept three forms for
@@ -1364,9 +1364,9 @@ clean. 1.0.2 is submitted in its place (see v1.0.2 below).
 
 ## v1.0.2 - Fixes found after 1.0.1
 
-**Status:** Released (1.0.2 on 2026-12-21, on GitHub, from which
-R-universe builds it); the CRAN submission is open **Version:** `1.0.2`
-**Milestone:**
+**Status:** Released (1.0.2 on 2026-12-21, on GitHub and R-universe);
+submitted to CRAN the same day and waiting for its decision **Version:**
+`1.0.2` **Milestone:**
 [v1.0.2](https://github.com/JUhalt/contentvalidR/milestone/10)
 
 After 1.0.1 was tagged, the indices, tests, and power functions were
@@ -1391,8 +1391,9 @@ Keep item names as given in the note of the APA table
 Release 1.0.2 on GitHub. The maintainer decided on 2026-12-21 to release
 it.
 
-Submit 1.0.2 to CRAN, and update the README and
-`tools/cran-release-date` when CRAN accepts it
+Submit 1.0.2 to CRAN (2026-12-21).
+
+Update the README and `tools/cran-release-date` when CRAN accepts it
 ([\#107](https://github.com/JUhalt/contentvalidR/issues/107)).
 
 ------------------------------------------------------------------------
