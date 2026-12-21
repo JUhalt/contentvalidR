@@ -31,6 +31,15 @@
 
 .md_escape <- function(x) gsub("|", "\\|", as.character(x), fixed = TRUE)
 
+# A label is shown as it was given: Markdown would read "*star*" as italics and
+# drop "<b>". Only characters that would act are escaped, so "under_score" and
+# "<.001" stay as they are. This runs before the package adds its own markup.
+.md_literal <- function(x) {
+  x <- gsub("([\\\\`*$~^])", "\\\\\\1", x, perl = TRUE)
+  x <- gsub("<(?=[A-Za-z/!?])", "\\\\<", x, perl = TRUE)
+  gsub("(?<![[:alnum:]])_|_(?![[:alnum:]])", "\\\\_", x, perl = TRUE)
+}
+
 # APA sets statistical symbols in italics. Markdown can, so the symbols that
 # stand alone in a heading or the note (p, F, V, n, N) are italicized there;
 # the console and the names on the object stay plain.
@@ -841,6 +850,7 @@ content_report <- function(x,
       names(md) <- .md_symbols(.sentence_case(names(md)))
       # APA marks a value that could not be computed with an em dash.
       md[] <- lapply(md, function(v) {
+        if (is.character(v)) v <- .md_literal(v)
         v <- sub("^F[(]", "*F*(", v)
         ifelse(v == .missing_mark, "\u2014", v)
       })
