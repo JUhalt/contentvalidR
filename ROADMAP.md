@@ -1442,8 +1442,12 @@ The Jeffreys interval as an option for Psa and I-CVI (Brown et al.,
 The posterior probability behind a CVR (Baghestani et al., 2019), once
 the paper has been read in full.
 
-Decide the parts without a published basis: a posterior probability for
-Psa or I-CVI, and a Dirichlet-multinomial model for item sorts.
+The same probability for Psa above .5, a package extension the
+maintainer approved on 2026-12-21. It waits for the same reading.
+
+Decide the parts without a published basis (2026-12-21): no probability
+for I-CVI above .78, and the Dirichlet-multinomial model for item sorts
+moves to Future research.
 
 ------------------------------------------------------------------------
 
@@ -1501,6 +1505,13 @@ verified.
 ([\#115](https://github.com/JUhalt/contentvalidR/issues/115)). For CVR
 and item sorts, the count beside the fewest needed already says which
 items one judge could change, and no published basis is known.
+
+**A Dirichlet-multinomial model for item sorts**
+([\#127](https://github.com/JUhalt/contentvalidR/issues/127)). It could
+give an interval for Csv, or the probability that the target is the
+construct chosen most. No published basis was found, and a symmetric
+prior pulls the target’s share toward one over the number of constructs
+offered.
 
 **Which columns a narrow console drops first**
 ([\#111](https://github.com/JUhalt/contentvalidR/issues/111)): one
