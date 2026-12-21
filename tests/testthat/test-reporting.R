@@ -170,6 +170,24 @@ test_that("markdown escapes pipe characters in cell values", {
   expect_match(lines[3], "x\\\\|y")
 })
 
+test_that("markdown shows a label as it was given (#119)", {
+  labels <- c("*star*", "_edge_", "<b>tag</b>", "$x$", "`tick`", "back\\slash",
+              "a|b", "H~2~O^2^", "under_score_x", "Plain 1")
+  d <- expand.grid(rater = paste0("r", 1:8), item = labels,
+                   stringsAsFactors = FALSE)
+  d$target_construct <- d$assigned_construct <- "A"
+  md <- as.vector(unclass(content_report(sort_validity(d), format = "markdown")))
+  shown <- c("\\*star\\*", "\\_edge\\_", "\\<b>tag\\</b>", "\\$x\\$",
+             "\\`tick\\`", "back\\\\slash", "a\\|b", "H\\~2\\~O\\^2\\^",
+             "under_score_x", "Plain 1")
+  for (label in shown) {
+    expect_true(any(startsWith(md, paste0("| ", label, " | "))), info = label)
+  }
+  # The package's own markup and its p cells are left alone.
+  expect_match(md[1], "| *p* |", fixed = TRUE)
+  expect_true(any(grepl("| .004 |", md, fixed = TRUE)))
+  expect_identical(contentvalidR:::.md_literal("<.001"), "<.001")
+})
 test_that("content_report works for every flagship workflow", {
   domain <- domain_validity(
     data.frame(item = paste0("I", 1:4), cell = c("A", "A", "B", "B"),
