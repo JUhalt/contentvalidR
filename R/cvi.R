@@ -1,3 +1,18 @@
+# Chance agreement of the modified kappa (Polit et al., 2007): the probability
+# that exactly A of N experts rate an item relevant when each does so with
+# probability .5. dbinom() can be one unit in the last place off (seen on
+# R 4.5.0 for 1 of 4, where it gave a kappa of -7e-17 for an exact 0). Up to 50
+# experts choose(N, A) and 2^N are both exact, so their quotient is as close as
+# a double can be; larger panels keep dbinom().
+.chance_agreement <- function(A, N) {
+  out <- rep(NA_real_, length(N))
+  small <- N > 0 & N <= 50
+  large <- N > 50
+  out[small] <- choose(N[small], A[small]) / 2^N[small]
+  out[large] <- stats::dbinom(A[large], size = N[large], prob = 0.5)
+  out
+}
+
 #' Content Validity Index (CVI)
 #'
 #' @description
@@ -121,7 +136,7 @@ cvi <- function(binary,
   N <- if (isTRUE(na.rm)) colSums(!is.na(X)) else rep.int(nrow(X), ncol(X))
   A <- colSums(X, na.rm = isTRUE(na.rm))
   I_CVI <- ifelse(N > 0, A / N, NA_real_)
-  Pc <- ifelse(N > 0, stats::dbinom(A, size = N, prob = 0.5), NA_real_)
+  Pc <- .chance_agreement(A, N)
   kappa_mod <- (I_CVI - Pc) / (1 - Pc)
   kappa_mod[!is.finite(kappa_mod)] <- NA_real_
   interval <- .proportion_ci(A, N, method = ci, alpha = alpha)
