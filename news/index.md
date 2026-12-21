@@ -1,6 +1,12 @@
 # Changelog
 
-## contentvalidR (development version)
+## contentvalidR 1.0.2
+
+The update that goes to CRAN, which has 0.4.0; it is released on GitHub
+and R-universe first. It is 1.0.1 with four small faults fixed. No
+decision changes, and no statistic changes by more than rounding error.
+Read it with the 1.0.1 and 1.0.0 notes below, which list every change
+since 0.10.1.
 
 ### Bug fixes
 
@@ -40,12 +46,11 @@
 
 ## contentvalidR 1.0.1
 
-The update that goes to CRAN, which has 0.4.0; it is released on GitHub
-and R-universe first. Read it with the 1.0.0 notes below, which list
-every change since 0.10.1. 1.0.1 adds the table forms of APA style and
-the fixes from a last review before the CRAN submission, and it requires
-R 4.5.0 or later. No computed value changes, and the handoff is
-unchanged.
+Released on GitHub and R-universe. Read it with the 1.0.0 notes below,
+which list every change since 0.10.1. 1.0.1 adds the table forms of APA
+style and the fixes from a last review before the CRAN submission, and
+it requires R 4.5.0 or later. No computed value changes, and the handoff
+is unchanged.
 
 ### A newer version of R
 

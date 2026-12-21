@@ -1137,7 +1137,7 @@ reworded to match. contentvalidR 0.4.0 was accepted and published on
 closed). CRAN returned nomologR 0.3.0 on 2026-10-08 with two requests
 (no default paths for written files, no changes to the global
 environment), and both packages met them before 1.0.0. The CRAN
-submissions follow 1.0.0, starting with contentvalidR 1.0.1 (see v1.0.1
+submissions follow 1.0.0, starting with contentvalidR 1.0.2 (see v1.0.2
 below).
 
 both public APIs are stable, under a written deprecation policy, as far
@@ -1311,9 +1311,8 @@ decision rule counts.
 
 ## v1.0.1 - APA number forms and the CRAN update
 
-**Status:** Released (1.0.1 on 2026-12-21, on GitHub, from which
-R-universe builds it); the CRAN submission is open **Version:** `1.0.1`
-**Milestone:**
+**Status:** Released (1.0.1 on 2026-12-21, on GitHub and R-universe)
+**Version:** `1.0.1` **Milestone:**
 [v1.0.1](https://github.com/JUhalt/contentvalidR/milestone/9)
 
 The release that goes to CRAN as the update from 0.4.0, on GitHub and
@@ -1358,15 +1357,16 @@ minimum the maintainer set on 2026-12-20 for all of their packages, and
 add an R 4.5.0 job to the checks on GitHub Actions
 ([\#109](https://github.com/JUhalt/contentvalidR/issues/109)).
 
-Submit 1.0.1 to CRAN once its checks are clean, and update the README
-and `tools/cran-release-date` when CRAN accepts it
-([\#107](https://github.com/JUhalt/contentvalidR/issues/107)).
+Prepare the CRAN submission: the release gate and win-builder were
+clean. 1.0.2 is submitted in its place (see v1.0.2 below).
 
 ------------------------------------------------------------------------
 
 ## v1.0.2 - Fixes found after 1.0.1
 
-**Status:** In progress **Milestone:**
+**Status:** Released (1.0.2 on 2026-12-21, on GitHub, from which
+R-universe builds it); the CRAN submission is open **Version:** `1.0.2`
+**Milestone:**
 [v1.0.2](https://github.com/JUhalt/contentvalidR/milestone/10)
 
 After 1.0.1 was tagged, the indices, tests, and power functions were
@@ -1388,8 +1388,12 @@ Show a label as it was given in Markdown reports
 Keep item names as given in the note of the APA table
 ([\#121](https://github.com/JUhalt/contentvalidR/issues/121)).
 
-Release 1.0.2. The maintainer decides when, and whether 1.0.1 or 1.0.2
-is the version submitted to CRAN.
+Release 1.0.2 on GitHub. The maintainer decided on 2026-12-21 to release
+it.
+
+Submit 1.0.2 to CRAN, and update the README and
+`tools/cran-release-date` when CRAN accepts it
+([\#107](https://github.com/JUhalt/contentvalidR/issues/107)).
 
 ------------------------------------------------------------------------
 

@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="index.html">contentvalidR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.1.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -454,7 +454,7 @@
 <li>The criteria on nomologR#53, with where contentvalidR stands now:
 <ul class="task-list"><li><label><input type="checkbox" checked>the handoff is implemented on both sides, tested against real fixtures from more than one producer version. The producer shipped in 0.4.0; nomologR’s reader (<a href="https://github.com/JUhalt/nomologR/issues/46" class="external-link">nomologR#46</a>, closed) is tested against stored producer output from contentvalidR 0.6.0 through 1.0.0.</label></li>
 <li><label><input type="checkbox" checked>schema version 1 is frozen and becomes a compatibility promise (0.7.0).</label></li>
-<li><label><input type="checkbox" checked>both packages are released at 1.0.0 on GitHub and R-universe. The criterion first read “both packages are on CRAN”; the maintainer decided on 2026-10-09 that 1.0.0 does not wait for CRAN, and nomologR#53 was reworded to match. contentvalidR 0.4.0 was accepted and published on 2026-09-28 (<a href="https://github.com/JUhalt/contentvalidR/issues/14" class="external-link">#14</a>, closed). CRAN returned nomologR 0.3.0 on 2026-10-08 with two requests (no default paths for written files, no changes to the global environment), and both packages met them before 1.0.0. The CRAN submissions follow 1.0.0, starting with contentvalidR 1.0.1 (see v1.0.1 below).</label></li>
+<li><label><input type="checkbox" checked>both packages are released at 1.0.0 on GitHub and R-universe. The criterion first read “both packages are on CRAN”; the maintainer decided on 2026-10-09 that 1.0.0 does not wait for CRAN, and nomologR#53 was reworded to match. contentvalidR 0.4.0 was accepted and published on 2026-09-28 (<a href="https://github.com/JUhalt/contentvalidR/issues/14" class="external-link">#14</a>, closed). CRAN returned nomologR 0.3.0 on 2026-10-08 with two requests (no default paths for written files, no changes to the global environment), and both packages met them before 1.0.0. The CRAN submissions follow 1.0.0, starting with contentvalidR 1.0.2 (see v1.0.2 below).</label></li>
 <li><label><input type="checkbox" checked>both public APIs are stable, under a written deprecation policy, as far as this package goes (0.7.0). <code><a href="reference/anova_content.html">anova_content()</a></code>’s <code>posthoc_pass</code> column was removed in 0.8.0. <code>agreement_summary()</code>, the one function taking items in rows, was deprecated in 0.9.0 and removed in the 0.99.0 release candidate, so nothing deprecated is carried past 1.0.</label></li>
 <li><label><input type="checkbox" checked>there is a joint walkthrough from content review to empirical validation (0.7.0).</label></li>
 <li><label><input type="checkbox" checked>the two releases go out on the same day, each linking the other.</label></li>
@@ -495,7 +495,7 @@ Release-candidate day came early, on 2026-11-21. Because 1.0.0 followed the cand
 </ul><hr></div>
 <div class="section level2">
 <h2 id="v101---apa-number-forms-and-the-cran-update">v1.0.1 - APA number forms and the CRAN update<a class="anchor" aria-label="anchor" href="#v101---apa-number-forms-and-the-cran-update"></a></h2>
-<p><strong>Status:</strong> Released (1.0.1 on 2026-12-21, on GitHub, from which R-universe builds it); the CRAN submission is open <strong>Version:</strong> <code>1.0.1</code> <strong>Milestone:</strong> <a href="https://github.com/JUhalt/contentvalidR/milestone/9" class="external-link">v1.0.1</a></p>
+<p><strong>Status:</strong> Released (1.0.1 on 2026-12-21, on GitHub and R-universe) <strong>Version:</strong> <code>1.0.1</code> <strong>Milestone:</strong> <a href="https://github.com/JUhalt/contentvalidR/milestone/9" class="external-link">v1.0.1</a></p>
 <p>The release that goes to CRAN as the update from 0.4.0, on GitHub and R-universe first, as the maintainer decided on 2026-10-09. nomologR’s first CRAN submission follows it.</p>
 <ul class="task-list"><li>
 <label><input type="checkbox" checked>Print numbers in the forms of APA style, as the maintainer decided on 2026-11-22 for both packages. In October both had kept three forms for 1.0 (nomologR’s audit items apa-7, apa-12, and apa-13), and nomologR’s review before CRAN reopened them. Agreed with nomologR, which follows the same rules:</label>
@@ -505,17 +505,18 @@ Release-candidate day came early, on 2026-11-21. Because 1.0.0 followed the cand
 </ul></li>
 <li><label><input type="checkbox" checked>Fix what a last review before CRAN finds: CRAN policy, help pages and examples, vignettes and README, and use by a first-time user. Four lenses found 40 points, two refuted on checking and none blocking. The fixes are in <code>NEWS.md</code>: two silent wrong results (item sorts whose two label columns are coded differently, and a misspelled <code>target_col</code>), a positional-argument trap for code written for 0.4.0, clearer error messages, and corrected help pages and vignettes. Left for a later release, because each changes a documented value: one form for <code>benchmark_set</code> in the two workflows (each help page now says which form it holds), one separator for tied competitors, and, jointly with nomologR, which columns the shared table printer drops first on a narrow console. They are recorded in <a href="https://github.com/JUhalt/contentvalidR/issues/111" class="external-link">#111</a>, under Future research.</label></li>
 <li><label><input type="checkbox" checked>Require R 4.5.0 or later (<code>Depends: R (&gt;= 4.5.0)</code>, up from 4.0.0), the minimum the maintainer set on 2026-12-20 for all of their packages, and add an R 4.5.0 job to the checks on GitHub Actions (<a href="https://github.com/JUhalt/contentvalidR/issues/109" class="external-link">#109</a>).</label></li>
-<li><label><input type="checkbox">Submit 1.0.1 to CRAN once its checks are clean, and update the README and <code>tools/cran-release-date</code> when CRAN accepts it (<a href="https://github.com/JUhalt/contentvalidR/issues/107" class="external-link">#107</a>).</label></li>
+<li><label><input type="checkbox" checked>Prepare the CRAN submission: the release gate and win-builder were clean. 1.0.2 is submitted in its place (see v1.0.2 below).</label></li>
 </ul><hr></div>
 <div class="section level2">
 <h2 id="v102---fixes-found-after-101">v1.0.2 - Fixes found after 1.0.1<a class="anchor" aria-label="anchor" href="#v102---fixes-found-after-101"></a></h2>
-<p><strong>Status:</strong> In progress <strong>Milestone:</strong> <a href="https://github.com/JUhalt/contentvalidR/milestone/10" class="external-link">v1.0.2</a></p>
+<p><strong>Status:</strong> Released (1.0.2 on 2026-12-21, on GitHub, from which R-universe builds it); the CRAN submission is open <strong>Version:</strong> <code>1.0.2</code> <strong>Milestone:</strong> <a href="https://github.com/JUhalt/contentvalidR/milestone/10" class="external-link">v1.0.2</a></p>
 <p>After 1.0.1 was tagged, the indices, tests, and power functions were checked against independent calculations on random data, and every workflow was run on shuffled rows and awkward labels. No wrong statistic was found beyond a rounding error in the last place. Four small faults were:</p>
 <ul class="task-list"><li><label><input type="checkbox" checked>Store a modified kappa of exactly 0 for 1 relevant rating of 4 on every R (<a href="https://github.com/JUhalt/contentvalidR/issues/113" class="external-link">#113</a>).</label></li>
 <li><label><input type="checkbox" checked>List tied competitors alphabetically in every workflow, whatever the order of the rows (<a href="https://github.com/JUhalt/contentvalidR/issues/117" class="external-link">#117</a>).</label></li>
 <li><label><input type="checkbox" checked>Show a label as it was given in Markdown reports (<a href="https://github.com/JUhalt/contentvalidR/issues/119" class="external-link">#119</a>).</label></li>
 <li><label><input type="checkbox" checked>Keep item names as given in the note of the APA table (<a href="https://github.com/JUhalt/contentvalidR/issues/121" class="external-link">#121</a>).</label></li>
-<li><label><input type="checkbox">Release 1.0.2. The maintainer decides when, and whether 1.0.1 or 1.0.2 is the version submitted to CRAN.</label></li>
+<li><label><input type="checkbox" checked>Release 1.0.2 on GitHub. The maintainer decided on 2026-12-21 to release it.</label></li>
+<li><label><input type="checkbox">Submit 1.0.2 to CRAN, and update the README and <code>tools/cran-release-date</code> when CRAN accepts it (<a href="https://github.com/JUhalt/contentvalidR/issues/107" class="external-link">#107</a>).</label></li>
 </ul><hr></div>
 <div class="section level2">
 <h2 id="future-research">Future research<a class="anchor" aria-label="anchor" href="#future-research"></a></h2>

@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">contentvalidR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.1.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -54,9 +54,10 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="development version" id="contentvalidr-development-version">contentvalidR (development version)<a class="anchor" aria-label="anchor" href="#contentvalidr-development-version"></a></h2>
+<h2 class="pkg-version" data-toc-text="1.0.2" id="contentvalidr-102">contentvalidR 1.0.2<a class="anchor" aria-label="anchor" href="#contentvalidr-102"></a></h2>
+<p>The update that goes to CRAN, which has 0.4.0; it is released on GitHub and R-universe first. It is 1.0.1 with four small faults fixed. No decision changes, and no statistic changes by more than rounding error. Read it with the 1.0.1 and 1.0.0 notes below, which list every change since 0.10.1.</p>
 <div class="section level3">
-<h3 id="bug-fixes-development-version">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-development-version"></a></h3>
+<h3 id="bug-fixes-1-0-2">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-1-0-2"></a></h3>
 <ul><li>
 <code><a href="../reference/cvi.html">cvi()</a></code> and <code><a href="../reference/expert_validity.html">expert_validity()</a></code> store a modified kappa of exactly 0 when 1 of 4 experts rates an item relevant (<a href="https://github.com/JUhalt/contentvalidR/issues/113" class="external-link">#113</a>). On R 4.5.0 the same arithmetic gave about -7e-17, because <code><a href="https://rdrr.io/r/stats/Binomial.html" class="external-link">dbinom()</a></code> was one unit in the last place too high there, so a stored kappa could be below 0 where the glossary says it is not. Chance agreement now comes from exact integers for panels of up to 50 experts. No value changes by more than rounding error, and no printed output changes.</li>
 <li>
@@ -68,7 +69,7 @@
 </div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.0.1" id="contentvalidr-101">contentvalidR 1.0.1<a class="anchor" aria-label="anchor" href="#contentvalidr-101"></a></h2>
-<p>The update that goes to CRAN, which has 0.4.0; it is released on GitHub and R-universe first. Read it with the 1.0.0 notes below, which list every change since 0.10.1. 1.0.1 adds the table forms of APA style and the fixes from a last review before the CRAN submission, and it requires R 4.5.0 or later. No computed value changes, and the handoff is unchanged.</p>
+<p>Released on GitHub and R-universe. Read it with the 1.0.0 notes below, which list every change since 0.10.1. 1.0.1 adds the table forms of APA style and the fixes from a last review before the CRAN submission, and it requires R 4.5.0 or later. No computed value changes, and the handoff is unchanged.</p>
 <div class="section level3">
 <h3 id="a-newer-version-of-r-1-0-1">A newer version of R<a class="anchor" aria-label="anchor" href="#a-newer-version-of-r-1-0-1"></a></h3>
 <ul><li>contentvalidR now requires R 4.5.0 or later; 1.0.0 required R 4.0.0 or later (<a href="https://github.com/JUhalt/contentvalidR/issues/109" class="external-link">#109</a>). No code needed the change: R 4.5.0 is now the minimum for every R package by the same maintainer. On an older R, <code>remotes::install_github("JUhalt/contentvalidR@v1.0.0")</code> installs 1.0.0 from GitHub. The checks on GitHub Actions add R 4.5.0 to the current R release, the one before it and R-devel, and the “Versions of R” section of <code><a href="../reference/contentvalidR-package.html">?contentvalidR</a></code> now states the requirement instead of saying that an older R is dropped only when it prevents a correct implementation.</li>
