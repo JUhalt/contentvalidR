@@ -150,7 +150,9 @@ htd <- function(ratings,
     other_means <- means[others]
     competitor <- if (length(other_means) && any(!is.na(other_means))) {
       best <- max(other_means, na.rm = TRUE)
-      paste(names(other_means)[!is.na(other_means) & other_means == best], collapse = " / ")
+      # Alphabetical, so a tie reads the same whatever the order of the rows.
+      paste(sort(names(other_means)[!is.na(other_means) & other_means == best]),
+            collapse = " / ")
     } else NA_character_
     competitor_mean <- if (is.na(competitor)) NA_real_ else max(other_means, na.rm = TRUE)
 
