@@ -279,9 +279,8 @@ item on a single dimension it cannot be identified.
 
 Add leave-one-judge-out influence diagnostics for I-CVI, listing items
 whose status changes when a judge is removed. The plan also named
-Aiken’s V, CVR, and Psa/Csv, which were not built; they are recorded in
-[\#115](https://github.com/JUhalt/contentvalidR/issues/115), under
-Future research.
+Aiken’s V, CVR, and Psa/Csv, which were not built;
+[\#115](https://github.com/JUhalt/contentvalidR/issues/115) records why.
 
 Preserve transparent raw-judge evidence alongside model-based summaries.
 
@@ -1425,6 +1424,27 @@ too.
 
 Tied competitors are joined by `" / "` in the item sort too.
 
+## v1.3.0 - Optional Bayesian summaries of counts
+
+**Status:** Planned **Version:** `1.3.0` **Milestone:**
+[v1.3.0](https://github.com/JUhalt/contentvalidR/milestone/11)
+
+Closed-form summaries in base R, scoped in
+[\#127](https://github.com/JUhalt/contentvalidR/issues/127) after a
+literature check on 2026-12-21. None is a default, none changes a
+decision, and each shows its prior and its sensitivity to it. Bayesian
+measurement models stay in nomologR
+([nomologR#192](https://github.com/JUhalt/nomologR/issues/192)).
+
+The Jeffreys interval as an option for Psa and I-CVI (Brown et al.,
+2001).
+
+The posterior probability behind a CVR (Baghestani et al., 2019), once
+the paper has been read in full.
+
+Decide the parts without a published basis: a posterior probability for
+Psa or I-CVI, and a Dirichlet-multinomial model for item sorts.
+
 ------------------------------------------------------------------------
 
 ## Future research
@@ -1476,11 +1496,11 @@ documents each shortcoming with page references.
 for aggregating group ratings; no content-validity application was
 verified.
 
-**Leave-one-judge-out checks beyond I-CVI**
-([\#115](https://github.com/JUhalt/contentvalidR/issues/115)).
-[`judge_validity()`](https://juhalt.github.io/contentvalidR/reference/judge_validity.md)
-checks I-CVI only. CVR and Psa/Csv each need a rule for when the status
-changes, which would be a package extension and waits for a decision.
+**Leave-one-judge-out checks beyond I-CVI**: closed as not planned on
+2026-12-21
+([\#115](https://github.com/JUhalt/contentvalidR/issues/115)). For CVR
+and item sorts, the count beside the fewest needed already says which
+items one judge could change, and no published basis is known.
 
 **Which columns a narrow console drops first**
 ([\#111](https://github.com/JUhalt/contentvalidR/issues/111)): one

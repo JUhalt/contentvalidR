@@ -185,7 +185,7 @@
 <li><label><input type="checkbox" checked>Implement the <code><a href="https://rdrr.io/r/stats/glm.html" class="external-link">stats::glm()</a></code> facets model for judge severity/leniency, with standard errors and infit/outfit fit statistics.</label></li>
 <li><label><input type="checkbox" checked>Apply and document the joint-ML bias correction and state its limits.</label></li>
 <li><label><input type="checkbox" checked>Add rater-effect indices for severity, central tendency, and restriction of range. Halo is left out on purpose: with one rating per judge and item on a single dimension it cannot be identified.</label></li>
-<li><label><input type="checkbox" checked>Add leave-one-judge-out influence diagnostics for I-CVI, listing items whose status changes when a judge is removed. The plan also named Aiken’s V, CVR, and Psa/Csv, which were not built; they are recorded in <a href="https://github.com/JUhalt/contentvalidR/issues/115" class="external-link">#115</a>, under Future research.</label></li>
+<li><label><input type="checkbox" checked>Add leave-one-judge-out influence diagnostics for I-CVI, listing items whose status changes when a judge is removed. The plan also named Aiken’s V, CVR, and Psa/Csv, which were not built; <a href="https://github.com/JUhalt/contentvalidR/issues/115" class="external-link">#115</a> records why.</label></li>
 <li><label><input type="checkbox" checked>Preserve transparent raw-judge evidence alongside model-based summaries.</label></li>
 <li><label><input type="checkbox" checked>Add canonical-value and simulation-recovery tests for severity parameters.</label></li>
 </ul></div>
@@ -531,6 +531,14 @@ Release-candidate day came early, on 2026-11-21. Because 1.0.0 followed the cand
 <p><strong>Status:</strong> Planned <strong>Version:</strong> <code>1.2.0</code></p>
 <ul class="task-list"><li><label><input type="checkbox"><code>benchmark_set</code> holds the short code in <code><a href="reference/sort_validity.html">sort_validity()</a></code> too.</label></li>
 <li><label><input type="checkbox">Tied competitors are joined by <code>" / "</code> in the item sort too.</label></li>
+</ul></div>
+<div class="section level2">
+<h2 id="v130---optional-bayesian-summaries-of-counts">v1.3.0 - Optional Bayesian summaries of counts<a class="anchor" aria-label="anchor" href="#v130---optional-bayesian-summaries-of-counts"></a></h2>
+<p><strong>Status:</strong> Planned <strong>Version:</strong> <code>1.3.0</code> <strong>Milestone:</strong> <a href="https://github.com/JUhalt/contentvalidR/milestone/11" class="external-link">v1.3.0</a></p>
+<p>Closed-form summaries in base R, scoped in <a href="https://github.com/JUhalt/contentvalidR/issues/127" class="external-link">#127</a> after a literature check on 2026-12-21. None is a default, none changes a decision, and each shows its prior and its sensitivity to it. Bayesian measurement models stay in nomologR (<a href="https://github.com/JUhalt/nomologR/issues/192" class="external-link">nomologR#192</a>).</p>
+<ul class="task-list"><li><label><input type="checkbox">The Jeffreys interval as an option for Psa and I-CVI (Brown et al., 2001).</label></li>
+<li><label><input type="checkbox">The posterior probability behind a CVR (Baghestani et al., 2019), once the paper has been read in full.</label></li>
+<li><label><input type="checkbox">Decide the parts without a published basis: a posterior probability for Psa or I-CVI, and a Dirichlet-multinomial model for item sorts.</label></li>
 </ul><hr></div>
 <div class="section level2">
 <h2 id="future-research">Future research<a class="anchor" aria-label="anchor" href="#future-research"></a></h2>
@@ -541,7 +549,7 @@ Release-candidate day came early, on 2026-11-21. Because 1.0.0 followed the cand
 <li><label><input type="checkbox"><strong>Marginal-ML many-facet Rasch estimation.</strong> An established method, but it needs a compiled estimation engine, which the dependency policy rules out.</label></li>
 <li><label><input type="checkbox" checked><strong>Hernández-Nieto’s content validity coefficient (Ccv)</strong>: added for comparison only, beside Aiken’s V in <code>expert_validity(legacy = TRUE)</code>, after reading the full text (Hernández-Nieto, 2002, pp. 111-160). It never decides anything: it uses only the mean rating, so it cannot reflect agreement despite the book’s claim; its chance correction, (1/J)^J, ignores the ratings and the number of scale points; on a scale starting at 0 it is Aiken’s V; and its .80 and .90 bands are not derived, nor kept to by the book’s own examples. <code><a href="reference/expert_validity.html">?expert_validity</a></code> documents each shortcoming with page references.</label></li>
 <li><label><input type="checkbox"><strong>rWG within-group agreement</strong> (James, Demaree &amp; Wolf, 1984). Designed for aggregating group ratings; no content-validity application was verified.</label></li>
-<li><label><input type="checkbox"><strong>Leave-one-judge-out checks beyond I-CVI</strong> (<a href="https://github.com/JUhalt/contentvalidR/issues/115" class="external-link">#115</a>). <code><a href="reference/judge_validity.html">judge_validity()</a></code> checks I-CVI only. CVR and Psa/Csv each need a rule for when the status changes, which would be a package extension and waits for a decision.</label></li>
+<li><label><input type="checkbox" checked><strong>Leave-one-judge-out checks beyond I-CVI</strong>: closed as not planned on 2026-12-21 (<a href="https://github.com/JUhalt/contentvalidR/issues/115" class="external-link">#115</a>). For CVR and item sorts, the count beside the fewest needed already says which items one judge could change, and no published basis is known.</label></li>
 <li><label><input type="checkbox"><strong>Which columns a narrow console drops first</strong> (<a href="https://github.com/JUhalt/contentvalidR/issues/111" class="external-link">#111</a>): one written order, agreed with nomologR, which shares the style of the table printer. The other two items of #111 are under v1.1.0 and v1.2.0.</label></li>
 <li><label><input type="checkbox">Interactive teaching applications, a methodological package paper, and research on whether guided output improves applied decisions. These are not methods questions and are scoped separately.</label></li>
 </ul><hr></div>
