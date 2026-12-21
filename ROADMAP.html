@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="index.html">contentvalidR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.1.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -50,7 +50,7 @@
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>contentvalidR development roadmap</h1>
-      <small class="dont-index">Source: <a href="https://github.com/JUhalt/contentvalidR/blob/v1.0.1/ROADMAP.md" class="external-link"><code>ROADMAP.md</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/JUhalt/contentvalidR/blob/master/ROADMAP.md" class="external-link"><code>ROADMAP.md</code></a></small>
     </div>
 
 <div id="contentvalidr-development-roadmap" class="section level1">
@@ -179,28 +179,28 @@
 <h3 id="judge-and-rater-heterogeneity">Judge and rater heterogeneity<a class="anchor" aria-label="anchor" href="#judge-and-rater-heterogeneity"></a></h3>
 <p>Tracking: <a href="https://github.com/JUhalt/contentvalidR/issues/3" class="external-link">#3</a>.</p>
 <p>Methodological basis: generalizability theory for content-validity ratings (<a href="https://doi.org/10.1111/j.1745-3984.1988.tb00309.x" class="external-link">Crocker, Llabre &amp; Miller, 1988</a>); many-facet Rasch measurement (Linacre, 1989); rater errors as named, measurable effects (<a href="https://doi.org/10.1111/j.1745-3984.1994.tb00436.x" class="external-link">Engelhard, 1994</a>); the generalized linear model formulation of facet models (de Boeck &amp; Wilson, 2004).</p>
-<p>Estimation decision: rater severity is estimated with a base-R facets model fitted via <code><a href="https://rdrr.io/r/stats/glm.html" class="external-link">stats::glm()</a></code> (joint maximum likelihood), not an external Rasch engine. The candidate engines (<code>sirt</code>, <code>immer</code>, <code>TAM</code>) each pull a compiled dependency chain that works against the package’s intended audience. The joint-ML small-sample bias is corrected, reported, and documented; marginal-ML estimation is tracked for v0.3.0.</p>
-<ul class="task-list"><li><label><input type="checkbox">Implement G-theory variance decomposition (judge, item, judge x item) with generalizability and dependability coefficients.</label></li>
-<li><label><input type="checkbox">Add a decision study reporting judges required to reach a target coefficient.</label></li>
-<li><label><input type="checkbox">Implement the <code><a href="https://rdrr.io/r/stats/glm.html" class="external-link">stats::glm()</a></code> facets model for judge severity/leniency, with standard errors and infit/outfit fit statistics.</label></li>
-<li><label><input type="checkbox">Apply and document the joint-ML bias correction and state its limits.</label></li>
-<li><label><input type="checkbox">Add rater-effect indices for severity, central tendency, halo, and restriction of range.</label></li>
-<li><label><input type="checkbox">Add leave-one-judge-out influence diagnostics across I-CVI, Aiken’s V, CVR, and Psa/Csv, flagging items whose status changes when a judge is removed.</label></li>
-<li><label><input type="checkbox">Preserve transparent raw-judge evidence alongside model-based summaries.</label></li>
-<li><label><input type="checkbox">Add canonical-value and simulation-recovery tests for severity parameters.</label></li>
+<p>Estimation decision: rater severity is estimated with a base-R facets model fitted via <code><a href="https://rdrr.io/r/stats/glm.html" class="external-link">stats::glm()</a></code> (joint maximum likelihood), not an external Rasch engine. The candidate engines (<code>sirt</code>, <code>immer</code>, <code>TAM</code>) each pull a compiled dependency chain that works against the package’s intended audience. The joint-ML small-sample bias is corrected, reported, and documented; marginal-ML estimation was tracked for v0.3.0 and is now under Future research.</p>
+<ul class="task-list"><li><label><input type="checkbox" checked>Implement G-theory variance decomposition (judge, item, judge x item) with generalizability and dependability coefficients.</label></li>
+<li><label><input type="checkbox" checked>Add a decision study reporting judges required to reach a target coefficient.</label></li>
+<li><label><input type="checkbox" checked>Implement the <code><a href="https://rdrr.io/r/stats/glm.html" class="external-link">stats::glm()</a></code> facets model for judge severity/leniency, with standard errors and infit/outfit fit statistics.</label></li>
+<li><label><input type="checkbox" checked>Apply and document the joint-ML bias correction and state its limits.</label></li>
+<li><label><input type="checkbox" checked>Add rater-effect indices for severity, central tendency, and restriction of range. Halo is left out on purpose: with one rating per judge and item on a single dimension it cannot be identified.</label></li>
+<li><label><input type="checkbox" checked>Add leave-one-judge-out influence diagnostics for I-CVI, listing items whose status changes when a judge is removed. The plan also named Aiken’s V, CVR, and Psa/Csv, which were not built; they are recorded in <a href="https://github.com/JUhalt/contentvalidR/issues/115" class="external-link">#115</a>, under Future research.</label></li>
+<li><label><input type="checkbox" checked>Preserve transparent raw-judge evidence alongside model-based summaries.</label></li>
+<li><label><input type="checkbox" checked>Add canonical-value and simulation-recovery tests for severity parameters.</label></li>
 </ul></div>
 <div class="section level3">
 <h3 id="domain-coverage-and-content-structure">Domain coverage and content structure<a class="anchor" aria-label="anchor" href="#domain-coverage-and-content-structure"></a></h3>
 <p>Tracking: <a href="https://github.com/JUhalt/contentvalidR/issues/4" class="external-link">#4</a>.</p>
 <p>Methodological basis: expert item-similarity ratings analyzed by multidimensional scaling and hierarchical cluster analysis against the a priori blueprint (<a href="https://doi.org/10.1177/014662169201600102" class="external-link">Sireci &amp; Geisinger, 1992</a>; <a href="https://doi.org/10.1177/014662169501900303" class="external-link">1995</a>), within the content-validity framing of <a href="https://doi.org/10.1023/A:1006985528729" class="external-link">Sireci (1998)</a>. Implemented with <code><a href="https://rdrr.io/r/stats/cmdscale.html" class="external-link">stats::cmdscale</a></code>, <code><a href="https://rdrr.io/r/stats/dist.html" class="external-link">stats::dist</a></code>, and <code><a href="https://rdrr.io/r/stats/hclust.html" class="external-link">stats::hclust</a></code>.</p>
-<ul class="task-list"><li><label><input type="checkbox">Add a blueprint / table-of-specifications representation with item assignments.</label></li>
-<li><label><input type="checkbox">Report coverage per blueprint cell, flagging empty, thin, and over-represented cells with explicit thresholds.</label></li>
-<li><label><input type="checkbox">Implement the expert item-similarity MDS + hierarchical clustering pipeline.</label></li>
-<li><label><input type="checkbox">Report MDS stress/fit and recommend dimensionality transparently.</label></li>
-<li><label><input type="checkbox">Quantify recovered-structure versus blueprint agreement with a chance-corrected index, alongside the raw cross-tabulation.</label></li>
-<li><label><input type="checkbox">Derive similarity structure from existing item-sort data where no dedicated similarity task was run, documenting the weaker inference this supports.</label></li>
-<li><label><input type="checkbox">Add MDS content-map plotting with blueprint membership indicated.</label></li>
-<li><label><input type="checkbox">Keep domain-coverage evidence distinct from downstream empirical factor-analytic evidence handled by <code>nomologR</code>.</label></li>
+<ul class="task-list"><li><label><input type="checkbox" checked>Add a blueprint / table-of-specifications representation with item assignments.</label></li>
+<li><label><input type="checkbox" checked>Report coverage per blueprint cell, flagging empty, thin, and over-represented cells with explicit thresholds.</label></li>
+<li><label><input type="checkbox" checked>Implement the expert item-similarity MDS + hierarchical clustering pipeline.</label></li>
+<li><label><input type="checkbox" checked>Report MDS stress/fit for each number of dimensions, so the choice of dimensions can be judged. The user sets it.</label></li>
+<li><label><input type="checkbox" checked>Quantify recovered-structure versus blueprint agreement with a chance-corrected index, alongside the raw cross-tabulation.</label></li>
+<li><label><input type="checkbox" checked>Derive similarity structure from existing item-sort data where no dedicated similarity task was run, documenting the weaker inference this supports.</label></li>
+<li><label><input type="checkbox" checked>Add MDS content-map plotting with blueprint membership indicated.</label></li>
+<li><label><input type="checkbox" checked>Keep domain-coverage evidence distinct from downstream empirical factor-analytic evidence handled by <code>nomologR</code>.</label></li>
 </ul><p>Research option for triage in <a href="https://github.com/JUhalt/contentvalidR/issues/4" class="external-link">#4</a>: link domain coverage to a structured register of qualitative evidence about relevance, comprehensiveness, and comprehensibility. This is a proposed extension informed by <a href="https://doi.org/10.1007/s11136-018-1829-0" class="external-link">Terwee et al. (2018)</a>, not a validated package method or a release commitment.</p>
 </div>
 <div class="section level3">
@@ -227,7 +227,7 @@
 <li><label><input type="checkbox" checked>Add manuscript-ready table scaffolds through <code><a href="reference/content_report.html">content_report()</a></code>.</label></li>
 <li><label><input type="checkbox" checked>Support Quarto/R Markdown reporting by generating Markdown directly, with analysis settings attached to the output, and without adding any reporting dependency to the package.</label></li>
 <li><label><input type="checkbox" checked>Decide against a helper that returns only the units that passed. Filtering on status is a substantive decision that belongs in the user’s own visible code, and <code>Review</code> is not an instruction to delete.</label></li>
-<li><label><input type="checkbox">Revisit a closer <code>nomologR</code> handoff once that package’s intake format is settled; the documented evidence table is the handoff for now.</label></li>
+<li><label><input type="checkbox" checked>Revisit a closer <code>nomologR</code> handoff once that package’s intake format is settled. Done in v0.4.0 with <code><a href="reference/content_handoff.html">content_handoff()</a></code>.</label></li>
 </ul></div>
 <div class="section level3">
 <h3 id="interpretable-output-for-researchers-and-students">Interpretable output for researchers and students<a class="anchor" aria-label="anchor" href="#interpretable-output-for-researchers-and-students"></a></h3>
@@ -342,8 +342,8 @@
 <p>Tracking: <a href="https://github.com/JUhalt/contentvalidR/issues/14" class="external-link">#14</a>.</p>
 <ul class="task-list"><li><label><input type="checkbox" checked><code>.Rbuildignore</code> excludes <code>.git</code>, <code>.gitignore</code>, and <code>.gitattributes</code>. CRAN’s incoming pretest returned 0.3.1 because a tarball built from a <code>git worktree</code> checkout carried a <code>.git</code> <strong>file</strong>, which <code>R CMD build</code> drops only in its directory form.</label></li>
 <li><label><input type="checkbox" checked>Submit 0.4.0 to CRAN carrying these fixes, listing the built tarball’s contents to confirm no dotfiles before upload. The first upload, on 2026-09-16, expired unconfirmed. The 2026-09-18 resubmission passed the automated pretest and entered CRAN’s <code>newbies</code> queue for manual review.</label></li>
-<li><label><input type="checkbox">Confirm acceptance, verify the CRAN package page, and verify a clean <code>install.packages("contentvalidR")</code>.</label></li>
-<li><label><input type="checkbox">Update the README installation guidance once CRAN is live.</label></li>
+<li><label><input type="checkbox" checked>Confirm acceptance, verify the CRAN package page, and verify a clean <code>install.packages("contentvalidR")</code>. CRAN published 0.4.0 on 2026-09-28; a clean install from CRAN was checked again on 2026-12-21.</label></li>
+<li><label><input type="checkbox" checked>Update the README installation guidance once CRAN is live.</label></li>
 </ul><hr></div>
 </div>
 <div class="section level2">
@@ -372,7 +372,7 @@
 <ul class="task-list"><li><label><input type="checkbox" checked>Agree the schema version with nomologR on <a href="https://github.com/JUhalt/nomologR/issues/46" class="external-link">nomologR#46</a>. The new columns are additive within version 1, under three conditions recorded there: existing fields keep their names, types, and meaning; <code>NA</code> means “this statistic has no interval”, never missing data; and each addition is listed on #46 with the contentvalidR version that introduced it.</label></li>
 <li><label><input type="checkbox" checked>Carry <code>lower</code>, <code>upper</code>, <code>interval_method</code>, and <code>interval_level</code> for every statistic that has an interval, and the panel-level agreement interval outside the per-item table. Merged in <a href="https://github.com/JUhalt/contentvalidR/pull/36" class="external-link">#36</a>: the interval columns follow <code>round</code> in <code>item_statistics</code>, and panel agreement travels in a new top-level <code>panel_statistics</code> table. Fixtures regenerated for nomologR.</label></li>
 <li><label><input type="checkbox" checked>Report intervals only. No mapping from content-validity statistics to priors; that question belongs to <a href="https://github.com/JUhalt/nomologR/issues/49" class="external-link">nomologR#49</a>.</label></li>
-<li><label><input type="checkbox">Keep the additions table on nomologR#46 accurate, listing the version that actually ships these columns. Updated on 2026-09-18 with the exact method labels and the <code>panel_statistics</code> row. At release, replace “merged, not yet released” with the shipping version and its release date, so the table records what shipped (requested on #46).</label></li>
+<li><label><input type="checkbox" checked>Keep the additions table on nomologR#46 accurate, listing the version that actually ships these columns. It records contentvalidR 0.5.0, released 2026-09-19, for the interval columns and <code>panel_statistics</code>.</label></li>
 </ul><hr></div>
 </div>
 <div class="section level2">
@@ -516,6 +516,7 @@ Release-candidate day came early, on 2026-11-21. Because 1.0.0 followed the cand
 <li><label><input type="checkbox"><strong>Marginal-ML many-facet Rasch estimation.</strong> An established method, but it needs a compiled estimation engine, which the dependency policy rules out.</label></li>
 <li><label><input type="checkbox" checked><strong>Hernández-Nieto’s content validity coefficient (Ccv)</strong>: added for comparison only, beside Aiken’s V in <code>expert_validity(legacy = TRUE)</code>, after reading the full text (Hernández-Nieto, 2002, pp. 111-160). It never decides anything: it uses only the mean rating, so it cannot reflect agreement despite the book’s claim; its chance correction, (1/J)^J, ignores the ratings and the number of scale points; on a scale starting at 0 it is Aiken’s V; and its .80 and .90 bands are not derived, nor kept to by the book’s own examples. <code><a href="reference/expert_validity.html">?expert_validity</a></code> documents each shortcoming with page references.</label></li>
 <li><label><input type="checkbox"><strong>rWG within-group agreement</strong> (James, Demaree &amp; Wolf, 1984). Designed for aggregating group ratings; no content-validity application was verified.</label></li>
+<li><label><input type="checkbox"><strong>Leave-one-judge-out checks beyond I-CVI</strong> (<a href="https://github.com/JUhalt/contentvalidR/issues/115" class="external-link">#115</a>). <code><a href="reference/judge_validity.html">judge_validity()</a></code> checks I-CVI only. CVR and Psa/Csv each need a rule for when the status changes, which would be a package extension and waits for a decision.</label></li>
 <li><label><input type="checkbox"><strong>Three forms left as they were in 1.0.1</strong> (<a href="https://github.com/JUhalt/contentvalidR/issues/111" class="external-link">#111</a>): one form for <code>benchmark_set</code> in the two workflows, one separator for tied competitors, and, jointly with nomologR, which columns the shared table printer drops first on a narrow console. Each changes a documented value, so each waits for a decision on its form and then follows the deprecation cycle in <code><a href="reference/contentvalidR-package.html">?contentvalidR</a></code>.</label></li>
 <li><label><input type="checkbox">Interactive teaching applications, a methodological package paper, and research on whether guided output improves applied decisions. These are not methods questions and are scoped separately.</label></li>
 </ul><hr></div>

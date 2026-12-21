@@ -1,5 +1,21 @@
 # Changelog
 
+## contentvalidR (development version)
+
+### Bug fixes
+
+- [`cvi()`](https://juhalt.github.io/contentvalidR/reference/cvi.md) and
+  [`expert_validity()`](https://juhalt.github.io/contentvalidR/reference/expert_validity.md)
+  store a modified kappa of exactly 0 when 1 of 4 experts rates an item
+  relevant
+  ([\#113](https://github.com/JUhalt/contentvalidR/issues/113)). On R
+  4.5.0 the same arithmetic gave about -7e-17, because
+  [`dbinom()`](https://rdrr.io/r/stats/Binomial.html) was one unit in
+  the last place too high there, so a stored kappa could be below 0
+  where the glossary says it is not. Chance agreement now comes from
+  exact integers for panels of up to 50 experts. No value changes by
+  more than rounding error, and no printed output changes.
+
 ## contentvalidR 1.0.1
 
 The update that goes to CRAN, which has 0.4.0; it is released on GitHub

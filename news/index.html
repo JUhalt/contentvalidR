@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">contentvalidR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.1.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -50,9 +50,17 @@
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Changelog</h1>
-      <small>Source: <a href="https://github.com/JUhalt/contentvalidR/blob/v1.0.1/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
+      <small>Source: <a href="https://github.com/JUhalt/contentvalidR/blob/master/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="development version" id="contentvalidr-development-version">contentvalidR (development version)<a class="anchor" aria-label="anchor" href="#contentvalidr-development-version"></a></h2>
+<div class="section level3">
+<h3 id="bug-fixes-development-version">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-development-version"></a></h3>
+<ul><li>
+<code><a href="../reference/cvi.html">cvi()</a></code> and <code><a href="../reference/expert_validity.html">expert_validity()</a></code> store a modified kappa of exactly 0 when 1 of 4 experts rates an item relevant (<a href="https://github.com/JUhalt/contentvalidR/issues/113" class="external-link">#113</a>). On R 4.5.0 the same arithmetic gave about -7e-17, because <code><a href="https://rdrr.io/r/stats/Binomial.html" class="external-link">dbinom()</a></code> was one unit in the last place too high there, so a stored kappa could be below 0 where the glossary says it is not. Chance agreement now comes from exact integers for panels of up to 50 experts. No value changes by more than rounding error, and no printed output changes.</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.0.1" id="contentvalidr-101">contentvalidR 1.0.1<a class="anchor" aria-label="anchor" href="#contentvalidr-101"></a></h2>
 <p>The update that goes to CRAN, which has 0.4.0; it is released on GitHub and R-universe first. Read it with the 1.0.0 notes below, which list every change since 0.10.1. 1.0.1 adds the table forms of APA style and the fixes from a last review before the CRAN submission, and it requires R 4.5.0 or later. No computed value changes, and the handoff is unchanged.</p>
