@@ -106,7 +106,10 @@
       mean_csv = mean_csv,
       csv_strength = csv_i$interpretation,
       orbiting_r = if (is.null(r_arg)) NA_real_ else r,
+      # The label until 1.2.0, when this column holds the code, as it does in
+      # rating_validity().
       benchmark_set = psa_i$benchmark_label,
+      benchmark_label = psa_i$benchmark_label,
       benchmark_applicable = psa_i$applicable,
       n_definitions = if (is.null(n_definitions)) NA_integer_ else as.integer(n_definitions),
       evidence = evidence,
@@ -200,7 +203,9 @@
 #'     \item{`n_missing`}{Missing assignments, `n_total - n`.}
 #'     \item{`n_target`}{Assignments to the target construct.}
 #'     \item{`competitor`}{The other construct judges chose most often, with
-#'       ties joined by `"; "`; `NA` when no judge chose another construct.}
+#'       ties joined by `"; "`; `NA` when no judge chose another construct.
+#'       \strong{Notice:} from 1.2.0 ties are joined by `" / "`, as in
+#'       [rating_validity()].}
 #'     \item{`n_other_max`}{Assignments to the competitor.}
 #'     \item{`psa`}{Psa, `n_target / n`.}
 #'     \item{`psa_low`, `psa_high`}{The interval for Psa at level
@@ -249,7 +254,10 @@
 #'       that reads both workflows should not compare the two columns
 #'       directly. [colquitt_benchmarks()] and [interpret_colquitt()] return
 #'       both forms, the code as `benchmark_set` and the label as
-#'       `benchmark_label`.}
+#'       `benchmark_label`. \strong{Notice:} from 1.2.0 this column holds the
+#'       code too. Read `benchmark_label` for the label.}
+#'     \item{`benchmark_label`}{The label of the benchmark set, the same in
+#'       both workflows.}
 #'     \item{`benchmark_applicable`}{Whether the Colquitt et al. (2019) levels
 #'       apply: `FALSE` for expert judges.}
 #'     \item{`n_definitions`}{The number of construct definitions judges

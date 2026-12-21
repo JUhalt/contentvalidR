@@ -85,8 +85,9 @@
 #' [compare_rounds()], [as.data.frame.contentvalid_workflow()], and
 #' [contentvalid_glossary()].
 #'
-#' Tier 1 will not change in a way that breaks working code except across a
-#' major version, and never without the deprecation cycle below.
+#' Tier 1 does not change in a way that breaks working code without the
+#' deprecation cycle below. A result found to be wrong is the one exception; see
+#' \emph{When the evidence changes}.
 #'
 #' \strong{Tier 2, the component indices and planning helpers.}
 #' [aikens_v()], [cvi()], [cvr()], [ioc()], [htc()], [htd()], [compute_psa()],
@@ -104,9 +105,8 @@
 #' [simulate_anova_power()], and [simulate_csv_power()].
 #'
 #' These are kept for continuity with older analyses and for sensitivity
-#' checks. They are not recommended workflows, and they are the one exception
-#' in the deprecation cycle below: after its warning, a Tier 3 helper may be
-#' removed in a minor release (step 3).
+#' checks. They are not recommended workflows, but the same deprecation cycle
+#' covers them.
 #'
 #' Anything else is internal: functions whose names begin with a dot, anything
 #' reached with `:::`, and the exact wording of printed output. Internals can
@@ -120,13 +120,13 @@
 #'    warn when it is read, so its documentation carries the notice instead.
 #' 2. The notice stands for **at least one minor release**, so code has a
 #'    version in which it both runs and tells you what to change.
-#' 3. Removal follows. Before 1.0 it came in a minor release. From 1.0
-#'    onward a Tier 1 or Tier 2 function, argument, or returned field is
-#'    removed only in a major release. A Tier 3 helper, or an argument or
-#'    returned field of one, is the exception: it may be removed in a minor
-#'    release, after its one minor release of warning.
-#' 4. `NEWS.md` records both the deprecation and the removal, with the
-#'    replacement.
+#' 3. The removal or change follows in a later minor release: what 1.1.0
+#'    announces, 1.2.0 may change. This holds for all three tiers.
+#' 4. `NEWS.md` records both the notice and the change, with the replacement.
+#'
+#' Version 1.0 asked Tiers 1 and 2 to wait for a major release instead. From
+#' 1.1.0 a new major version is kept for a change to the contract of the
+#' handoff, which contentvalidR and `nomologR` make together.
 #'
 #' `anova_content()` supplies an example of each kind. Its `posthoc` argument
 #' was deprecated in the first release, warned through every release to 0.6.0,
@@ -154,13 +154,28 @@
 #' statistics `competitor IOC` and `IOC margin` gave way to `target IOC` and
 #' the two mean ratings. `NEWS.md` gives the reason for each.
 #'
-#' @section Changing a default:
-#' A changed default can silently change published numbers, so it is treated
-#' as a breaking change even though no code fails. When a default changes, the
-#' release notes say what changed, why the evidence supports it, and which
-#' argument restores the previous behavior. Defaults are chosen from published
-#' evidence; when that evidence is contested, the contested option is available
-#' through an argument rather than made the default.
+#' @section When the evidence changes:
+#' contentvalidR follows the published research, so its methods can change when
+#' the research does.
+#'
+#' * \strong{A result found to be wrong} is corrected in the next release,
+#'   without waiting for the deprecation cycle. Keeping it would keep wrong
+#'   values in use.
+#' * \strong{A better supported method} is added first as an option, chosen
+#'   through an argument, once its published basis has been checked.
+#' * \strong{A default} changes only when published evidence supports the
+#'   change. A changed default can silently change published numbers, so it is
+#'   treated as a breaking change even though no code fails: it takes at least
+#'   one minor release of notice. When the evidence is contested, the contested
+#'   method stays an option and does not become the default.
+#' * \strong{A method the research no longer supports} goes through the
+#'   deprecation cycle.
+#'
+#' In each case `NEWS.md` says what changed, names the source, and names the
+#' argument that restores the earlier behavior where one exists. To reproduce
+#' an earlier analysis exactly, report the package version and install that
+#' release, for example with
+#' `remotes::install_github("JUhalt/contentvalidR@v1.0.2")`.
 #'
 #' @section The handoff schema:
 #' [content_handoff()] returns an exchange object that another package reads,

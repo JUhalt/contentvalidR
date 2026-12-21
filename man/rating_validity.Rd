@@ -135,7 +135,10 @@ instead, so code that reads both workflows should not compare the
 two columns directly.
 \code{\link[=colquitt_benchmarks]{colquitt_benchmarks()}} and \code{\link[=interpret_colquitt]{interpret_colquitt()}} return both
 forms, the code as \code{benchmark_set} and the label as
-\code{benchmark_label}.}
+\code{benchmark_label}. From 1.2.0 \code{\link[=sort_validity]{sort_validity()}} holds the code here
+too.}
+\item{\code{benchmark_label}}{The label of the benchmark set, the same in
+both workflows.}
 \item{\code{evidence}}{The scale-level reading in words: the band of each
 mean, with this package's advice when the lower band is below
 Strong, or why no band is given.}

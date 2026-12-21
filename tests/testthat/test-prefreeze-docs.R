@@ -143,41 +143,27 @@ pf_hands_off <- c("sort", "rating", "relevance", "essentiality", "congruence",
 test_that("the policy states when a function is removed, once", {
   rd <- pf_page("contentvalidR-package")
   steps <- pf_items(pf_section(rd, "How something is deprecated"))
-  removal <- steps[startsWith(steps, "Removal follows")]
+  removal <- steps[startsWith(steps, "The removal or change follows")]
   expect_length(removal, 1L)
-
-  # From 1.0 the wait for a major release covers Tiers 1 and 2, and the same
-  # step says that Tier 3 is the exception.
-  expect_match(removal, paste("From 1.0 onward a Tier 1 or Tier 2 function,",
-                              "argument, or returned field is removed only",
-                              "in a major release."), fixed = TRUE)
-  expect_match(removal, paste("A Tier 3 helper, or an argument or returned",
-                              "field of one, is the exception: it may be",
-                              "removed in a minor release, after its one",
-                              "minor release of warning."), fixed = TRUE)
+  expect_match(removal, "in a later minor release", fixed = TRUE)
+  expect_match(removal, "This holds for all three tiers.", fixed = TRUE)
 
   # Nowhere else does the page give a rule for removal, so nothing can
-  # contradict that step. It once had two: the Tier 3 paragraph allowed a
-  # minor release while the step, unqualified, required a major one.
+  # contradict that step. It once had two.
   policy <- pf_squish(pf_text(rd))
-  count <- function(phrase) {
-    lengths(regmatches(policy, gregexpr(phrase, policy, fixed = TRUE)))
-  }
-  expect_identical(count("only in a major release"), 1L)
-  expect_identical(count("only in a major release from 1.0 onward"), 0L)
-  expect_identical(count("removed in a minor release"), 2L)
+  expect_false(grepl("only in a major release", policy, fixed = TRUE))
+  expect_false(grepl("except across a major version", policy, fixed = TRUE))
 
-  # The Tier 3 paragraph points to the step and gives no rule of its own.
+  # The one exception to the notice is a wrong result, and Tier 1 points to it.
   tiers <- pf_squish(pf_text(pf_section(rd, "What you can rely on")))
-  expect_match(tiers, paste("they are the one exception in the deprecation",
-                            "cycle below: after its warning, a Tier 3 helper",
-                            "may be removed in a minor release (step 3)."),
+  expect_match(tiers, "A result found to be wrong is the one exception",
                fixed = TRUE)
-  expect_false(grepl("removed with one minor release of warning", tiers,
-                     fixed = TRUE))
-
-  # The exception is about something: the page files functions in Tier 3,
-  # and each of them is exported.
+  evidence <- pf_items(pf_section(rd, "When the evidence changes"))
+  expect_length(evidence, 4L)
+  expect_match(evidence[1], "corrected in the next release", fixed = TRUE)
+  expect_match(evidence[3], "at least one minor release of notice",
+               fixed = TRUE)
+  # The page files functions in Tier 3, and each of them is exported.
   at <- regexpr("Tier 3, auxiliary and compatibility helpers[.][^.]*[.]", tiers)
   tier3 <- sub("[(][)]$", "", pf_code(regmatches(tiers, at)))
   expect_gt(length(tier3), 0L)

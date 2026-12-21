@@ -83,7 +83,9 @@ missing.}
 \item{\code{n_missing}}{Missing assignments, \code{n_total - n}.}
 \item{\code{n_target}}{Assignments to the target construct.}
 \item{\code{competitor}}{The other construct judges chose most often, with
-ties joined by \code{"; "}; \code{NA} when no judge chose another construct.}
+ties joined by \code{"; "}; \code{NA} when no judge chose another construct.
+\strong{Notice:} from 1.2.0 ties are joined by \code{" / "}, as in
+\code{\link[=rating_validity]{rating_validity()}}.}
 \item{\code{n_other_max}}{Assignments to the competitor.}
 \item{\code{psa}}{Psa, \code{n_target / n}.}
 \item{\code{psa_low}, \code{psa_high}}{The interval for Psa at level
@@ -131,7 +133,10 @@ same name from \code{\link[=rating_validity]{rating_validity()}} holds the short
 that reads both workflows should not compare the two columns
 directly. \code{\link[=colquitt_benchmarks]{colquitt_benchmarks()}} and \code{\link[=interpret_colquitt]{interpret_colquitt()}} return
 both forms, the code as \code{benchmark_set} and the label as
-\code{benchmark_label}.}
+\code{benchmark_label}. \strong{Notice:} from 1.2.0 this column holds the
+code too. Read \code{benchmark_label} for the label.}
+\item{\code{benchmark_label}}{The label of the benchmark set, the same in
+both workflows.}
 \item{\code{benchmark_applicable}}{Whether the Colquitt et al. (2019) levels
 apply: \code{FALSE} for expert judges.}
 \item{\code{n_definitions}}{The number of construct definitions judges

@@ -83,6 +83,7 @@
       n_definitions = defs_for(target),
       orbiting_r = r,
       benchmark_set = htc_i$benchmark_set[1],
+      benchmark_label = htc_i$benchmark_label[1],
       evidence = evidence,
       stringsAsFactors = FALSE
     )
@@ -281,7 +282,10 @@
 #'       two columns directly.
 #'       [colquitt_benchmarks()] and [interpret_colquitt()] return both
 #'       forms, the code as `benchmark_set` and the label as
-#'       `benchmark_label`.}
+#'       `benchmark_label`. From 1.2.0 [sort_validity()] holds the code here
+#'       too.}
+#'     \item{`benchmark_label`}{The label of the benchmark set, the same in
+#'       both workflows.}
 #'     \item{`evidence`}{The scale-level reading in words: the band of each
 #'       mean, with this package's advice when the lower band is below
 #'       Strong, or why no band is given.}
