@@ -1,15 +1,15 @@
 ## Update
 
 This is an update of contentvalidR from 0.4.0, on CRAN since 2026-09-28, to
-1.0.1. The versions in between, 0.5.0 through 1.0.0, were released on GitHub
-and R-universe only. 1.0.1 is the stable 1.0.0 with APA's table forms in
-`content_report()`, the fixes from a last review before this submission, and
+1.0.2. The versions in between, 0.5.0 through 1.0.1, were released on GitHub
+and R-universe only. 1.0.2 is the stable 1.0.0 with APA's table forms in
+`content_report()`, the fixes from the last reviews before this submission, and
 R 4.5.0 as the minimum version of R; NEWS.md lists each.
 
 * One exported function is removed: `agreement_summary()`. It was deprecated
   in 0.9.0, with a warning naming its replacement, `panel_agreement()`. That
   warning shipped only on GitHub and R-universe, so CRAN users go from 0.4.0,
-  where the function works, to 1.0.1, where it is gone; NEWS.md records the
+  where the function works, to 1.0.2, where it is gone; NEWS.md records the
   removal and the replacement.
 * Also removed since 0.4.0, each recorded in NEWS.md with its reason:
   `anova_content()`'s `posthoc` argument (deprecated from the first release,
