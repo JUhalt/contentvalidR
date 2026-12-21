@@ -184,20 +184,24 @@ fitted via `stats::glm()` (joint maximum likelihood), not an external Rasch
 engine. The candidate engines (`sirt`, `immer`, `TAM`) each pull a compiled
 dependency chain that works against the package's intended audience. The
 joint-ML small-sample bias is corrected, reported, and documented; marginal-ML
-estimation is tracked for v0.3.0.
+estimation was tracked for v0.3.0 and is now under Future research.
 
-- [ ] Implement G-theory variance decomposition (judge, item, judge x item) with
+- [x] Implement G-theory variance decomposition (judge, item, judge x item) with
       generalizability and dependability coefficients.
-- [ ] Add a decision study reporting judges required to reach a target coefficient.
-- [ ] Implement the `stats::glm()` facets model for judge severity/leniency, with
+- [x] Add a decision study reporting judges required to reach a target coefficient.
+- [x] Implement the `stats::glm()` facets model for judge severity/leniency, with
       standard errors and infit/outfit fit statistics.
-- [ ] Apply and document the joint-ML bias correction and state its limits.
-- [ ] Add rater-effect indices for severity, central tendency, halo, and
-      restriction of range.
-- [ ] Add leave-one-judge-out influence diagnostics across I-CVI, Aiken's V, CVR,
-      and Psa/Csv, flagging items whose status changes when a judge is removed.
-- [ ] Preserve transparent raw-judge evidence alongside model-based summaries.
-- [ ] Add canonical-value and simulation-recovery tests for severity parameters.
+- [x] Apply and document the joint-ML bias correction and state its limits.
+- [x] Add rater-effect indices for severity, central tendency, and restriction
+      of range. Halo is left out on purpose: with one rating per judge and item
+      on a single dimension it cannot be identified.
+- [x] Add leave-one-judge-out influence diagnostics for I-CVI, listing items
+      whose status changes when a judge is removed. The plan also named Aiken's
+      V, CVR, and Psa/Csv, which were not built; they are recorded in
+      [#115](https://github.com/JUhalt/contentvalidR/issues/115), under Future
+      research.
+- [x] Preserve transparent raw-judge evidence alongside model-based summaries.
+- [x] Add canonical-value and simulation-recovery tests for severity parameters.
 
 ### Domain coverage and content structure
 
@@ -210,17 +214,18 @@ scaling and hierarchical cluster analysis against the a priori blueprint
 framing of [Sireci (1998)](https://doi.org/10.1023/A:1006985528729). Implemented
 with `stats::cmdscale`, `stats::dist`, and `stats::hclust`.
 
-- [ ] Add a blueprint / table-of-specifications representation with item assignments.
-- [ ] Report coverage per blueprint cell, flagging empty, thin, and
+- [x] Add a blueprint / table-of-specifications representation with item assignments.
+- [x] Report coverage per blueprint cell, flagging empty, thin, and
       over-represented cells with explicit thresholds.
-- [ ] Implement the expert item-similarity MDS + hierarchical clustering pipeline.
-- [ ] Report MDS stress/fit and recommend dimensionality transparently.
-- [ ] Quantify recovered-structure versus blueprint agreement with a
+- [x] Implement the expert item-similarity MDS + hierarchical clustering pipeline.
+- [x] Report MDS stress/fit for each number of dimensions, so the choice
+      of dimensions can be judged. The user sets it.
+- [x] Quantify recovered-structure versus blueprint agreement with a
       chance-corrected index, alongside the raw cross-tabulation.
-- [ ] Derive similarity structure from existing item-sort data where no dedicated
+- [x] Derive similarity structure from existing item-sort data where no dedicated
       similarity task was run, documenting the weaker inference this supports.
-- [ ] Add MDS content-map plotting with blueprint membership indicated.
-- [ ] Keep domain-coverage evidence distinct from downstream empirical
+- [x] Add MDS content-map plotting with blueprint membership indicated.
+- [x] Keep domain-coverage evidence distinct from downstream empirical
       factor-analytic evidence handled by `nomologR`.
 
 Research option for triage in [#4](https://github.com/JUhalt/contentvalidR/issues/4):
@@ -277,8 +282,8 @@ Tracking: [#7](https://github.com/JUhalt/contentvalidR/issues/7).
 - [x] Decide against a helper that returns only the units that passed. Filtering
       on status is a substantive decision that belongs in the user's own visible
       code, and `Review` is not an instruction to delete.
-- [ ] Revisit a closer `nomologR` handoff once that package's intake format is
-      settled; the documented evidence table is the handoff for now.
+- [x] Revisit a closer `nomologR` handoff once that package's intake format is
+      settled. Done in v0.4.0 with `content_handoff()`.
 
 ### Interpretable output for researchers and students
 
@@ -513,9 +518,10 @@ Tracking: [#14](https://github.com/JUhalt/contentvalidR/issues/14).
       contents to confirm no dotfiles before upload. The first upload, on
       2026-09-16, expired unconfirmed. The 2026-09-18 resubmission passed the
       automated pretest and entered CRAN's `newbies` queue for manual review.
-- [ ] Confirm acceptance, verify the CRAN package page, and verify a clean
-      `install.packages("contentvalidR")`.
-- [ ] Update the README installation guidance once CRAN is live.
+- [x] Confirm acceptance, verify the CRAN package page, and verify a clean
+      `install.packages("contentvalidR")`. CRAN published 0.4.0 on 2026-09-28;
+      a clean install from CRAN was checked again on 2026-12-21.
+- [x] Update the README installation guidance once CRAN is live.
 
 ***
 
@@ -610,11 +616,9 @@ has a Wilson 95% lower limit near 0.51.
 - [x] Report intervals only. No mapping from content-validity statistics to
       priors; that question belongs to
       [nomologR#49](https://github.com/JUhalt/nomologR/issues/49).
-- [ ] Keep the additions table on nomologR#46 accurate, listing the version
-      that actually ships these columns. Updated on 2026-09-18 with the exact
-      method labels and the `panel_statistics` row. At release, replace
-      "merged, not yet released" with the shipping version and its release
-      date, so the table records what shipped (requested on #46).
+- [x] Keep the additions table on nomologR#46 accurate, listing the version
+      that actually ships these columns. It records contentvalidR 0.5.0,
+      released 2026-09-19, for the interval columns and `panel_statistics`.
 
 ***
 
@@ -1116,6 +1120,10 @@ is parked and what would move it into a release.
       each shortcoming with page references.
 - [ ] **rWG within-group agreement** (James, Demaree & Wolf, 1984). Designed for
       aggregating group ratings; no content-validity application was verified.
+- [ ] **Leave-one-judge-out checks beyond I-CVI**
+      ([#115](https://github.com/JUhalt/contentvalidR/issues/115)). `judge_validity()`
+      checks I-CVI only. CVR and Psa/Csv each need a rule for when the status
+      changes, which would be a package extension and waits for a decision.
 - [ ] **Three forms left as they were in 1.0.1**
       ([#111](https://github.com/JUhalt/contentvalidR/issues/111)): one form
       for `benchmark_set` in the two workflows, one separator for tied
