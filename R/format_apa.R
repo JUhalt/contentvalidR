@@ -63,11 +63,37 @@
 # APA table and its Markdown. The console printouts, the numbers in results
 # and stored text, and the handoff keep the ASCII hyphen, so nothing a
 # reader or downstream code parses depends on the locale. A hyphen becomes
-# the minus only where it starts a number: not after a letter, a digit or a
-# point ("Hinkin-Tracey", "A-1"), and not in the missing mark "--".
+# the minus only where it starts a number: not after a letter or digit of any
+# alphabet, a point, a closing bracket, a percent sign or a slash
+# ("Hinkin-Tracey", "A-1", "50%-60%"), and not in the missing mark "--".
 .apa_minus <- function(x) {
   if (!length(x)) return(x)
-  gsub("(?<![A-Za-z0-9_.-])-(?=[.0-9])", .minus_sign, x, perl = TRUE)
+  gsub("(?<![\\p{L}\\p{N}_.)%/-])-(?=[.0-9])", .minus_sign, x, perl = TRUE)
+}
+
+# The names a user gave, inside a sentence the package wrote. A name is
+# marked, with two private-use characters, while the sentence is built;
+# .around_labels() then applies one function to the package's words and
+# another to the names, and drops the marks. So an item called "-1" keeps
+# its hyphen in a note whose numbers take the minus sign.
+.label_open <- intToUtf8(0xE000L)
+.label_close <- intToUtf8(0xE001L)
+
+.mark_label <- function(x) {
+  if (!length(x)) return(x)
+  paste0(.label_open, x, .label_close)
+}
+
+.around_labels <- function(x, words = identity, labels = identity) {
+  if (!length(x)) return(x)
+  vapply(strsplit(x, .label_open, fixed = TRUE), function(part) {
+    # Every part but the first opens with a name, which ends at the mark.
+    rest <- part[-1L]
+    end <- regexpr(.label_close, rest, fixed = TRUE)
+    paste0(words(part[1L]),
+           paste0(labels(substr(rest, 1L, end - 1L)),
+                  words(substring(rest, end + 1L)), collapse = ""))
+  }, character(1))
 }
 
 # U+2212, built from its code point so that the source stays ASCII.

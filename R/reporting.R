@@ -301,15 +301,16 @@ as.data.frame.contentvalid_workflow <- function(x,
   tab <- as.data.frame(cols, stringsAsFactors = FALSE)
   names(tab) <- names_out
   if (length(at)) attr(tab, "display") <- stats::setNames(headings[at], names_out[at])
-  attr(tab, "note") <- .apa_minus(.report_note(
+  # The names in the note stay marked: content_report() drops the marks.
+  attr(tab, "note") <- .report_note(
     x, headings, has_missing = any(vapply(tab, function(v) any(v == .missing_mark),
                                           logical(1))),
     decisions = res$recommendation,
     # Read only when the table has an interval column, so never when it has
     # no columns at all.
-    flat = cols[[1]][flat],
+    flat = .mark_label(cols[[1]][flat]),
     res = res
-  ))
+  )
   tab
 }
 
@@ -363,7 +364,9 @@ as.data.frame.contentvalid_workflow <- function(x,
     # test rejects it, which the printout explains and so does the note.
     if (inherits(x, "contentvalid_sort") && is.data.frame(res) &&
         all(c("recommendation", "psa_low", "item") %in% names(res))) {
-      interval <- c(interval, .sort_interval_note(res, st))
+      named <- res
+      named$item <- .mark_label(res$item)
+      interval <- c(interval, .sort_interval_note(named, st))
     }
     # An interval with no width reads as certainty. A bootstrap interval has
     # none when every resample gave the same value, which is what the cell
@@ -564,7 +567,7 @@ as.data.frame.contentvalid_workflow <- function(x,
   groups <- if (all(short) && nlevels(counts) == 1L) {
     stats::setNames("every item", levels(counts))
   } else {
-    vapply(split(res$item[short], counts), .and_list, character(1))
+    vapply(split(.mark_label(res$item[short]), counts), .and_list, character(1))
   }
   rests <- sub("^unchanged$", "Unchanged", rests)
   paste0(.and_list(rests), " rest on the experts who rated the item in both ",
@@ -837,6 +840,7 @@ content_report <- function(x,
       sprintf("There are no %s to report.", unit)
     }
     if (format == "apa") {
+      attr(tab, "note") <- .around_labels(attr(tab, "note"), words = .apa_minus)
       attr(tab, "empty") <- empty
       class(tab) <- c("contentvalid_report", "data.frame")
       return(tab)
@@ -859,7 +863,10 @@ content_report <- function(x,
         if (length(note)) {
           # A Markdown paragraph may break across lines, so the note is
           # wrapped like the console.
-          note <- .md_symbols(gsub(.missing_mark, "\u2014", note, fixed = TRUE))
+          # The marks around names are dropped here too.
+          note <- .around_labels(note, words = function(v) {
+            .md_symbols(gsub(.missing_mark, "\u2014", .apa_minus(v), fixed = TRUE))
+          }, labels = .md_literal)
           c("", strwrap(paste0("*Note.* ", note), width = 79))
         })
     })
