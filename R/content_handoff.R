@@ -489,7 +489,7 @@
     tied <- character(0)
     if (is.data.frame(contrasts) && nrow(contrasts)) {
       own <- contrasts[contrasts$item == results$item[i], , drop = FALSE]
-      tied <- as.character(own$competitor[is.na(own$p_adj)])
+      tied <- sort(as.character(own$competitor[is.na(own$p_adj)]))
     }
     reason <- if (length(tied)) {
       paste0("; every judge rated the intended construct and ",

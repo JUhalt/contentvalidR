@@ -10,6 +10,12 @@
   glossary says it is not. Chance agreement now comes from exact integers for
   panels of up to 50 experts. No value changes by more than rounding error, and
   no printed output changes.
+* `htd()`, `rating_validity()` and `expert_validity(mode = "congruence")` list
+  tied competitors in alphabetical order, as `sort_validity()` does
+  ([#117](https://github.com/JUhalt/contentvalidR/issues/117)). They were listed
+  in the order of the rows, so the same data in another order could give
+  "C / B" for "B / C" in `strongest_competitor`, the interpretation and the
+  note in the handoff. No statistic or decision changes.
 
 # contentvalidR 1.0.1
 The update that goes to CRAN, which has 0.4.0; it is released on GitHub and

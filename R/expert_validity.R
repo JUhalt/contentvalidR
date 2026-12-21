@@ -638,8 +638,9 @@ expert_validity <- function(data,
         # it is a description beside the index, not a rule.
         if (nrow(competitors) > 0L && any(is.finite(competitors$mean_rating))) {
           mx <- max(competitors$mean_rating, na.rm = TRUE)
+          # Alphabetical, so a tie reads the same whatever the order of the rows.
           strongest <- paste(
-            competitors$objective[competitors$mean_rating %in% mx],
+            sort(as.character(competitors$objective[competitors$mean_rating %in% mx])),
             collapse = ", "
           )
         } else {
