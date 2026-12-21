@@ -1311,7 +1311,9 @@ decision rule counts.
 
 ## v1.0.1 - APA number forms and the CRAN update
 
-**Status:** In progress **Version:** `1.0.1` **Milestone:**
+**Status:** Released (1.0.1 on 2026-12-21, on GitHub, from which
+R-universe builds it); the CRAN submission is open **Version:** `1.0.1`
+**Milestone:**
 [v1.0.1](https://github.com/JUhalt/contentvalidR/milestone/9)
 
 The release that goes to CRAN as the update from 0.4.0, on GitHub and
@@ -1359,6 +1361,35 @@ add an R 4.5.0 job to the checks on GitHub Actions
 Submit 1.0.1 to CRAN once its checks are clean, and update the README
 and `tools/cran-release-date` when CRAN accepts it
 ([\#107](https://github.com/JUhalt/contentvalidR/issues/107)).
+
+------------------------------------------------------------------------
+
+## v1.0.2 - Fixes found after 1.0.1
+
+**Status:** In progress **Milestone:**
+[v1.0.2](https://github.com/JUhalt/contentvalidR/milestone/10)
+
+After 1.0.1 was tagged, the indices, tests, and power functions were
+checked against independent calculations on random data, and every
+workflow was run on shuffled rows and awkward labels. No wrong statistic
+was found beyond a rounding error in the last place. Four small faults
+were:
+
+Store a modified kappa of exactly 0 for 1 relevant rating of 4 on every
+R ([\#113](https://github.com/JUhalt/contentvalidR/issues/113)).
+
+List tied competitors alphabetically in every workflow, whatever the
+order of the rows
+([\#117](https://github.com/JUhalt/contentvalidR/issues/117)).
+
+Show a label as it was given in Markdown reports
+([\#119](https://github.com/JUhalt/contentvalidR/issues/119)).
+
+Keep item names as given in the note of the APA table
+([\#121](https://github.com/JUhalt/contentvalidR/issues/121)).
+
+Release 1.0.2. The maintainer decides when, and whether 1.0.1 or 1.0.2
+is the version submitted to CRAN.
 
 ------------------------------------------------------------------------
 
