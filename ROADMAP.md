@@ -1398,6 +1398,35 @@ Update the README and `tools/cran-release-date` when CRAN accepts it
 
 ------------------------------------------------------------------------
 
+## v1.1.0 - A policy that follows the evidence
+
+**Status:** In progress **Version:** `1.1.0`
+
+Let a change that breaks working code follow one minor release of
+notice, for all three tiers, and say how the package changes when the
+published evidence does. The maintainer asked for it on 2026-12-21.
+Major versions are kept for changes to the handoff contract, as agreed
+for the joint 1.0
+([nomologR#53](https://github.com/JUhalt/nomologR/issues/53)).
+
+Add `benchmark_label` to the `scale_summary` of both workflows, and
+announce the two changes below
+([\#111](https://github.com/JUhalt/contentvalidR/issues/111)).
+
+Release 1.1.0 once CRAN has decided on 1.0.2.
+
+## v1.2.0 - The announced changes
+
+**Status:** Planned **Version:** `1.2.0`
+
+`benchmark_set` holds the short code in
+[`sort_validity()`](https://juhalt.github.io/contentvalidR/reference/sort_validity.md)
+too.
+
+Tied competitors are joined by `" / "` in the item sort too.
+
+------------------------------------------------------------------------
+
 ## Future research
 
 **Milestone:** [Future
@@ -1453,14 +1482,10 @@ verified.
 checks I-CVI only. CVR and Psa/Csv each need a rule for when the status
 changes, which would be a package extension and waits for a decision.
 
-**Three forms left as they were in 1.0.1**
-([\#111](https://github.com/JUhalt/contentvalidR/issues/111)): one form
-for `benchmark_set` in the two workflows, one separator for tied
-competitors, and, jointly with nomologR, which columns the shared table
-printer drops first on a narrow console. Each changes a documented
-value, so each waits for a decision on its form and then follows the
-deprecation cycle in
-[`?contentvalidR`](https://juhalt.github.io/contentvalidR/reference/contentvalidR-package.md).
+**Which columns a narrow console drops first**
+([\#111](https://github.com/JUhalt/contentvalidR/issues/111)): one
+written order, agreed with nomologR, which shares the style of the table
+printer. The other two items of \#111 are under v1.1.0 and v1.2.0.
 
 Interactive teaching applications, a methodological package paper, and
 research on whether guided output improves applied decisions. These are

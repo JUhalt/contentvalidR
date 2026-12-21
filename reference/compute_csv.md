@@ -39,8 +39,11 @@ compute_csv(
 
 A data.frame with one row per item and columns `item`, `target`,
 `n_total`, `n`, `n_missing`, `n_target`, `competitor`, `n_other_max`,
-and `csv`. It prints as a formatted table in APA style; the values
-themselves are unrounded, and
+and `csv`. Tied competitors are joined by `"; "`. **Notice:** from 1.2.0
+they are joined by `" / "`, as in
+[`htd()`](https://juhalt.github.io/contentvalidR/reference/htd.md). It
+prints as a formatted table in APA style; the values themselves are
+unrounded, and
 [`as.data.frame()`](https://rdrr.io/r/base/as.data.frame.html) returns
 the plain data frame.
 

@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="index.html">contentvalidR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.2.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -520,6 +520,19 @@ Release-candidate day came early, on 2026-11-21. Because 1.0.0 followed the cand
 <li><label><input type="checkbox">Update the README and <code>tools/cran-release-date</code> when CRAN accepts it (<a href="https://github.com/JUhalt/contentvalidR/issues/107" class="external-link">#107</a>).</label></li>
 </ul><hr></div>
 <div class="section level2">
+<h2 id="v110---a-policy-that-follows-the-evidence">v1.1.0 - A policy that follows the evidence<a class="anchor" aria-label="anchor" href="#v110---a-policy-that-follows-the-evidence"></a></h2>
+<p><strong>Status:</strong> In progress <strong>Version:</strong> <code>1.1.0</code></p>
+<ul class="task-list"><li><label><input type="checkbox" checked>Let a change that breaks working code follow one minor release of notice, for all three tiers, and say how the package changes when the published evidence does. The maintainer asked for it on 2026-12-21. Major versions are kept for changes to the handoff contract, as agreed for the joint 1.0 (<a href="https://github.com/JUhalt/nomologR/issues/53" class="external-link">nomologR#53</a>).</label></li>
+<li><label><input type="checkbox" checked>Add <code>benchmark_label</code> to the <code>scale_summary</code> of both workflows, and announce the two changes below (<a href="https://github.com/JUhalt/contentvalidR/issues/111" class="external-link">#111</a>).</label></li>
+<li><label><input type="checkbox">Release 1.1.0 once CRAN has decided on 1.0.2.</label></li>
+</ul></div>
+<div class="section level2">
+<h2 id="v120---the-announced-changes">v1.2.0 - The announced changes<a class="anchor" aria-label="anchor" href="#v120---the-announced-changes"></a></h2>
+<p><strong>Status:</strong> Planned <strong>Version:</strong> <code>1.2.0</code></p>
+<ul class="task-list"><li><label><input type="checkbox"><code>benchmark_set</code> holds the short code in <code><a href="reference/sort_validity.html">sort_validity()</a></code> too.</label></li>
+<li><label><input type="checkbox">Tied competitors are joined by <code>" / "</code> in the item sort too.</label></li>
+</ul><hr></div>
+<div class="section level2">
 <h2 id="future-research">Future research<a class="anchor" aria-label="anchor" href="#future-research"></a></h2>
 <p><strong>Milestone:</strong> <a href="https://github.com/JUhalt/contentvalidR/milestone/3" class="external-link">Future research</a></p>
 <p>Evidence-reviewed items that are not release commitments. Each records why it is parked and what would move it into a release.</p>
@@ -529,7 +542,7 @@ Release-candidate day came early, on 2026-11-21. Because 1.0.0 followed the cand
 <li><label><input type="checkbox" checked><strong>Hernández-Nieto’s content validity coefficient (Ccv)</strong>: added for comparison only, beside Aiken’s V in <code>expert_validity(legacy = TRUE)</code>, after reading the full text (Hernández-Nieto, 2002, pp. 111-160). It never decides anything: it uses only the mean rating, so it cannot reflect agreement despite the book’s claim; its chance correction, (1/J)^J, ignores the ratings and the number of scale points; on a scale starting at 0 it is Aiken’s V; and its .80 and .90 bands are not derived, nor kept to by the book’s own examples. <code><a href="reference/expert_validity.html">?expert_validity</a></code> documents each shortcoming with page references.</label></li>
 <li><label><input type="checkbox"><strong>rWG within-group agreement</strong> (James, Demaree &amp; Wolf, 1984). Designed for aggregating group ratings; no content-validity application was verified.</label></li>
 <li><label><input type="checkbox"><strong>Leave-one-judge-out checks beyond I-CVI</strong> (<a href="https://github.com/JUhalt/contentvalidR/issues/115" class="external-link">#115</a>). <code><a href="reference/judge_validity.html">judge_validity()</a></code> checks I-CVI only. CVR and Psa/Csv each need a rule for when the status changes, which would be a package extension and waits for a decision.</label></li>
-<li><label><input type="checkbox"><strong>Three forms left as they were in 1.0.1</strong> (<a href="https://github.com/JUhalt/contentvalidR/issues/111" class="external-link">#111</a>): one form for <code>benchmark_set</code> in the two workflows, one separator for tied competitors, and, jointly with nomologR, which columns the shared table printer drops first on a narrow console. Each changes a documented value, so each waits for a decision on its form and then follows the deprecation cycle in <code><a href="reference/contentvalidR-package.html">?contentvalidR</a></code>.</label></li>
+<li><label><input type="checkbox"><strong>Which columns a narrow console drops first</strong> (<a href="https://github.com/JUhalt/contentvalidR/issues/111" class="external-link">#111</a>): one written order, agreed with nomologR, which shares the style of the table printer. The other two items of #111 are under v1.1.0 and v1.2.0.</label></li>
 <li><label><input type="checkbox">Interactive teaching applications, a methodological package paper, and research on whether guided output improves applied decisions. These are not methods questions and are scoped separately.</label></li>
 </ul><hr></div>
 <div class="section level2">

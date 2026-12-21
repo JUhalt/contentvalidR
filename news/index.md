@@ -1,5 +1,50 @@
 # Changelog
 
+## contentvalidR (development version)
+
+### A policy that follows the evidence
+
+- A change that breaks working code now takes one minor release of
+  notice, for every function, argument and returned field. Version 1.0
+  asked the recommended workflows and the component indices to wait for
+  a major release. A new major version is kept for a change to the
+  handoff to nomologR, whose contract is unchanged.
+- [`?contentvalidR`](https://juhalt.github.io/contentvalidR/reference/contentvalidR-package.md)
+  has a new section, “When the evidence changes”. A result found to be
+  wrong is corrected in the next release. A better supported method is
+  added as an option first, and a default changes only when published
+  evidence supports it, after one minor release of notice.
+
+### New
+
+- The `scale_summary` of
+  [`sort_validity()`](https://juhalt.github.io/contentvalidR/reference/sort_validity.md)
+  and
+  [`rating_validity()`](https://juhalt.github.io/contentvalidR/reference/rating_validity.md)
+  gains `benchmark_label`, the label of the Colquitt et al. (2019)
+  benchmark set
+  ([\#111](https://github.com/JUhalt/contentvalidR/issues/111)).
+
+### Changes announced for 1.2.0
+
+Nothing changes yet; code that reads these values can be updated now
+([\#111](https://github.com/JUhalt/contentvalidR/issues/111)).
+
+- `benchmark_set` in the `scale_summary` of
+  [`sort_validity()`](https://juhalt.github.io/contentvalidR/reference/sort_validity.md)
+  will hold the short code, such as `"overall"`, as it does in
+  [`rating_validity()`](https://juhalt.github.io/contentvalidR/reference/rating_validity.md).
+  Read `benchmark_label` for the label.
+- `competitor` in the results of
+  [`sort_validity()`](https://juhalt.github.io/contentvalidR/reference/sort_validity.md)
+  and
+  [`compute_csv()`](https://juhalt.github.io/contentvalidR/reference/compute_csv.md)
+  will join tied constructs with `" / "` rather than `"; "`, as
+  [`rating_validity()`](https://juhalt.github.io/contentvalidR/reference/rating_validity.md),
+  [`htd()`](https://juhalt.github.io/contentvalidR/reference/htd.md) and
+  [`anova_content()`](https://juhalt.github.io/contentvalidR/reference/anova_content.md)
+  do.
+
 ## contentvalidR 1.0.2
 
 The update that goes to CRAN, which has 0.4.0; it is released on GitHub

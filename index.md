@@ -288,13 +288,14 @@ in an item sort.
 ## What you can rely on
 
 The six workflows, the object contract they share, and the handoff to
-empirical validation are stable: breaking changes wait for a major
-version and never arrive without a deprecation cycle. Component indices
-and planning helpers are supported to the same standard and may gain
-arguments. Auxiliary and compatibility helpers are the exception: one
-may be removed in a minor release, after one minor release of warning. A
+empirical validation are stable: a change that breaks working code is
+announced at least one minor release before it is made. Component
+indices, planning helpers, and auxiliary helpers follow the same rule. A
 changed default is treated as a breaking change, because it can silently
-change published numbers. See
+change published numbers. The package follows the published research: a
+result found to be wrong is corrected in the next release, and a better
+supported method is added as an option before it can become a default.
+See
 [`?contentvalidR`](https://juhalt.github.io/contentvalidR/reference/contentvalidR-package.md)
 for the full policy.
 

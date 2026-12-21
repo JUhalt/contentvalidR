@@ -301,7 +301,13 @@ construct:
   and
   [`interpret_colquitt()`](https://juhalt.github.io/contentvalidR/reference/interpret_colquitt.md)
   return both forms, the code as `benchmark_set` and the label as
-  `benchmark_label`.
+  `benchmark_label`. From 1.2.0
+  [`sort_validity()`](https://juhalt.github.io/contentvalidR/reference/sort_validity.md)
+  holds the code here too.
+
+- `benchmark_label`:
+
+  The label of the benchmark set, the same in both workflows.
 
 - `evidence`:
 

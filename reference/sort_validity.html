@@ -47,7 +47,7 @@ Colquitt et al.'s."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">contentvalidR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.2.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -232,7 +232,9 @@ missing.</p></dd>
 
 <dt><code>competitor</code></dt>
 <dd><p>The other construct judges chose most often, with
-ties joined by <code>"; "</code>; <code>NA</code> when no judge chose another construct.</p></dd>
+ties joined by <code>"; "</code>; <code>NA</code> when no judge chose another construct.
+<strong>Notice:</strong> from 1.2.0 ties are joined by <code>" / "</code>, as in
+<code><a href="rating_validity.html">rating_validity()</a></code>.</p></dd>
 
 <dt><code>n_other_max</code></dt>
 <dd><p>Assignments to the competitor.</p></dd>
@@ -315,7 +317,12 @@ same name from <code><a href="rating_validity.html">rating_validity()</a></code>
 that reads both workflows should not compare the two columns
 directly. <code><a href="colquitt_benchmarks.html">colquitt_benchmarks()</a></code> and <code><a href="interpret_colquitt.html">interpret_colquitt()</a></code> return
 both forms, the code as <code>benchmark_set</code> and the label as
-<code>benchmark_label</code>.</p></dd>
+<code>benchmark_label</code>. <strong>Notice:</strong> from 1.2.0 this column holds the
+code too. Read <code>benchmark_label</code> for the label.</p></dd>
+
+<dt><code>benchmark_label</code></dt>
+<dd><p>The label of the benchmark set, the same in
+both workflows.</p></dd>
 
 <dt><code>benchmark_applicable</code></dt>
 <dd><p>Whether the Colquitt et al. (2019) levels

@@ -25,7 +25,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">contentvalidR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.2.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -157,8 +157,9 @@ contract they share (<code>results</code>,
 vocabulary (<code>Supported</code>, <code>Review</code>, <code>Insufficient data</code>, <code>Descriptive only</code>); and <code><a href="content_handoff.html">content_handoff()</a></code>, <code><a href="content_evidence.html">content_evidence()</a></code>, <code><a href="content_report.html">content_report()</a></code>,
 <code><a href="compare_rounds.html">compare_rounds()</a></code>, <code><a href="as.data.frame.contentvalid_workflow.html">as.data.frame.contentvalid_workflow()</a></code>, and
 <code><a href="contentvalid_glossary.html">contentvalid_glossary()</a></code>.</p>
-<p>Tier 1 will not change in a way that breaks working code except across a
-major version, and never without the deprecation cycle below.</p>
+<p>Tier 1 does not change in a way that breaks working code without the
+deprecation cycle below. A result found to be wrong is the one exception; see
+<em>When the evidence changes</em>.</p>
 <p><strong>Tier 2, the component indices and planning helpers.</strong>
 <code><a href="aikens_v.html">aikens_v()</a></code>, <code><a href="cvi.html">cvi()</a></code>, <code><a href="cvr.html">cvr()</a></code>, <code><a href="ioc.html">ioc()</a></code>, <code><a href="htc.html">htc()</a></code>, <code><a href="htd.html">htd()</a></code>, <code><a href="compute_psa.html">compute_psa()</a></code>,
 <code><a href="compute_csv.html">compute_csv()</a></code>, <code><a href="anova_content.html">anova_content()</a></code>, <code><a href="panel_agreement.html">panel_agreement()</a></code>, <code><a href="expert_power.html">expert_power()</a></code>,
@@ -172,9 +173,8 @@ break working code goes through the deprecation cycle.</p>
 <code><a href="qfactor_content.html">qfactor_content()</a></code>, <code><a href="reproducibility_phi.html">reproducibility_phi()</a></code>, <code><a href="signal_detection.html">signal_detection()</a></code>,
 <code><a href="simulate_anova_power.html">simulate_anova_power()</a></code>, and <code><a href="simulate_csv_power.html">simulate_csv_power()</a></code>.</p>
 <p>These are kept for continuity with older analyses and for sensitivity
-checks. They are not recommended workflows, and they are the one exception
-in the deprecation cycle below: after its warning, a Tier 3 helper may be
-removed in a minor release (step 3).</p>
+checks. They are not recommended workflows, but the same deprecation cycle
+covers them.</p>
 <p>Anything else is internal: functions whose names begin with a dot, anything
 reached with <code>:::</code>, and the exact wording of printed output. Internals can
 change in any release.</p>
@@ -188,14 +188,13 @@ use instead. An argument warns when it is passed; a returned field cannot
 warn when it is read, so its documentation carries the notice instead.</p></li>
 <li><p>The notice stands for <strong>at least one minor release</strong>, so code has a
 version in which it both runs and tells you what to change.</p></li>
-<li><p>Removal follows. Before 1.0 it came in a minor release. From 1.0
-onward a Tier 1 or Tier 2 function, argument, or returned field is
-removed only in a major release. A Tier 3 helper, or an argument or
-returned field of one, is the exception: it may be removed in a minor
-release, after its one minor release of warning.</p></li>
-<li><p><code>NEWS.md</code> records both the deprecation and the removal, with the
-replacement.</p></li>
-</ol><p><code><a href="anova_content.html">anova_content()</a></code> supplies an example of each kind. Its <code>posthoc</code> argument
+<li><p>The removal or change follows in a later minor release: what 1.1.0
+announces, 1.2.0 may change. This holds for all three tiers.</p></li>
+<li><p><code>NEWS.md</code> records both the notice and the change, with the replacement.</p></li>
+</ol><p>Version 1.0 asked Tiers 1 and 2 to wait for a major release instead. From
+1.1.0 a new major version is kept for a change to the contract of the
+handoff, which contentvalidR and <code>nomologR</code> make together.</p>
+<p><code><a href="anova_content.html">anova_content()</a></code> supplies an example of each kind. Its <code>posthoc</code> argument
 was deprecated in the first release, warned through every release to 0.6.0,
 and was removed in 0.7.0. Its <code>posthoc_pass</code> returned column, a duplicate of
 <code>contrast_pass</code>, could not warn when read, so it was documented as
@@ -220,15 +219,27 @@ statistics <code>competitor IOC</code> and <code>IOC margin</code> gave way to <
 the two mean ratings. <code>NEWS.md</code> gives the reason for each.</p>
     </div>
     <div class="section level2">
-    <h2 id="changing-a-default">Changing a default<a class="anchor" aria-label="anchor" href="#changing-a-default"></a></h2>
+    <h2 id="when-the-evidence-changes">When the evidence changes<a class="anchor" aria-label="anchor" href="#when-the-evidence-changes"></a></h2>
 
 
-<p>A changed default can silently change published numbers, so it is treated
-as a breaking change even though no code fails. When a default changes, the
-release notes say what changed, why the evidence supports it, and which
-argument restores the previous behavior. Defaults are chosen from published
-evidence; when that evidence is contested, the contested option is available
-through an argument rather than made the default.</p>
+<p>contentvalidR follows the published research, so its methods can change when
+the research does.</p><ul><li><p><strong>A result found to be wrong</strong> is corrected in the next release,
+without waiting for the deprecation cycle. Keeping it would keep wrong
+values in use.</p></li>
+<li><p><strong>A better supported method</strong> is added first as an option, chosen
+through an argument, once its published basis has been checked.</p></li>
+<li><p><strong>A default</strong> changes only when published evidence supports the
+change. A changed default can silently change published numbers, so it is
+treated as a breaking change even though no code fails: it takes at least
+one minor release of notice. When the evidence is contested, the contested
+method stays an option and does not become the default.</p></li>
+<li><p><strong>A method the research no longer supports</strong> goes through the
+deprecation cycle.</p></li>
+</ul><p>In each case <code>NEWS.md</code> says what changed, names the source, and names the
+argument that restores the earlier behavior where one exists. To reproduce
+an earlier analysis exactly, report the package version and install that
+release, for example with
+<code>remotes::install_github("JUhalt/contentvalidR@v1.0.2")</code>.</p>
     </div>
     <div class="section level2">
     <h2 id="the-handoff-schema">The handoff schema<a class="anchor" aria-label="anchor" href="#the-handoff-schema"></a></h2>

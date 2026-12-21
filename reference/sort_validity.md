@@ -154,7 +154,9 @@ user-facing interpretation; see
 - `competitor`:
 
   The other construct judges chose most often, with ties joined by
-  `"; "`; `NA` when no judge chose another construct.
+  `"; "`; `NA` when no judge chose another construct. **Notice:** from
+  1.2.0 ties are joined by `" / "`, as in
+  [`rating_validity()`](https://juhalt.github.io/contentvalidR/reference/rating_validity.md).
 
 - `n_other_max`:
 
@@ -255,7 +257,12 @@ construct:
   and
   [`interpret_colquitt()`](https://juhalt.github.io/contentvalidR/reference/interpret_colquitt.md)
   return both forms, the code as `benchmark_set` and the label as
-  `benchmark_label`.
+  `benchmark_label`. **Notice:** from 1.2.0 this column holds the code
+  too. Read `benchmark_label` for the label.
+
+- `benchmark_label`:
+
+  The label of the benchmark set, the same in both workflows.
 
 - `benchmark_applicable`:
 
