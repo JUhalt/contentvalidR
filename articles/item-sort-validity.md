@@ -427,7 +427,7 @@ target scale's
 mean.](item-sort-validity_files/figure-html/sort-map-1.png)
 
 Psa and Csv are shown jointly, review items are labeled by default, and
-target- scale averages are added as triangles. This makes it easier to
+target-scale averages are added as triangles. This makes it easier to
 distinguish a correspondence problem (low Psa) from a construct-overlap
 problem (low or negative Csv). The map does not draw Colquitt cutoff
 regions across individual items because those empirical norms were

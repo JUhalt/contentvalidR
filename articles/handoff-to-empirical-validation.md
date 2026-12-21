@@ -46,7 +46,7 @@ fit$results[, c("item", "N", "V", "I_CVI", "kappa_mod", "status")]
 handoff <- content_handoff(fit)
 handoff
 #> <contentvalid_handoff> Handoff to empirical validation (schema version 1)
-#> Workflow: expert-panel (relevance) | contentvalidR 1.0.0 | 2026-11-22
+#> Workflow: expert-panel (relevance) | contentvalidR 1.0.1 | 2026-12-21
 #> Items carried forward: 3 of 5
 #> Carried when status is: Supported
 #> Constructs: none in this design; the panel rated one item set.
@@ -284,8 +284,10 @@ that sentence, and `provenance` records the analysis that produced it:
 ``` r
 
 ev <- handoff$item_evidence
-sprintf("%d of %d items were carried forward (%s); %d were held back.",
-        length(handoff$items), length(unique(ev$item)),
+# APA spells out a number that opens a sentence, so the sentence opens with
+# a word.
+sprintf("Of %d items, %d were carried forward (%s); %d were held back.",
+        length(unique(ev$item)), length(handoff$items),
         paste(handoff$provenance$keep, collapse = ", "), sum(!ev$carried))
-#> [1] "3 of 5 items were carried forward (Supported); 2 were held back."
+#> [1] "Of 5 items, 3 were carried forward (Supported); 2 were held back."
 ```

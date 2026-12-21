@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">contentvalidR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -75,7 +75,7 @@
       <h1>How to Read contentvalidR Output</h1>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/JUhalt/contentvalidR/blob/v1.0.0/vignettes/reading-output.Rmd" class="external-link"><code>vignettes/reading-output.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/JUhalt/contentvalidR/blob/master/vignettes/reading-output.Rmd" class="external-link"><code>vignettes/reading-output.Rmd</code></a></small>
       <div class="d-none name"><code>reading-output.Rmd</code></div>
     </div>
 
@@ -139,11 +139,11 @@ numbers</td>
 </table>
 <p>The unit of analysis in <code>results</code> differs by workflow, and
 this catches people out. <code><a href="../reference/sort_validity.html">sort_validity()</a></code>,
-<code><a href="../reference/rating_validity.html">rating_validity()</a></code>, and <code><a href="../reference/expert_validity.html">expert_validity()</a></code>
-return <strong>one row per item</strong>. <code><a href="../reference/judge_validity.html">judge_validity()</a></code>
-returns <strong>one row per judge</strong>.
-<code><a href="../reference/domain_validity.html">domain_validity()</a></code> returns <strong>one row per blueprint
-cell</strong>.</p>
+<code><a href="../reference/rating_validity.html">rating_validity()</a></code>, <code><a href="../reference/expert_validity.html">expert_validity()</a></code>, and
+<code><a href="../reference/delphi_validity.html">delphi_validity()</a></code> return <strong>one row per item</strong>.
+<code><a href="../reference/judge_validity.html">judge_validity()</a></code> returns <strong>one row per
+judge</strong>. <code><a href="../reference/domain_validity.html">domain_validity()</a></code> returns <strong>one row
+per blueprint cell</strong>.</p>
 <p>Every <code>results</code> table carries a <code>status</code> column
 drawn from a shared vocabulary:</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
@@ -277,10 +277,15 @@ Association, 2020, Section 6.36). A statistic that cannot exceed 1, such
 as a proportion or a <em>p</em> value, is printed without a leading zero
 (.90). One that can exceed 1 keeps it (0.57). A <em>p</em> value below
 .001 is printed as &lt; .001, and one that would round to 1 as &gt;
-.999. Exact ties round half up, so 5 of 8 judges (.625) prints as .63. A
-value that could not be computed prints as <code>--</code>, and the
-printout says why. The <code>results</code> table keeps every value at
-full precision.</p>
+.999. The APA table from <code><a href="../reference/content_report.html">content_report()</a></code> uses the forms an
+APA table uses: its cells write <code>&lt;.001</code> and
+<code>&gt;.999</code> without the space, and a negative number, in the
+cells and in the note beneath them, takes a true minus sign, which is
+longer than a hyphen. The printouts of the fits keep
+<code>&lt; .001</code> and the hyphen. Exact ties round half up, so 5 of
+8 judges (.625) prints as .63. A value that could not be computed prints
+as <code>--</code>, and the printout says why. The <code>results</code>
+table keeps every value at full precision.</p>
 <p>In a narrow console, columns that do not fit are left out from the
 right, never the item, its decision or the statistic the decision rests
 on, and a line beneath the table names them and the call that shows
@@ -538,9 +543,15 @@ items, not the judges:</p>
 <p><code>fragile</code> is <code>TRUE</code> for an item whose review
 status would change if one judge were removed, which happens when the
 item is one judge away from the other side of the CVI criterion for its
-panel size: at the criterion, or one short of it. Every judge on one
-side of such an item changes it alike, so it is a fact about the item
-and no judge is flagged for it.</p>
+panel size: at the criterion, or one short of it, depending on the panel
+size. Every judge on one side of such an item changes it alike, so it is
+a fact about the item and no judge is flagged for it.</p>
+<p>Here <code>Item1</code> to <code>Item4</code> sit exactly at the
+criterion, with 7 of 8 judges rating them relevant, but they are not
+fragile: without any one judge they still have at least 6 of 7, which
+meets the criterion of 6 for a panel of 7. An item at 5 of 6 would be
+fragile, because without one of those five judges it has 4 of 5, which
+misses the criterion of 5 for a panel of 5.</p>
 <p>The panel-level dependability coefficient answers a planning
 question:</p>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
@@ -814,7 +825,7 @@ methodological best practices. <em>Journal of Business and Psychology,
 validity. <em>Nursing Research, 35</em>(6), 382–385. <a href="https://doi.org/10.1097/00006199-198611000-00017" class="external-link uri">https://doi.org/10.1097/00006199-198611000-00017</a></p>
 <p>Newcombe, R. G. (1998). Two-sided confidence intervals for the single
 proportion: Comparison of seven methods. <em>Statistics in Medicine,
-17</em>(8), 857–872. <a href="https://doi.org/10/cpchjg" class="external-link uri">https://doi.org/10/cpchjg</a></p>
+17</em>(8), 857–872. <a href="https://doi.org/10.1002/(SICI)1097-0258(19980430)17:8%3C857::AID-SIM777%3E3.0.CO;2-E" class="external-link uri">https://doi.org/10.1002/(SICI)1097-0258(19980430)17:8%3C857::AID-SIM777%3E3.0.CO;2-E</a></p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

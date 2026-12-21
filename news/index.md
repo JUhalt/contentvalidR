@@ -1,5 +1,195 @@
 # Changelog
 
+## contentvalidR 1.0.1
+
+The update that goes to CRAN, which has 0.4.0; it is released on GitHub
+and R-universe first. Read it with the 1.0.0 notes below, which list
+every change since 0.10.1. 1.0.1 adds the table forms of APA style and
+the fixes from a last review before the CRAN submission, and it requires
+R 4.5.0 or later. No computed value changes, and the handoff is
+unchanged.
+
+### A newer version of R
+
+- contentvalidR now requires R 4.5.0 or later; 1.0.0 required R 4.0.0 or
+  later ([\#109](https://github.com/JUhalt/contentvalidR/issues/109)).
+  No code needed the change: R 4.5.0 is now the minimum for every R
+  package by the same maintainer. On an older R,
+  `remotes::install_github("JUhalt/contentvalidR@v1.0.0")` installs
+  1.0.0 from GitHub. The checks on GitHub Actions add R 4.5.0 to the
+  current R release, the one before it and R-devel, and the “Versions of
+  R” section of
+  [`?contentvalidR`](https://juhalt.github.io/contentvalidR/reference/contentvalidR-package.md)
+  now states the requirement instead of saying that an older R is
+  dropped only when it prevents a correct implementation.
+
+### APA table forms
+
+- The APA table from
+  [`content_report()`](https://juhalt.github.io/contentvalidR/reference/content_report.md)
+  and its Markdown write numbers in the table forms of APA style, as
+  decided with nomologR, which follows the same rules. A *p* cell reads
+  `<.001` or `>.999`, without the space that a sentence keeps (“*p* \<
+  .001”). A negative number takes the minus sign (U+2212) instead of a
+  hyphen, in the cells and in the table’s note, so a congruence table’s
+  lowest IOC reads −.50. The cells hold the minus in every locale, so
+  the table is the same everywhere. Printing it shows a hyphen in a
+  session whose locale is not UTF-8, and in a document knitted to PDF,
+  whose LaTeX engine stops at the minus; Markdown printed into such a
+  document as Markdown (`results = "asis"`) gets the minus of LaTeX
+  itself. The `"data.frame"` format, the printouts of the fits, and the
+  handoff are unchanged and stay ASCII.
+- The congruence table that a fit prints when its `target_ioc` column
+  has been removed writes its mean ratings, which run from -1 to 1,
+  without a leading zero, as APA asks for a value that cannot exceed 1.
+
+### Bug fixes
+
+- [`expert_validity()`](https://juhalt.github.io/contentvalidR/reference/expert_validity.md)
+  now checks `ioc_cut` in every mode, not only in congruence mode.
+  `ioc_cut` has been the tenth argument since 1.0.0, ahead of
+  `proportion_ci`. A call written for 0.4.0 that passed `proportion_ci`
+  by position therefore landed in `ioc_cut`, which the relevance and
+  essentiality modes ignored, and Wilson intervals were used without a
+  message. Such a call now stops and says to pass `proportion_ci` and
+  the arguments after it by name. Check any call that passes arguments
+  by position past `target_col`.
+- [`sort_validity()`](https://juhalt.github.io/contentvalidR/reference/sort_validity.md),
+  [`compute_psa()`](https://juhalt.github.io/contentvalidR/reference/compute_psa.md)
+  and
+  [`compute_csv()`](https://juhalt.github.io/contentvalidR/reference/compute_csv.md)
+  now stop when a target construct never appears among the assigned
+  constructs but matches one ignoring case or as a number (“A” and “a”,
+  or 1 and “1.0”), and the message names both sets of labels. Before,
+  every target count was 0 and every item was flagged for review, with
+  no message. They also warn when not one assignment in the data equals
+  its item’s target.
+- `expert_validity(mode = "congruence")` now stops when `target_col`
+  names a column the data do not have. Before, it described every item
+  as if no target had been given. Leaving `target_col` at its default,
+  on data without that column, still describes the items.
+- A lenient or severe judge’s sentence in
+  [`judge_validity()`](https://juhalt.github.io/contentvalidR/reference/judge_validity.md)
+  rounds the severity half up, as the table beside it does.
+
+### Clearer messages
+
+- Errors from
+  [`expert_validity()`](https://juhalt.github.io/contentvalidR/reference/expert_validity.md)
+  name `data`, the argument you passed, not `ratings` or `essential`,
+  the arguments of the
+  [`aikens_v()`](https://juhalt.github.io/contentvalidR/reference/aikens_v.md),
+  [`cvr()`](https://juhalt.github.io/contentvalidR/reference/cvr.md) and
+  [`ioc()`](https://juhalt.github.io/contentvalidR/reference/ioc.md)
+  functions it calls. They also name the column at fault: a text column
+  (with a value that is not a number), a missing column in congruence
+  data, or essentiality ratings coded other than 0 and 1, which are told
+  to code essential as 1 and every other answer as 0.
+- When a judge-by-item table is not numeric, the error from
+  [`expert_validity()`](https://juhalt.github.io/contentvalidR/reference/expert_validity.md),
+  [`judge_validity()`](https://juhalt.github.io/contentvalidR/reference/judge_validity.md),
+  [`panel_agreement()`](https://juhalt.github.io/contentvalidR/reference/panel_agreement.md)
+  and
+  [`aikens_v()`](https://juhalt.github.io/contentvalidR/reference/aikens_v.md)
+  names every column at fault and says the table needs one row per judge
+  and one column per item, so data with one row per rating must be
+  reshaped first.
+- A blank assigned construct in item-sort data gets an error that says
+  to code an item a judge did not sort as `NA`, for example with
+  `read.csv(file, na.strings = c("", "NA"))`.
+- [`rating_validity()`](https://juhalt.github.io/contentvalidR/reference/rating_validity.md),
+  [`htc()`](https://juhalt.github.io/contentvalidR/reference/htc.md),
+  [`htd()`](https://juhalt.github.io/contentvalidR/reference/htd.md) and
+  [`judge_validity()`](https://juhalt.github.io/contentvalidR/reference/judge_validity.md)
+  report ratings outside the scale with the range observed and the
+  bounds in force, say which bounds are the defaults, and say which
+  arguments to set.
+- [`content_handoff()`](https://juhalt.github.io/contentvalidR/reference/content_handoff.md)
+  and
+  [`content_report()`](https://juhalt.github.io/contentvalidR/reference/content_report.md)
+  given a
+  [`content_evidence()`](https://juhalt.github.io/contentvalidR/reference/content_evidence.md)
+  result say that it combines stages and is not a fitted workflow, and
+  point to each stage’s fit, to `$carried` for the carried items, and to
+  [`as.data.frame()`](https://rdrr.io/r/base/as.data.frame.html) for the
+  evidence table.
+- [`compare_rounds()`](https://juhalt.github.io/contentvalidR/reference/compare_rounds.md)
+  given a single list of fitted workflows says to pass the fits as
+  separate arguments or with `do.call(compare_rounds, fits)`. Before, it
+  said it needed at least two fits.
+- `content_report(include = "flagged")` with nothing flagged says “No
+  items were flagged for review.” (or judges, or blueprint cells) where
+  it said “No units matched the requested selection.”, and no longer
+  points to a Markdown table that does not exist.
+
+### Documentation
+
+- [`?contentvalidR`](https://juhalt.github.io/contentvalidR/reference/contentvalidR-package.md)
+  gains a “Getting started” section naming
+  [`vignette("getting-started")`](https://juhalt.github.io/contentvalidR/articles/getting-started.md),
+  the workflow vignettes, and the example files in `inst/extdata`.
+- [`?sort_validity`](https://juhalt.github.io/contentvalidR/reference/sort_validity.md)
+  and
+  [`?rating_validity`](https://juhalt.github.io/contentvalidR/reference/rating_validity.md)
+  list the columns of `scale_summary`. `benchmark_set` holds the
+  benchmark’s label in
+  [`sort_validity()`](https://juhalt.github.io/contentvalidR/reference/sort_validity.md)
+  and its code in
+  [`rating_validity()`](https://juhalt.github.io/contentvalidR/reference/rating_validity.md);
+  each page says which, with the codes and labels, and points to
+  [`interpret_colquitt()`](https://juhalt.github.io/contentvalidR/reference/interpret_colquitt.md),
+  which returns both.
+- [`?sort_validity`](https://juhalt.github.io/contentvalidR/reference/sort_validity.md)
+  says that an item a judge did not sort is coded `NA`, and that a blank
+  label is an error.
+  [`?expert_validity`](https://juhalt.github.io/contentvalidR/reference/expert_validity.md)
+  says that a `target_col` given by name that the data lack is an error.
+- [`?compare_rounds`](https://juhalt.github.io/contentvalidR/reference/compare_rounds.md),
+  [`?content_evidence`](https://juhalt.github.io/contentvalidR/reference/content_evidence.md),
+  [`?sort_power`](https://juhalt.github.io/contentvalidR/reference/sort_power.md)
+  and
+  [`?content_structure`](https://juhalt.github.io/contentvalidR/reference/content_structure.md)
+  name every component they return; the methods page points to its
+  summary() section below, not above; and
+  [`?expert_power`](https://juhalt.github.io/contentvalidR/reference/expert_power.md)
+  writes .50 without a leading zero.
+- The glossary’s `share` is a proportion from 0 to 1, printed as a
+  percentage, as
+  [`domain_validity()`](https://juhalt.github.io/contentvalidR/reference/domain_validity.md)
+  stores it.
+- [`vignette("reading-output")`](https://juhalt.github.io/contentvalidR/articles/reading-output.md)
+  says when an item is fragile in the panel size’s terms, with the
+  page’s own example; lists
+  [`delphi_validity()`](https://juhalt.github.io/contentvalidR/reference/delphi_validity.md)
+  among the workflows with one row per item; and says where the APA
+  table of
+  [`content_report()`](https://juhalt.github.io/contentvalidR/reference/content_report.md)
+  follows the table forms of APA style while the printouts keep `< .001`
+  and the hyphen.
+- The vignettes show every line a reader needs to rerun them: the helper
+  that reads an example file, and the seed behind the construct-rating
+  data. Sentences in the reporting scaffolds no longer open with a
+  numeral, as APA asks, and their hand-built tables write `<.001` and
+  `>.999`.
+- [`vignette("one-item-set-both-stages")`](https://juhalt.github.io/contentvalidR/articles/one-item-set-both-stages.md)
+  names the three items that do not behave as the panel expected (`EF4`,
+  `TF4`, and `EF3`), and the README in `inst/extdata` describes all
+  seven items that set a test.
+- The scripts that generate the example data are named as living in the
+  source repository, with a link, since the CRAN package does not carry
+  them.
+- Reference lists: the reporting-examples vignette lists Polit et al.
+  (2007), which it cites; the README and `inst/REFERENCES.bib` list the
+  APA Publication Manual, which
+  [`vignette("reading-output")`](https://juhalt.github.io/contentvalidR/articles/reading-output.md)
+  cites; the README shows “\[Facets help\]” as text, where GitHub drew
+  it as a formula; and
+  [`vignette("reading-output")`](https://juhalt.github.io/contentvalidR/articles/reading-output.md)
+  gives the full DOI of Newcombe (1998).
+- Two headings under 0.0.4.9000 in this file are now second-level, so
+  [`news()`](https://rdrr.io/r/utils/news.html) shows the four sections
+  they head.
+
 ## contentvalidR 1.0.0
 
 The first stable release, released on the same day as nomologR 1.0.0
@@ -3175,7 +3365,7 @@ method for workflow objects.
 
 ## contentvalidR 0.0.4.9000
 
-#### Final visualization polish
+### Final visualization polish
 
 - Deterministically stagger nearby target-scale labels on Psa/Csv and
   HTC/HTD evidence maps so similar scale means remain legible without
@@ -3187,7 +3377,7 @@ method for workflow objects.
 - Added regression tests for map-label separation and the full integer
   critical-Psa curve.
 
-#### Visualization polish
+### Visualization polish
 
 - Tightened default axis labels and plot keys so diagnostic graphics
   remain readable in smaller RStudio plotting panes.

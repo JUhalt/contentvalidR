@@ -96,8 +96,9 @@ expert_validity(
 - target_col:
 
   In congruence mode, optional column identifying each item's intended
-  objective. If absent, every item-objective index is described and no
-  decision is made.
+  objective. If `data` has no column of the default name, every
+  item-objective index is described and no decision is made; a name
+  given explicitly that is not a column of `data` is an error.
 
 - ioc_cut:
 

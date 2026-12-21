@@ -214,8 +214,8 @@ contentvalid_glossary()
 #>         compare with.
 #> 
 #> Domain-coverage workflow ("domain-coverage")
-#>   share -- Share of items. Percentage of all items that fall in this blueprint
-#>       cell. (0 to 100%)
+#>   share -- Share of items. Proportion of all items that fall in this blueprint
+#>       cell. (0 to 1; printed as 0% to 100%)
 #>   adjusted_rand -- Adjusted Rand index. How closely the groupings experts
 #>       perceive match the blueprint's cells, corrected for the agreement
 #>       expected by chance. (0 is chance agreement, 1 is exact; can be slightly

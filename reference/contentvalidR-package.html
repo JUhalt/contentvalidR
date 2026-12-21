@@ -25,7 +25,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">contentvalidR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -68,7 +68,7 @@
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>contentvalidR: Tools for Substantive and Content Validity Pretesting</h1>
-      <small class="dont-index">Source: <a href="https://github.com/JUhalt/contentvalidR/blob/v1.0.0/R/contentvalidR-package.R" class="external-link"><code>R/contentvalidR-package.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/JUhalt/contentvalidR/blob/master/R/contentvalidR-package.R" class="external-link"><code>R/contentvalidR-package.R</code></a></small>
       <div class="d-none name"><code>contentvalidR-package.Rd</code></div>
     </div>
 
@@ -87,6 +87,34 @@
 
 
     <div class="section level2">
+    <h2 id="getting-started">Getting started<a class="anchor" aria-label="anchor" href="#getting-started"></a></h2>
+
+
+<p><code><a href="../articles/getting-started.html">vignette("getting-started", package = "contentvalidR")</a></code> matches each kind
+of study to its workflow and shows each one at work. The item-sort,
+construct-rating, expert-panel, and Delphi workflows each have a vignette
+of their own: <code>"item-sort-validity"</code>, <code>"construct-rating-validity"</code>,
+<code>"expert-panel-validity"</code>, and <code>"delphi-rounds"</code>.
+<code>browseVignettes("contentvalidR")</code> lists the rest, on reading output,
+reporting, and handing items on to empirical validation.</p>
+<p>Example data come with the package as CSV files in its <code>extdata</code> folder:</p><ul><li><p><code>sort_example.csv</code>, item-sort assignments for <code><a href="sort_validity.html">sort_validity()</a></code>.</p></li>
+<li><p><code>rating_example.csv</code>, construct ratings for <code><a href="rating_validity.html">rating_validity()</a></code>.</p></li>
+<li><p><code>expert_relevance_example.csv</code>, <code>expert_essentiality_example.csv</code>, and
+<code>expert_congruence_example.csv</code>, for the three modes of
+<code><a href="expert_validity.html">expert_validity()</a></code>.</p></li>
+<li><p><code>walkthrough_items.csv</code>, <code>walkthrough_sort.csv</code>, and
+<code>walkthrough_responses.csv</code>, one item set carried through both stages of
+pretesting, for <code><a href="../articles/one-item-set-both-stages.html">vignette("one-item-set-both-stages")</a></code>.</p></li>
+<li><p><code>walkthrough_relevance.csv</code>, eight experts' relevance ratings of the same
+twelve items, for <code><a href="content_evidence.html">content_evidence()</a></code> in
+<code><a href="../articles/reporting-examples.html">vignette("reporting-examples")</a></code>.</p></li>
+</ul><p>Read one by its path:</p>
+<p></p><div class="sourceCode"><pre><code><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a>path <span class="ot">&lt;-</span> <span class="fu">system.file</span>(<span class="st">"extdata"</span>, <span class="st">"sort_example.csv"</span>, <span class="at">package =</span> <span class="st">"contentvalidR"</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>sorts <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(path)</span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">sort_validity</span>(sorts)</span></code></pre><p></p></div>
+<p>The <code>README.md</code> file in the same folder describes each file.</p>
+    </div>
+    <div class="section level2">
     <h2 id="reading-the-output">Reading the output<a class="anchor" aria-label="anchor" href="#reading-the-output"></a></h2>
 
 
@@ -101,7 +129,9 @@ the object holds. Markdown output from <code><a href="content_report.html">conte
 exception: it prints only the lines to paste. Numbers follow APA 7: no
 leading zero where a value cannot exceed 1, two decimals and three for
 <em>p</em>, <code>--</code> for a value that could not be computed, and <code>&gt; .999</code> for a <em>p</em>
-that would round to 1.</p>
+that would round to 1. The APA table from <code><a href="content_report.html">content_report()</a></code> also uses
+the table forms of APA style: <code>&lt;.001</code> and <code>&gt;.999</code> without the space, and
+a true minus sign for negative numbers.</p>
 <p>The statuses read across the two packages as follows:</p><table class="table table"><tr><td>contentvalidR</td><td>nomologR</td></tr><tr><td>Supported</td><td>no flag</td></tr><tr><td>Review</td><td>review</td></tr><tr><td>(no counterpart)</td><td>concern</td></tr><tr><td>Insufficient data</td><td>not computed</td></tr><tr><td>Descriptive only</td><td>note</td></tr></table><p>"Review" always means look again, never delete. In the <code>results</code> and
 the handoff of this package, <code>recommendation</code> is the decision word (such as
 <code>"Retain"</code> or <code>"Strong support"</code>); <code>status</code> is the shared vocabulary
@@ -221,9 +251,10 @@ neither should be matched on.</p></li>
     <h2 id="versions-of-r">Versions of R<a class="anchor" aria-label="anchor" href="#versions-of-r"></a></h2>
 
 
-<p>The current R release and the one before it are supported and tested, along
-with R-devel. Support for an older R is dropped only when it prevents a
-correct implementation, and the release notes say so.</p>
+<p>contentvalidR requires R 4.5.0 or later and does not install on an older
+R. On GitHub Actions, R 4.5.0, the current R release, the one before it and
+R-devel are tested. The minimum is raised only in a release whose notes say
+so.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>

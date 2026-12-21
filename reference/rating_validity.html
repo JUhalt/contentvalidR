@@ -73,7 +73,7 @@ Colquitt et al.'s."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">contentvalidR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -116,7 +116,7 @@ Colquitt et al.'s."></head><body>
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Analyze a Hinkin-Tracey construct-rating content-validity pretest</h1>
-      <small class="dont-index">Source: <a href="https://github.com/JUhalt/contentvalidR/blob/v1.0.0/R/rating_validity.R" class="external-link"><code>R/rating_validity.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/JUhalt/contentvalidR/blob/master/R/rating_validity.R" class="external-link"><code>R/rating_validity.R</code></a></small>
       <div class="d-none name"><code>rating_validity.Rd</code></div>
     </div>
 
@@ -231,8 +231,7 @@ Greenhouse-Geisser corrected omnibus <em>p</em> and <code>df1_gg</code> and <cod
 degrees of freedom, where a correction applies (see <code><a href="anova_content.html">anova_content()</a></code>);
 <code>p_omnibus</code>, <code>df1</code> and <code>df2</code> are the uncorrected test; and
 <code>max_contrast_p</code> is the largest <em>p</em> among the planned contrasts, <code>NA</code>
-when a contrast has no <em>p</em>. In <code>scale_summary</code>, <code>n_htc</code> and <code>n_htd</code> count
-the items in each mean. <code><a href="https://rdrr.io/r/base/print.html" class="external-link">print()</a></code>, <code><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary()</a></code>, and <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> are
+when a contrast has no <em>p</em>. <code><a href="https://rdrr.io/r/base/print.html" class="external-link">print()</a></code>, <code><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary()</a></code>, and <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> are
 described in <a href="contentvalid-methods.html">contentvalid-methods</a>.</p>
 <p><strong>Results columns.</strong> <code>results</code> has one row per item:</p><dl><dt><code>item</code></dt>
 <dd><p>The item.</p></dd>
@@ -321,6 +320,63 @@ mean over another construct's, among the planned contrasts.</p></dd>
 <dt><code>status</code></dt>
 <dd><p>The shared status: <code>"Supported"</code> for <code>"Retain"</code>,
 <code>"Review"</code>, or <code>"Insufficient data"</code>.</p></dd>
+
+
+</dl><p><strong>Scale-summary columns.</strong> <code>scale_summary</code> has one row per target
+construct:</p><dl><dt><code>target</code></dt>
+<dd><p>The target construct.</p></dd>
+
+<dt><code>n_items</code></dt>
+<dd><p>Items written for it.</p></dd>
+
+<dt><code>n_htc</code>, <code>n_htd</code></dt>
+<dd><p>Items in mean HTC and in mean HTD: those whose
+index rests on at least two judges (<code>n_target</code> for HTC, <code>n_complete</code>
+for HTD).</p></dd>
+
+<dt><code>n_retain</code>, <code>n_review</code>, <code>n_insufficient</code></dt>
+<dd><p>Items whose
+<code>recommendation</code> is <code>"Retain"</code>, <code>"Review"</code>, or
+<code>"Insufficient data"</code>.</p></dd>
+
+<dt><code>mean_htc</code>, <code>mean_htd</code></dt>
+<dd><p>Mean HTC and mean HTD over those items.</p></dd>
+
+<dt><code>htc_strength</code>, <code>htd_strength</code></dt>
+<dd><p>The Colquitt et al. (2019) level
+of each mean: <code>"Very Strong"</code>, <code>"Strong"</code>, <code>"Moderate"</code>, <code>"Weak"</code>, or
+<code>"Lack of"</code>; <code>NA</code> for expert judges or when there is no mean.</p></dd>
+
+<dt><code>n_definitions</code></dt>
+<dd><p>The number of construct definitions the
+target's items were rated against, the largest among its items.
+Colquitt et al.'s (2019) norms come from tasks that offered three.</p></dd>
+
+<dt><code>orbiting_r</code></dt>
+<dd><p>The focal-orbiting correlation that chose the
+benchmark set; <code>NA</code> when <code>orbiting_r</code> was not given.</p></dd>
+
+<dt><code>benchmark_set</code></dt>
+<dd><p>The Colquitt et al. (2019) benchmark set behind
+the levels, stored here as its short code: <code>"overall"</code> when
+<code>orbiting_r</code> was not given, and otherwise <code>"weaker"</code> (<em>r</em> of .34 or
+less), <code>"moderate"</code> (above .34 to .50), or <code>"stronger"</code> (above .50).
+The printout shows each code's label: <code>"overall"</code> prints as
+<code>"Overall (not correlation-normed)"</code>, <code>"weaker"</code> as
+<code>"Weaker focal-orbiting correlation (r &lt;= .34)"</code>, <code>"moderate"</code> as
+<code>"More moderate focal-orbiting correlation (.35-.50)"</code>, and
+<code>"stronger"</code> as <code>"Stronger focal-orbiting correlation (r &gt;= .51)"</code>.
+The column of the same name from <code><a href="sort_validity.html">sort_validity()</a></code> holds the label
+instead, so code that reads both workflows should not compare the
+two columns directly.
+<code><a href="colquitt_benchmarks.html">colquitt_benchmarks()</a></code> and <code><a href="interpret_colquitt.html">interpret_colquitt()</a></code> return both
+forms, the code as <code>benchmark_set</code> and the label as
+<code>benchmark_label</code>.</p></dd>
+
+<dt><code>evidence</code></dt>
+<dd><p>The scale-level reading in words: the band of each
+mean, with this package's advice when the lower band is below
+Strong, or why no band is given.</p></dd>
 
 
 </dl></div>

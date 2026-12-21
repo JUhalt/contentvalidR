@@ -28,7 +28,7 @@ result documents the result itself, such as the columns of a workflow's
 - [`summary()`](https://rdrr.io/r/base/summary.html) returns a list of
   class `summary.` plus the fit's class (`summary.contentvalid_rounds`
   for a comparison of rounds), holding the elements named under
-  "summary()" above.
+  "summary()" below.
 
 - [`as.data.frame()`](https://rdrr.io/r/base/as.data.frame.html) returns
   a data frame.

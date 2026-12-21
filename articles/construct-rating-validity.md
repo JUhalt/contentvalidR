@@ -27,6 +27,7 @@ study to a single coefficient.
 
 ``` r
 
+set.seed(12)
 rating_dat <- expand.grid(
   item = c("A1", "A2", "A3", "B1"),
   rater = 1:24,
@@ -168,7 +169,9 @@ The omnibus F test asks whether the item’s mean ratings differ somewhere
 across definitions. The planned contrasts ask the more direct
 content-validity question: is the target mean higher than each orbiting
 mean? `attr(aov_out, "contrasts")` holds each contrast at full
-precision. Rounded for reading, with *p* values written the APA way:
+precision. Rounded for reading, with *p* values written as an APA table
+writes them, `<.001` below .001 and `>.999` for one that would round to
+1:
 
 ``` r
 
@@ -176,18 +179,19 @@ contrasts <- attr(aov_out, "contrasts")
 shown <- contrasts[c("item", "target", "competitor", "mean_diff", "t", "df",
                      "p", "dz", "pass")]
 shown[c("mean_diff", "t", "dz")] <- round(shown[c("mean_diff", "t", "dz")], 2)
-shown$p <- ifelse(shown$p < .001, "< .001",
-                  sub("^0", "", sprintf("%.3f", shown$p)))
+p_text <- sub("^0", "", sprintf("%.3f", shown$p))
+shown$p <- ifelse(shown$p < .001, "<.001",
+                  ifelse(p_text == "1.000", ">.999", p_text))
 shown
-#>   item target competitor mean_diff     t df      p   dz pass
-#> 1   A1      A          B      2.00  9.59 23 < .001 1.96 TRUE
-#> 2   A1      A          C      2.46 11.34 23 < .001 2.31 TRUE
-#> 3   A2      A          B      2.46 10.55 23 < .001 2.15 TRUE
-#> 4   A2      A          C      2.58 17.64 23 < .001 3.60 TRUE
-#> 5   A3      A          B      2.21 11.07 23 < .001 2.26 TRUE
-#> 6   A3      A          C      2.17 11.02 23 < .001 2.25 TRUE
-#> 7   B1      B          A      2.50 13.13 23 < .001 2.68 TRUE
-#> 8   B1      B          C      2.42 14.27 23 < .001 2.91 TRUE
+#>   item target competitor mean_diff     t df     p   dz pass
+#> 1   A1      A          B      2.00  9.59 23 <.001 1.96 TRUE
+#> 2   A1      A          C      2.46 11.34 23 <.001 2.31 TRUE
+#> 3   A2      A          B      2.46 10.55 23 <.001 2.15 TRUE
+#> 4   A2      A          C      2.58 17.64 23 <.001 3.60 TRUE
+#> 5   A3      A          B      2.21 11.07 23 <.001 2.26 TRUE
+#> 6   A3      A          C      2.17 11.02 23 <.001 2.25 TRUE
+#> 7   B1      B          A      2.50 13.13 23 <.001 2.68 TRUE
+#> 8   B1      B          C      2.42 14.27 23 <.001 2.91 TRUE
 ```
 
 `mean_diff` is the target mean less the competitor mean, `t` and `df`

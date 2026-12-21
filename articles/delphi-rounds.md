@@ -493,7 +493,7 @@ content_report(fit)
 #>   S3            3       9   .00      1.00  1.00  [1.00, 1.00] No consensus
 #>   S4            3       9   .56       .89   .96   [.84, 1.00] No consensus
 #>   S5            3       9  1.00       .78   .53   [.00, 1.00] Consensus
-#>   S6            3       9   .56       .00  -.99 [-1.00, -.30] No consensus
+#>   S6            3       9   .56       .00  −.99 [−1.00, −.30] No consensus
 #> 
 #> Note. CI = confidence interval. Agree = share of experts rating the item 3 or
 #> higher in its last round. Unchanged = share of experts who kept their rating

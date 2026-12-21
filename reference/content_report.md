@@ -4,8 +4,9 @@ Formats a fitted workflow's results as a compact table for a manuscript
 or a Quarto or R Markdown document. By default the table is written in
 APA style (7th ed.): readable column headings, two decimals, no leading
 zero on values that cannot exceed 1, *p* values to three decimals or
-`< .001`, and intervals as `[LL, UL]` under a heading that names their
-level.
+`<.001` (`>.999` for one that would round to 1), negative numbers with a
+true minus sign (U+2212) rather than a hyphen, and intervals as
+`[LL, UL]` under a heading that names their level.
 
 Markdown output is generated directly, so no reporting package is
 required to use it. Nothing in the core analysis depends on one.
@@ -39,8 +40,8 @@ content_report(
   `"markdown"`, the same table as Markdown lines; or `"data.frame"`, the
   selected columns as rounded numbers under their names in `results`,
   for further computation. In the data frame, *p* values are rounded to
-  three decimals, so one below .0005 becomes 0: report it as `< .001`,
-  as the APA table does, or take the exact value from `x$results`.
+  three decimals, so one below .0005 becomes 0: report it as `<.001`, as
+  the APA table does, or take the exact value from `x$results`.
 
 - include:
 
@@ -83,9 +84,22 @@ decimals.
 ## Changed in 1.0.0
 
 Numbers in `format = "data.frame"` round half up, as the APA table does,
-so an exact tie such as 5 of 8 judges (.625) is 0.63 in both, where R's
-own rounding gave 0.62. The APA table prints under a header and carries
+so an exact tie such as 5 of 8 judges (.625) is .63 in both, where R's
+own rounding gave .62. The APA table prints under a header and carries
 its general note as the `"note"` attribute.
+
+## Changed in 1.0.1
+
+The APA table and its Markdown write numbers in the table forms of APA
+style: a *p* cell reads `<.001` or `>.999`, without the space that
+sentences keep ("*p* \< .001"), and a negative number takes the minus
+sign (U+2212), in the cells and in the note. The cells hold the minus
+whatever the locale, so the table is the same everywhere. Printing it
+shows a hyphen instead in a session whose locale is not UTF-8 and in a
+document knitted to PDF, where LaTeX would stop at the minus; Markdown
+printed into such a document as Markdown (`results = "asis"`) gets the
+minus of LaTeX itself. The `"data.frame"` format, the fit's printouts,
+and the handoff are unchanged.
 
 ## Reporting the decision rules
 
@@ -113,13 +127,13 @@ fit <- sort_validity(sorts)
 content_report(fit)
 #> <contentvalid_report> Results table in APA style
 #> 
-#>   Item  Target  Judges  Competitor  Psa      95% CI  Csv       p  Decision
-#>   A1    A        18/20  B; C        .90  [.70, .97]  .85  < .001  Retain
-#>   A2    A        15/20  B           .75  [.53, .89]  .60    .021  Retain
-#>   B1    B        17/20  A           .85  [.64, .95]  .75    .001  Retain
-#>   B2    B        13/20  A           .65  [.43, .82]  .40    .132  Review
-#>   C1    C        18/20  A; B        .90  [.70, .97]  .85  < .001  Retain
-#>   C2    C        14/20  B           .70  [.48, .85]  .50    .058  Review
+#>   Item  Target  Judges  Competitor  Psa      95% CI  Csv      p  Decision
+#>   A1    A        18/20  B; C        .90  [.70, .97]  .85  <.001  Retain
+#>   A2    A        15/20  B           .75  [.53, .89]  .60   .021  Retain
+#>   B1    B        17/20  A           .85  [.64, .95]  .75   .001  Retain
+#>   B2    B        13/20  A           .65  [.43, .82]  .40   .132  Review
+#>   C1    C        18/20  A; B        .90  [.70, .97]  .85  <.001  Retain
+#>   C2    C        14/20  B           .70  [.48, .85]  .50   .058  Review
 #> 
 #> Note. Psa = proportion of substantive agreement; CI = confidence interval;
 #> Csv = coefficient of substantive validity. Judges = target assignments, out of

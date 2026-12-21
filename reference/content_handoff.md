@@ -112,7 +112,7 @@ A consumer matches on `"cv_handoff"` and reads these fields:
   `value`, `criterion` (`NA` when the method sets no explicit
   criterion), and `round`. Which statistics carry a criterion depends on
   the workflow rather than on the statistic alone: modified kappa
-  carries 0.74 from
+  carries .74 from
   [`expert_validity()`](https://juhalt.github.io/contentvalidR/reference/expert_validity.md),
   and none from a Delphi handoff, which decides on the consensus
   threshold. From contentvalidR 0.7.0 it also carries `note`, described
@@ -340,7 +340,7 @@ that round's
 fit, with intervals: `I-CVI` against the consensus threshold,
 `Aiken's V`, and `modified kappa`. Modified kappa carries no criterion
 here, because a Delphi decides on the consensus threshold rather than on
-the 0.74 rule that
+the .74 rule that
 [`expert_validity()`](https://juhalt.github.io/contentvalidR/reference/expert_validity.md)
 applies.
 
@@ -499,7 +499,7 @@ fit <- expert_validity(relevance, mode = "relevance", lo = 1, hi = 4,
 handoff <- content_handoff(fit)
 handoff
 #> <contentvalid_handoff> Handoff to empirical validation (schema version 1)
-#> Workflow: expert-panel (relevance) | contentvalidR 1.0.0 | 2026-11-22
+#> Workflow: expert-panel (relevance) | contentvalidR 1.0.1 | 2026-12-21
 #> Items carried forward: 3 of 4
 #> Carried when status is: Supported
 #> Constructs: none in this design; the panel rated one item set.

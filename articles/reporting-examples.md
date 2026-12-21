@@ -2,17 +2,30 @@
 
 ## Purpose
 
-This vignette provides reporting scaffolds for the three flagship
-workflows. The examples are intentionally conservative: statistical
-screening is described as **evidence for retention or review**, not as
-proof that an item or scale is content valid. Final decisions should
-also consider construct-domain coverage, item wording, qualitative judge
-feedback, and the intended use of the measure.
+This vignette provides reporting scaffolds for the item-sort,
+construct-rating, and expert-panel workflows. The examples are
+intentionally conservative: statistical screening is described as
+**evidence for retention or review**, not as proof that an item or scale
+is content valid. Final decisions should also consider construct-domain
+coverage, item wording, qualitative judge feedback, and the intended use
+of the measure.
 
 The bundled CSV files are synthetic, deterministic, and regenerated from
-`data-raw/build-example-data.R`. They are useful for reproducing the
-examples and for seeing the expected input shape before analyzing a new
-study.
+`data-raw/build-example-data.R` in the [source
+repository](https://github.com/JUhalt/contentvalidR/tree/master/data-raw).
+They are useful for reproducing the examples and for seeing the expected
+input shape before analyzing a new study. The examples read them with a
+small helper that reads one installed CSV file by name:
+
+``` r
+
+read_example <- function(name) {
+  utils::read.csv(
+    system.file("extdata", name, package = "contentvalidR"),
+    stringsAsFactors = FALSE
+  )
+}
+```
 
 ## Item-sort study
 
@@ -24,12 +37,16 @@ gives the formatted APA table.
 ``` r
 
 # Round the numeric columns of a data frame for display only. A p value is
-# written as APA writes it, so one below .001 reads "< .001", never 0.
+# written as an APA table writes it: one below .001 reads "<.001", never 0,
+# and one that would round to 1 reads ">.999".
 rounded <- function(d, digits = 3) {
   is_p <- grepl("(^p_|_p$)", names(d))
   d[] <- Map(function(v, p) {
     if (!is.numeric(v)) return(v)
-    if (p) return(ifelse(v < .001, "< .001", sub("^0", "", sprintf("%.3f", v))))
+    if (p) {
+      txt <- sub("^0", "", sprintf("%.3f", v))
+      return(ifelse(v < .001, "<.001", ifelse(txt == "1.000", ">.999", txt)))
+    }
     round(v, digits)
   }, d, is_p)
   d
@@ -40,11 +57,11 @@ sort_sum <- summary(sort_fit)
 rounded(sort_fit$results[, c("item", "target", "psa", "csv", "p_value",
                              "recommendation")])
 #>   item target  psa  csv p_value recommendation
-#> 1   A1      A 0.90 0.85  < .001         Retain
+#> 1   A1      A 0.90 0.85   <.001         Retain
 #> 2   A2      A 0.75 0.60    .021         Retain
 #> 3   B1      B 0.85 0.75    .001         Retain
 #> 4   B2      B 0.65 0.40    .132         Review
-#> 5   C1      C 0.90 0.85  < .001         Retain
+#> 5   C1      C 0.90 0.85   <.001         Retain
 #> 6   C2      C 0.70 0.50    .058         Review
 rounded(sort_fit$scale_summary[, c("target", "n_items", "mean_psa",
                                    "psa_strength", "mean_csv",
@@ -74,9 +91,9 @@ screening rule. A concise methods statement can follow this structure:
 
 ### Results scaffold
 
-For this bundled example, 20 judges evaluated 6 items. 4 items met the
-exact screening criterion, 2 were flagged for review, and 0 had
-insufficient usable assignments.
+For this bundled example, 20 judges evaluated 6 items. The exact
+screening criterion was met by 4 items; 2 were flagged for review, and 0
+had insufficient usable assignments.
 
 [`content_report()`](https://juhalt.github.io/contentvalidR/reference/content_report.md)
 gives the manuscript table: the columns a reader needs, with numbers in
@@ -89,13 +106,13 @@ unrounded values stay in `sort_fit$results`.
 content_report(sort_fit)
 #> <contentvalid_report> Results table in APA style
 #> 
-#>   Item  Target  Judges  Competitor  Psa      95% CI  Csv       p  Decision
-#>   A1    A        18/20  B; C        .90  [.70, .97]  .85  < .001  Retain
-#>   A2    A        15/20  B           .75  [.53, .89]  .60    .021  Retain
-#>   B1    B        17/20  A           .85  [.64, .95]  .75    .001  Retain
-#>   B2    B        13/20  A           .65  [.43, .82]  .40    .132  Review
-#>   C1    C        18/20  A; B        .90  [.70, .97]  .85  < .001  Retain
-#>   C2    C        14/20  B           .70  [.48, .85]  .50    .058  Review
+#>   Item  Target  Judges  Competitor  Psa      95% CI  Csv      p  Decision
+#>   A1    A        18/20  B; C        .90  [.70, .97]  .85  <.001  Retain
+#>   A2    A        15/20  B           .75  [.53, .89]  .60   .021  Retain
+#>   B1    B        17/20  A           .85  [.64, .95]  .75   .001  Retain
+#>   B2    B        13/20  A           .65  [.43, .82]  .40   .132  Review
+#>   C1    C        18/20  A; B        .90  [.70, .97]  .85  <.001  Retain
+#>   C2    C        14/20  B           .70  [.48, .85]  .50   .058  Review
 #> 
 #> Note. Psa = proportion of substantive agreement; CI = confidence interval;
 #> Csv = coefficient of substantive validity. Judges = target assignments, out of
@@ -117,14 +134,14 @@ option they print as code output. This chunk uses it:
 content_report(sort_fit, format = "markdown")
 ```
 
-| Item | Target | Judges | Competitor | Psa |       95% CI | Csv |     *p* | Decision |
-|:-----|:-------|-------:|:-----------|----:|-------------:|----:|--------:|:---------|
-| A1   | A      |  18/20 | B; C       | .90 | \[.70, .97\] | .85 | \< .001 | Retain   |
-| A2   | A      |  15/20 | B          | .75 | \[.53, .89\] | .60 |    .021 | Retain   |
-| B1   | B      |  17/20 | A          | .85 | \[.64, .95\] | .75 |    .001 | Retain   |
-| B2   | B      |  13/20 | A          | .65 | \[.43, .82\] | .40 |    .132 | Review   |
-| C1   | C      |  18/20 | A; B       | .90 | \[.70, .97\] | .85 | \< .001 | Retain   |
-| C2   | C      |  14/20 | B          | .70 | \[.48, .85\] | .50 |    .058 | Review   |
+| Item | Target | Judges | Competitor | Psa |       95% CI | Csv |    *p* | Decision |
+|:-----|:-------|-------:|:-----------|----:|-------------:|----:|-------:|:---------|
+| A1   | A      |  18/20 | B; C       | .90 | \[.70, .97\] | .85 | \<.001 | Retain   |
+| A2   | A      |  15/20 | B          | .75 | \[.53, .89\] | .60 |   .021 | Retain   |
+| B1   | B      |  17/20 | A          | .85 | \[.64, .95\] | .75 |   .001 | Retain   |
+| B2   | B      |  13/20 | A          | .65 | \[.43, .82\] | .40 |   .132 | Review   |
+| C1   | C      |  18/20 | A; B       | .90 | \[.70, .97\] | .85 | \<.001 | Retain   |
+| C2   | C      |  14/20 | B          | .70 | \[.48, .85\] | .50 |   .058 | Review   |
 
 *Note.* Psa = proportion of substantive agreement; CI = confidence
 interval; Csv = coefficient of substantive validity. Judges = target
@@ -148,12 +165,12 @@ rating_sum <- summary(rating_fit)
 rounded(rating_fit$results[, c("item", "target", "htc", "htd", "p_value",
                                "max_contrast_p", "recommendation")])
 #>   item target   htc   htd p_value max_contrast_p recommendation
-#> 1   A1      A 0.933 0.667  < .001         < .001         Retain
-#> 2   A2      A 0.733 0.208  < .001           .052         Review
-#> 3   B1      B 0.933 0.667  < .001         < .001         Retain
-#> 4   B2      B 0.733 0.208  < .001           .052         Review
-#> 5   C1      C 0.933 0.667  < .001         < .001         Retain
-#> 6   C2      C 0.733 0.208  < .001           .052         Review
+#> 1   A1      A 0.933 0.667   <.001          <.001         Retain
+#> 2   A2      A 0.733 0.208   <.001           .052         Review
+#> 3   B1      B 0.933 0.667   <.001          <.001         Retain
+#> 4   B2      B 0.733 0.208   <.001           .052         Review
+#> 5   C1      C 0.933 0.667   <.001          <.001         Retain
+#> 6   C2      C 0.733 0.208   <.001           .052         Review
 rounded(rating_fit$scale_summary[, c("target", "n_items", "mean_htc",
                                      "htc_strength", "mean_htd",
                                      "htd_strength")])
@@ -180,21 +197,21 @@ rounded(rating_fit$scale_summary[, c("target", "n_items", "mean_htc",
 ### Results scaffold
 
 The example contains 6 items rated by 24 judges against 3 construct
-definitions. 3 items were supported by the complete screening rule and 3
-were flagged for review.
+definitions. Of these items, 3 were supported by the complete screening
+rule and 3 were flagged for review.
 
 ``` r
 
 content_report(rating_fit)
 #> <contentvalid_report> Results table in APA style
 #> 
-#>   Item Target Judges HTC HTD F test                       p Contrast p Decision
-#>   A1   A          24 .93 .67 F(1.53, 35.18) = 237.08 < .001     < .001 Retain
-#>   A2   A          24 .73 .21 F(1.39, 32.00) = 37.38  < .001       .052 Review
-#>   B1   B          24 .93 .67 F(1.53, 35.18) = 237.08 < .001     < .001 Retain
-#>   B2   B          24 .73 .21 F(1.39, 32.00) = 37.38  < .001       .052 Review
-#>   C1   C          24 .93 .67 F(1.53, 35.18) = 237.08 < .001     < .001 Retain
-#>   C2   C          24 .73 .21 F(1.39, 32.00) = 37.38  < .001       .052 Review
+#>   Item Target Judges HTC HTD F test                      p Contrast p Decision
+#>   A1   A          24 .93 .67 F(1.53, 35.18) = 237.08 <.001      <.001 Retain
+#>   A2   A          24 .73 .21 F(1.39, 32.00) = 37.38  <.001       .052 Review
+#>   B1   B          24 .93 .67 F(1.53, 35.18) = 237.08 <.001      <.001 Retain
+#>   B2   B          24 .73 .21 F(1.39, 32.00) = 37.38  <.001       .052 Review
+#>   C1   C          24 .93 .67 F(1.53, 35.18) = 237.08 <.001      <.001 Retain
+#>   C2   C          24 .73 .21 F(1.39, 32.00) = 37.38  <.001       .052 Review
 #> 
 #> Note. HTC = Hinkin-Tracey correspondence; HTD = Hinkin-Tracey distinctiveness.
 #> Judges = judges who rated the item against every construct.
@@ -305,8 +322,9 @@ for a paper or poster. Here the twelve items of
 [`vignette("one-item-set-both-stages")`](https://juhalt.github.io/contentvalidR/articles/one-item-set-both-stages.md)
 are first rated for relevance by eight experts, and the items the panel
 carries go on to the item sort. The relevance ratings are constructed
-for this example; `data-raw/build-walkthrough-panel.R` says what each
-item’s ratings are built to show.
+for this example; `data-raw/build-walkthrough-panel.R` in the [source
+repository](https://github.com/JUhalt/contentvalidR/tree/master/data-raw)
+says what each item’s ratings are built to show.
 
 ``` r
 
@@ -432,7 +450,7 @@ a fitted workflow:
 ``` r
 
 packageVersion("contentvalidR")
-#> [1] '1.0.0'
+#> [1] '1.0.1'
 sort_fit$settings
 #> $method
 #> [1] "Anderson-Gerbing Psa/Csv with Howard-Melloy exact inference"
@@ -532,3 +550,8 @@ M. M., Li, T., Loder, E. W., Mayo-Wilson, E., McDonald, S., . . . Moher,
 D. (2021). The PRISMA 2020 statement: An updated guideline for reporting
 systematic reviews. *BMJ, 372*, Article n71.
 <https://doi.org/10.1136/bmj.n71>
+
+Polit, D. F., Beck, C. T., & Owen, S. V. (2007). Is the CVI an
+acceptable indicator of content validity? Appraisal and recommendations.
+*Research in Nursing & Health, 30*(4), 459–467.
+<https://doi.org/10.1002/nur.20199>

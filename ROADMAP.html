@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="index.html">contentvalidR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -50,7 +50,7 @@
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>contentvalidR development roadmap</h1>
-      <small class="dont-index">Source: <a href="https://github.com/JUhalt/contentvalidR/blob/v1.0.0/ROADMAP.md" class="external-link"><code>ROADMAP.md</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/JUhalt/contentvalidR/blob/master/ROADMAP.md" class="external-link"><code>ROADMAP.md</code></a></small>
     </div>
 
 <div id="contentvalidr-development-roadmap" class="section level1">
@@ -454,13 +454,13 @@
 <li>The criteria on nomologR#53, with where contentvalidR stands now:
 <ul class="task-list"><li><label><input type="checkbox" checked>the handoff is implemented on both sides, tested against real fixtures from more than one producer version. The producer shipped in 0.4.0; nomologR’s reader (<a href="https://github.com/JUhalt/nomologR/issues/46" class="external-link">nomologR#46</a>, closed) is tested against stored producer output from contentvalidR 0.6.0 through 1.0.0.</label></li>
 <li><label><input type="checkbox" checked>schema version 1 is frozen and becomes a compatibility promise (0.7.0).</label></li>
-<li><label><input type="checkbox">both packages are on CRAN. contentvalidR 0.4.0 was accepted and published on 2026-09-28 (<a href="https://github.com/JUhalt/contentvalidR/issues/14" class="external-link">#14</a>, closed). CRAN returned nomologR 0.3.0 on 2026-10-08 with two requests (no default paths for written files, no changes to the global environment); its resubmission is pending. The maintainer decided on 2026-10-09 that 1.0.0 does not wait for this: the joint 1.0.0 goes out as GitHub releases, which R-universe builds, and the CRAN submissions follow it (see the timeline).</label></li>
+<li><label><input type="checkbox" checked>both packages are released at 1.0.0 on GitHub and R-universe. The criterion first read “both packages are on CRAN”; the maintainer decided on 2026-10-09 that 1.0.0 does not wait for CRAN, and nomologR#53 was reworded to match. contentvalidR 0.4.0 was accepted and published on 2026-09-28 (<a href="https://github.com/JUhalt/contentvalidR/issues/14" class="external-link">#14</a>, closed). CRAN returned nomologR 0.3.0 on 2026-10-08 with two requests (no default paths for written files, no changes to the global environment), and both packages met them before 1.0.0. The CRAN submissions follow 1.0.0, starting with contentvalidR 1.0.1 (see v1.0.1 below).</label></li>
 <li><label><input type="checkbox" checked>both public APIs are stable, under a written deprecation policy, as far as this package goes (0.7.0). <code><a href="reference/anova_content.html">anova_content()</a></code>’s <code>posthoc_pass</code> column was removed in 0.8.0. <code>agreement_summary()</code>, the one function taking items in rows, was deprecated in 0.9.0 and removed in the 0.99.0 release candidate, so nothing deprecated is carried past 1.0.</label></li>
 <li><label><input type="checkbox" checked>there is a joint walkthrough from content review to empirical validation (0.7.0).</label></li>
 <li><label><input type="checkbox" checked>the two releases go out on the same day, each linking the other.</label></li>
 </ul></li>
 <li>The audit before 1.0. Between 2026-09-30 and 2026-10-09 every function, help page, printout, and figure was checked against its sources and its own claims. The 223 findings were closed in <a href="https://github.com/JUhalt/contentvalidR/pull/92" class="external-link">#92</a> through <a href="https://github.com/JUhalt/contentvalidR/pull/101" class="external-link">#101</a>, and <a href="https://github.com/JUhalt/contentvalidR/pull/102" class="external-link">#102</a> met the two points CRAN raised in its review of nomologR. Some fixes change values, which <code>NEWS.md</code> lists under “values that change”; the printed output took the style shared with nomologR (<a href="https://github.com/JUhalt/nomologR/issues/144" class="external-link">nomologR#144</a>); and the package gained its first import beyond <code>stats</code>, withr, so that a seeded call can leave the session’s random stream alone without writing to the global environment. The handoff kept schema version 1 and its columns.</li>
-<li>The timeline, as the maintainer set it on 2026-09-28 and settled with nomologR on 2026-09-29, with the dates he moved on 2026-11-16 and 2026-11-20:
+<li>The timeline, as the maintainer set it on 2026-09-28 and settled with nomologR on 2026-09-29, with the dates the maintainer moved on 2026-11-16 and 2026-11-20:
 <ul><li>
 <strong>Release candidates.</strong> Both packages use one scheme: <code>DESCRIPTION</code> says 0.99.N for the git tag <code>v1.0.0-rc.(N+1)</code>, so 0.99.0 for <code>v1.0.0-rc.1</code> and 0.99.1 for <code>rc.2</code> if another round is needed. No two candidates share a version or a fixture name. Handoff fixtures from a candidate are named <code>handoff-&lt;fit&gt;-v0.99.N.rds</code>. Candidate tags are annotated and are never moved, deleted, or reused; a replaced candidate takes the next number. A candidate is a tag only, never a GitHub release of any kind, not even a pre-release or a draft, because R-universe publishes GitHub releases to users.</li>
 <li>
@@ -494,6 +494,20 @@ Release-candidate day came early, on 2026-11-21. Because 1.0.0 followed the cand
 </ul></li>
 </ul><hr></div>
 <div class="section level2">
+<h2 id="v101---apa-number-forms-and-the-cran-update">v1.0.1 - APA number forms and the CRAN update<a class="anchor" aria-label="anchor" href="#v101---apa-number-forms-and-the-cran-update"></a></h2>
+<p><strong>Status:</strong> In progress <strong>Version:</strong> <code>1.0.1</code> <strong>Milestone:</strong> <a href="https://github.com/JUhalt/contentvalidR/milestone/9" class="external-link">v1.0.1</a></p>
+<p>The release that goes to CRAN as the update from 0.4.0, on GitHub and R-universe first, as the maintainer decided on 2026-10-09. nomologR’s first CRAN submission follows it.</p>
+<ul class="task-list"><li>
+<label><input type="checkbox" checked>Print numbers in the forms of APA style, as the maintainer decided on 2026-11-22 for both packages. In October both had kept three forms for 1.0 (nomologR’s audit items apa-7, apa-12, and apa-13), and nomologR’s review before CRAN reopened them. Agreed with nomologR, which follows the same rules:</label>
+<ul class="task-list"><li><label><input type="checkbox" checked>no leading zero for any statistic that cannot exceed 1 (the console already followed it; one fallback table and one help page did not);</label></li>
+<li><label><input type="checkbox" checked>“&lt;.001” and “&gt;.999” in the cells of the APA table from <code><a href="reference/content_report.html">content_report()</a></code>, with “p &lt; .001” kept in sentences, notes and the console;</label></li>
+<li><label><input type="checkbox" checked>a true minus sign for negative numbers in that table and its note. The console printouts, the numbers, and the handoff stay ASCII; a console that is not UTF-8, and a document knitted to PDF, get a hyphen or LaTeX’s own minus.</label></li>
+</ul></li>
+<li><label><input type="checkbox" checked>Fix what a last review before CRAN finds: CRAN policy, help pages and examples, vignettes and README, and use by a first-time user. Four lenses found 40 points, two refuted on checking and none blocking. The fixes are in <code>NEWS.md</code>: two silent wrong results (item sorts whose two label columns are coded differently, and a misspelled <code>target_col</code>), a positional-argument trap for code written for 0.4.0, clearer error messages, and corrected help pages and vignettes. Left for a later release, because each changes a documented value: one form for <code>benchmark_set</code> in the two workflows (each help page now says which form it holds), one separator for tied competitors, and, jointly with nomologR, which columns the shared table printer drops first on a narrow console. They are recorded in <a href="https://github.com/JUhalt/contentvalidR/issues/111" class="external-link">#111</a>, under Future research.</label></li>
+<li><label><input type="checkbox" checked>Require R 4.5.0 or later (<code>Depends: R (&gt;= 4.5.0)</code>, up from 4.0.0), the minimum the maintainer set on 2026-12-20 for all of their packages, and add an R 4.5.0 job to the checks on GitHub Actions (<a href="https://github.com/JUhalt/contentvalidR/issues/109" class="external-link">#109</a>).</label></li>
+<li><label><input type="checkbox">Submit 1.0.1 to CRAN once its checks are clean, and update the README and <code>tools/cran-release-date</code> when CRAN accepts it (<a href="https://github.com/JUhalt/contentvalidR/issues/107" class="external-link">#107</a>).</label></li>
+</ul><hr></div>
+<div class="section level2">
 <h2 id="future-research">Future research<a class="anchor" aria-label="anchor" href="#future-research"></a></h2>
 <p><strong>Milestone:</strong> <a href="https://github.com/JUhalt/contentvalidR/milestone/3" class="external-link">Future research</a></p>
 <p>Evidence-reviewed items that are not release commitments. Each records why it is parked and what would move it into a release.</p>
@@ -502,6 +516,7 @@ Release-candidate day came early, on 2026-11-21. Because 1.0.0 followed the cand
 <li><label><input type="checkbox"><strong>Marginal-ML many-facet Rasch estimation.</strong> An established method, but it needs a compiled estimation engine, which the dependency policy rules out.</label></li>
 <li><label><input type="checkbox" checked><strong>Hernández-Nieto’s content validity coefficient (Ccv)</strong>: added for comparison only, beside Aiken’s V in <code>expert_validity(legacy = TRUE)</code>, after reading the full text (Hernández-Nieto, 2002, pp. 111-160). It never decides anything: it uses only the mean rating, so it cannot reflect agreement despite the book’s claim; its chance correction, (1/J)^J, ignores the ratings and the number of scale points; on a scale starting at 0 it is Aiken’s V; and its .80 and .90 bands are not derived, nor kept to by the book’s own examples. <code><a href="reference/expert_validity.html">?expert_validity</a></code> documents each shortcoming with page references.</label></li>
 <li><label><input type="checkbox"><strong>rWG within-group agreement</strong> (James, Demaree &amp; Wolf, 1984). Designed for aggregating group ratings; no content-validity application was verified.</label></li>
+<li><label><input type="checkbox"><strong>Three forms left as they were in 1.0.1</strong> (<a href="https://github.com/JUhalt/contentvalidR/issues/111" class="external-link">#111</a>): one form for <code>benchmark_set</code> in the two workflows, one separator for tied competitors, and, jointly with nomologR, which columns the shared table printer drops first on a narrow console. Each changes a documented value, so each waits for a decision on its form and then follows the deprecation cycle in <code><a href="reference/contentvalidR-package.html">?contentvalidR</a></code>.</label></li>
 <li><label><input type="checkbox">Interactive teaching applications, a methodological package paper, and research on whether guided output improves applied decisions. These are not methods questions and are scoped separately.</label></li>
 </ul><hr></div>
 <div class="section level2">

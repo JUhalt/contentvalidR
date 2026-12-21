@@ -38,7 +38,7 @@ expert_power(
 
   Probability that one expert endorses the item, as relevant
   (`criterion = "cvi"`) or essential (`criterion = "cvr"`). Values well
-  below 0.5 describe items the panel largely rejects.
+  below .50 describe items the panel largely rejects.
 
 - criterion:
 

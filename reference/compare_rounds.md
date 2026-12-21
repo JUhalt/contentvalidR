@@ -80,6 +80,29 @@ An object of class `contentvalid_rounds`, a list containing:
   Whether the panel size was part of the comparison: `TRUE` for the item
   sort and for expert relevance and essentiality.
 
+- labels:
+
+  The round labels, in order: the names given in `...` or `labels`, or
+  `Round 1`, `Round 2`, and so on. They head the round columns of
+  `transitions`.
+
+- id_col:
+
+  The unit column of `transitions`: `"item"`, `"judge"` for
+  [`judge_validity()`](https://juhalt.github.io/contentvalidR/reference/judge_validity.md)
+  fits, or `"cell"` for
+  [`domain_validity()`](https://juhalt.github.io/contentvalidR/reference/domain_validity.md)
+  fits.
+
+- workflow:
+
+  The workflow the fits came from, such as `"item-sort"` or
+  `"expert-panel"`.
+
+- n_rounds:
+
+  The number of rounds compared.
+
 - mode:
 
   The mode of

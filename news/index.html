@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">contentvalidR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -50,9 +50,66 @@
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Changelog</h1>
-      <small>Source: <a href="https://github.com/JUhalt/contentvalidR/blob/v1.0.0/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
+      <small>Source: <a href="https://github.com/JUhalt/contentvalidR/blob/master/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.0.1" id="contentvalidr-101">contentvalidR 1.0.1<a class="anchor" aria-label="anchor" href="#contentvalidr-101"></a></h2>
+<p>The update that goes to CRAN, which has 0.4.0; it is released on GitHub and R-universe first. Read it with the 1.0.0 notes below, which list every change since 0.10.1. 1.0.1 adds the table forms of APA style and the fixes from a last review before the CRAN submission, and it requires R 4.5.0 or later. No computed value changes, and the handoff is unchanged.</p>
+<div class="section level3">
+<h3 id="a-newer-version-of-r-1-0-1">A newer version of R<a class="anchor" aria-label="anchor" href="#a-newer-version-of-r-1-0-1"></a></h3>
+<ul><li>contentvalidR now requires R 4.5.0 or later; 1.0.0 required R 4.0.0 or later (<a href="https://github.com/JUhalt/contentvalidR/issues/109" class="external-link">#109</a>). No code needed the change: R 4.5.0 is now the minimum for every R package by the same maintainer. On an older R, <code>remotes::install_github("JUhalt/contentvalidR@v1.0.0")</code> installs 1.0.0 from GitHub. The checks on GitHub Actions add R 4.5.0 to the current R release, the one before it and R-devel, and the “Versions of R” section of <code><a href="../reference/contentvalidR-package.html">?contentvalidR</a></code> now states the requirement instead of saying that an older R is dropped only when it prevents a correct implementation.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="apa-table-forms-1-0-1">APA table forms<a class="anchor" aria-label="anchor" href="#apa-table-forms-1-0-1"></a></h3>
+<ul><li>The APA table from <code><a href="../reference/content_report.html">content_report()</a></code> and its Markdown write numbers in the table forms of APA style, as decided with nomologR, which follows the same rules. A <em>p</em> cell reads <code>&lt;.001</code> or <code>&gt;.999</code>, without the space that a sentence keeps (“<em>p</em> &lt; .001”). A negative number takes the minus sign (U+2212) instead of a hyphen, in the cells and in the table’s note, so a congruence table’s lowest IOC reads −.50. The cells hold the minus in every locale, so the table is the same everywhere. Printing it shows a hyphen in a session whose locale is not UTF-8, and in a document knitted to PDF, whose LaTeX engine stops at the minus; Markdown printed into such a document as Markdown (<code>results = "asis"</code>) gets the minus of LaTeX itself. The <code>"data.frame"</code> format, the printouts of the fits, and the handoff are unchanged and stay ASCII.</li>
+<li>The congruence table that a fit prints when its <code>target_ioc</code> column has been removed writes its mean ratings, which run from -1 to 1, without a leading zero, as APA asks for a value that cannot exceed 1.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="bug-fixes-1-0-1">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-1-0-1"></a></h3>
+<ul><li>
+<code><a href="../reference/expert_validity.html">expert_validity()</a></code> now checks <code>ioc_cut</code> in every mode, not only in congruence mode. <code>ioc_cut</code> has been the tenth argument since 1.0.0, ahead of <code>proportion_ci</code>. A call written for 0.4.0 that passed <code>proportion_ci</code> by position therefore landed in <code>ioc_cut</code>, which the relevance and essentiality modes ignored, and Wilson intervals were used without a message. Such a call now stops and says to pass <code>proportion_ci</code> and the arguments after it by name. Check any call that passes arguments by position past <code>target_col</code>.</li>
+<li>
+<code><a href="../reference/sort_validity.html">sort_validity()</a></code>, <code><a href="../reference/compute_psa.html">compute_psa()</a></code> and <code><a href="../reference/compute_csv.html">compute_csv()</a></code> now stop when a target construct never appears among the assigned constructs but matches one ignoring case or as a number (“A” and “a”, or 1 and “1.0”), and the message names both sets of labels. Before, every target count was 0 and every item was flagged for review, with no message. They also warn when not one assignment in the data equals its item’s target.</li>
+<li>
+<code>expert_validity(mode = "congruence")</code> now stops when <code>target_col</code> names a column the data do not have. Before, it described every item as if no target had been given. Leaving <code>target_col</code> at its default, on data without that column, still describes the items.</li>
+<li>A lenient or severe judge’s sentence in <code><a href="../reference/judge_validity.html">judge_validity()</a></code> rounds the severity half up, as the table beside it does.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="clearer-messages-1-0-1">Clearer messages<a class="anchor" aria-label="anchor" href="#clearer-messages-1-0-1"></a></h3>
+<ul><li>Errors from <code><a href="../reference/expert_validity.html">expert_validity()</a></code> name <code>data</code>, the argument you passed, not <code>ratings</code> or <code>essential</code>, the arguments of the <code><a href="../reference/aikens_v.html">aikens_v()</a></code>, <code><a href="../reference/cvr.html">cvr()</a></code> and <code><a href="../reference/ioc.html">ioc()</a></code> functions it calls. They also name the column at fault: a text column (with a value that is not a number), a missing column in congruence data, or essentiality ratings coded other than 0 and 1, which are told to code essential as 1 and every other answer as 0.</li>
+<li>When a judge-by-item table is not numeric, the error from <code><a href="../reference/expert_validity.html">expert_validity()</a></code>, <code><a href="../reference/judge_validity.html">judge_validity()</a></code>, <code><a href="../reference/panel_agreement.html">panel_agreement()</a></code> and <code><a href="../reference/aikens_v.html">aikens_v()</a></code> names every column at fault and says the table needs one row per judge and one column per item, so data with one row per rating must be reshaped first.</li>
+<li>A blank assigned construct in item-sort data gets an error that says to code an item a judge did not sort as <code>NA</code>, for example with <code>read.csv(file, na.strings = c("", "NA"))</code>.</li>
+<li>
+<code><a href="../reference/rating_validity.html">rating_validity()</a></code>, <code><a href="../reference/htc.html">htc()</a></code>, <code><a href="../reference/htd.html">htd()</a></code> and <code><a href="../reference/judge_validity.html">judge_validity()</a></code> report ratings outside the scale with the range observed and the bounds in force, say which bounds are the defaults, and say which arguments to set.</li>
+<li>
+<code><a href="../reference/content_handoff.html">content_handoff()</a></code> and <code><a href="../reference/content_report.html">content_report()</a></code> given a <code><a href="../reference/content_evidence.html">content_evidence()</a></code> result say that it combines stages and is not a fitted workflow, and point to each stage’s fit, to <code>$carried</code> for the carried items, and to <code><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame()</a></code> for the evidence table.</li>
+<li>
+<code><a href="../reference/compare_rounds.html">compare_rounds()</a></code> given a single list of fitted workflows says to pass the fits as separate arguments or with <code>do.call(compare_rounds, fits)</code>. Before, it said it needed at least two fits.</li>
+<li>
+<code>content_report(include = "flagged")</code> with nothing flagged says “No items were flagged for review.” (or judges, or blueprint cells) where it said “No units matched the requested selection.”, and no longer points to a Markdown table that does not exist.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="documentation-1-0-1">Documentation<a class="anchor" aria-label="anchor" href="#documentation-1-0-1"></a></h3>
+<ul><li>
+<code><a href="../reference/contentvalidR-package.html">?contentvalidR</a></code> gains a “Getting started” section naming <code><a href="../articles/getting-started.html">vignette("getting-started")</a></code>, the workflow vignettes, and the example files in <code>inst/extdata</code>.</li>
+<li>
+<code><a href="../reference/sort_validity.html">?sort_validity</a></code> and <code><a href="../reference/rating_validity.html">?rating_validity</a></code> list the columns of <code>scale_summary</code>. <code>benchmark_set</code> holds the benchmark’s label in <code><a href="../reference/sort_validity.html">sort_validity()</a></code> and its code in <code><a href="../reference/rating_validity.html">rating_validity()</a></code>; each page says which, with the codes and labels, and points to <code><a href="../reference/interpret_colquitt.html">interpret_colquitt()</a></code>, which returns both.</li>
+<li>
+<code><a href="../reference/sort_validity.html">?sort_validity</a></code> says that an item a judge did not sort is coded <code>NA</code>, and that a blank label is an error. <code><a href="../reference/expert_validity.html">?expert_validity</a></code> says that a <code>target_col</code> given by name that the data lack is an error.</li>
+<li>
+<code><a href="../reference/compare_rounds.html">?compare_rounds</a></code>, <code><a href="../reference/content_evidence.html">?content_evidence</a></code>, <code><a href="../reference/sort_power.html">?sort_power</a></code> and <code><a href="../reference/content_structure.html">?content_structure</a></code> name every component they return; the methods page points to its summary() section below, not above; and <code><a href="../reference/expert_power.html">?expert_power</a></code> writes .50 without a leading zero.</li>
+<li>The glossary’s <code>share</code> is a proportion from 0 to 1, printed as a percentage, as <code><a href="../reference/domain_validity.html">domain_validity()</a></code> stores it.</li>
+<li>
+<code><a href="../articles/reading-output.html">vignette("reading-output")</a></code> says when an item is fragile in the panel size’s terms, with the page’s own example; lists <code><a href="../reference/delphi_validity.html">delphi_validity()</a></code> among the workflows with one row per item; and says where the APA table of <code><a href="../reference/content_report.html">content_report()</a></code> follows the table forms of APA style while the printouts keep <code>&lt; .001</code> and the hyphen.</li>
+<li>The vignettes show every line a reader needs to rerun them: the helper that reads an example file, and the seed behind the construct-rating data. Sentences in the reporting scaffolds no longer open with a numeral, as APA asks, and their hand-built tables write <code>&lt;.001</code> and <code>&gt;.999</code>.</li>
+<li>
+<code><a href="../articles/one-item-set-both-stages.html">vignette("one-item-set-both-stages")</a></code> names the three items that do not behave as the panel expected (<code>EF4</code>, <code>TF4</code>, and <code>EF3</code>), and the README in <code>inst/extdata</code> describes all seven items that set a test.</li>
+<li>The scripts that generate the example data are named as living in the source repository, with a link, since the CRAN package does not carry them.</li>
+<li>Reference lists: the reporting-examples vignette lists Polit et al. (2007), which it cites; the README and <code>inst/REFERENCES.bib</code> list the APA Publication Manual, which <code><a href="../articles/reading-output.html">vignette("reading-output")</a></code> cites; the README shows “[Facets help]” as text, where GitHub drew it as a formula; and <code><a href="../articles/reading-output.html">vignette("reading-output")</a></code> gives the full DOI of Newcombe (1998).</li>
+<li>Two headings under 0.0.4.9000 in this file are now second-level, so <code><a href="https://rdrr.io/r/utils/news.html" class="external-link">news()</a></code> shows the four sections they head.</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.0.0" id="contentvalidr-100">contentvalidR 1.0.0<a class="anchor" aria-label="anchor" href="#contentvalidr-100"></a></h2>
 <p>The first stable release, released on the same day as nomologR 1.0.0 (<a href="https://github.com/JUhalt/nomologR" class="external-link uri">https://github.com/JUhalt/nomologR</a>), its partner for the empirical stage of scale development. From 1.0.0 the stability policy in <code><a href="../reference/contentvalidR-package.html">?contentvalidR</a></code> is a promise, and the handoff to nomologR is schema version 1, which contentvalidR 1.x writes and nomologR 1.x reads. 1.0.0 is published on GitHub and R-universe first; the update of CRAN, which has 0.4.0, follows.</p>
@@ -1146,14 +1203,14 @@ Each alternative’s limits are printed. The two chi-square tests read in opposi
 </div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.0.4.9000" id="contentvalidr-0049000">contentvalidR 0.0.4.9000<a class="anchor" aria-label="anchor" href="#contentvalidr-0049000"></a></h2>
-<div class="section level4">
-<h4 id="final-visualization-polish-0-0-4-9000">Final visualization polish<a class="anchor" aria-label="anchor" href="#final-visualization-polish-0-0-4-9000"></a></h4>
+<div class="section level3">
+<h3 id="final-visualization-polish-0-0-4-9000">Final visualization polish<a class="anchor" aria-label="anchor" href="#final-visualization-polish-0-0-4-9000"></a></h3>
 <ul><li>Deterministically stagger nearby target-scale labels on Psa/Csv and HTC/HTD evidence maps so similar scale means remain legible without manual annotation.</li>
 <li>Draw the exact critical-Psa planning view as an integer-N step function, with requested design points overlaid, to reflect the discrete binomial retention rule rather than implying smooth interpolation.</li>
 <li>Added regression tests for map-label separation and the full integer critical-Psa curve.</li>
 </ul></div>
-<div class="section level4">
-<h4 id="visualization-polish-0-0-4-9000">Visualization polish<a class="anchor" aria-label="anchor" href="#visualization-polish-0-0-4-9000"></a></h4>
+<div class="section level3">
+<h3 id="visualization-polish-0-0-4-9000">Visualization polish<a class="anchor" aria-label="anchor" href="#visualization-polish-0-0-4-9000"></a></h3>
 <ul><li>Tightened default axis labels and plot keys so diagnostic graphics remain readable in smaller RStudio plotting panes.</li>
 <li>Moved profile/expert plot keys into reserved top space and moved item-sort power keys to a low-conflict location.</li>
 <li>Added <code>show_legend = FALSE</code> to workflow plot methods for compact/custom reporting.</li>

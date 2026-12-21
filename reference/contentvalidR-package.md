@@ -35,6 +35,47 @@ through arguments with evidence-based defaults. User-facing workflows
 emphasize interpretable summaries and transparent review recommendations
 rather than isolated coefficients.
 
+## Getting started
+
+[`vignette("getting-started", package = "contentvalidR")`](https://juhalt.github.io/contentvalidR/articles/getting-started.md)
+matches each kind of study to its workflow and shows each one at work.
+The item-sort, construct-rating, expert-panel, and Delphi workflows each
+have a vignette of their own: `"item-sort-validity"`,
+`"construct-rating-validity"`, `"expert-panel-validity"`, and
+`"delphi-rounds"`. `browseVignettes("contentvalidR")` lists the rest, on
+reading output, reporting, and handing items on to empirical validation.
+
+Example data come with the package as CSV files in its `extdata` folder:
+
+- `sort_example.csv`, item-sort assignments for
+  [`sort_validity()`](https://juhalt.github.io/contentvalidR/reference/sort_validity.md).
+
+- `rating_example.csv`, construct ratings for
+  [`rating_validity()`](https://juhalt.github.io/contentvalidR/reference/rating_validity.md).
+
+- `expert_relevance_example.csv`, `expert_essentiality_example.csv`, and
+  `expert_congruence_example.csv`, for the three modes of
+  [`expert_validity()`](https://juhalt.github.io/contentvalidR/reference/expert_validity.md).
+
+- `walkthrough_items.csv`, `walkthrough_sort.csv`, and
+  `walkthrough_responses.csv`, one item set carried through both stages
+  of pretesting, for
+  [`vignette("one-item-set-both-stages")`](https://juhalt.github.io/contentvalidR/articles/one-item-set-both-stages.md).
+
+- `walkthrough_relevance.csv`, eight experts' relevance ratings of the
+  same twelve items, for
+  [`content_evidence()`](https://juhalt.github.io/contentvalidR/reference/content_evidence.md)
+  in
+  [`vignette("reporting-examples")`](https://juhalt.github.io/contentvalidR/articles/reporting-examples.md).
+
+Read one by its path:
+
+    path <- system.file("extdata", "sort_example.csv", package = "contentvalidR")
+    sorts <- read.csv(path)
+    fit <- sort_validity(sorts)
+
+The `README.md` file in the same folder describes each file.
+
 ## Reading the output
 
 The printouts follow a style shared with nomologR, so the two packages
@@ -51,7 +92,10 @@ with a line pointing to what else the object holds. Markdown output from
 is the one exception: it prints only the lines to paste. Numbers follow
 APA 7: no leading zero where a value cannot exceed 1, two decimals and
 three for *p*, `--` for a value that could not be computed, and `> .999`
-for a *p* that would round to 1.
+for a *p* that would round to 1. The APA table from
+[`content_report()`](https://juhalt.github.io/contentvalidR/reference/content_report.md)
+also uses the table forms of APA style: `<.001` and `>.999` without the
+space, and a true minus sign for negative numbers.
 
 The statuses read across the two packages as follows:
 
@@ -236,9 +280,10 @@ own contract, agreed with the `nomologR` maintainers and recorded at
 
 ## Versions of R
 
-The current R release and the one before it are supported and tested,
-along with R-devel. Support for an older R is dropped only when it
-prevents a correct implementation, and the release notes say so.
+contentvalidR requires R 4.5.0 or later and does not install on an older
+R. On GitHub Actions, R 4.5.0, the current R release, the one before it
+and R-devel are tested. The minimum is raised only in a release whose
+notes say so.
 
 ## See also
 

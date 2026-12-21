@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">contentvalidR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -75,7 +75,7 @@
       <h1>Construct-Rating Content Validation: Hinkin-Tracey to Colquitt</h1>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/JUhalt/contentvalidR/blob/v1.0.0/vignettes/construct-rating-validity.Rmd" class="external-link"><code>vignettes/construct-rating-validity.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/JUhalt/contentvalidR/blob/master/vignettes/construct-rating-validity.Rmd" class="external-link"><code>vignettes/construct-rating-validity.Rmd</code></a></small>
       <div class="d-none name"><code>construct-rating-validity.Rmd</code></div>
     </div>
 
@@ -108,7 +108,8 @@ reducing the study to a single coefficient.</p>
 <h2 id="example-data">Example data<a class="anchor" aria-label="anchor" href="#example-data"></a>
 </h2>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">rating_dat</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/expand.grid.html" class="external-link">expand.grid</a></span><span class="op">(</span></span>
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">12</span><span class="op">)</span></span>
+<span><span class="va">rating_dat</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/expand.grid.html" class="external-link">expand.grid</a></span><span class="op">(</span></span>
 <span>  item <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"A1"</span>, <span class="st">"A2"</span>, <span class="st">"A3"</span>, <span class="st">"B1"</span><span class="op">)</span>,</span>
 <span>  rater <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">24</span>,</span>
 <span>  construct <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"C"</span><span class="op">)</span></span>
@@ -239,25 +240,27 @@ who rated the item against every definition.</p>
 somewhere across definitions. The planned contrasts ask the more direct
 content-validity question: is the target mean higher than each orbiting
 mean? <code>attr(aov_out, "contrasts")</code> holds each contrast at
-full precision. Rounded for reading, with <em>p</em> values written the
-APA way:</p>
+full precision. Rounded for reading, with <em>p</em> values written as
+an APA table writes them, <code>&lt;.001</code> below .001 and
+<code>&gt;.999</code> for one that would round to 1:</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">contrasts</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/attr.html" class="external-link">attr</a></span><span class="op">(</span><span class="va">aov_out</span>, <span class="st">"contrasts"</span><span class="op">)</span></span>
 <span><span class="va">shown</span> <span class="op">&lt;-</span> <span class="va">contrasts</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"item"</span>, <span class="st">"target"</span>, <span class="st">"competitor"</span>, <span class="st">"mean_diff"</span>, <span class="st">"t"</span>, <span class="st">"df"</span>,</span>
 <span>                     <span class="st">"p"</span>, <span class="st">"dz"</span>, <span class="st">"pass"</span><span class="op">)</span><span class="op">]</span></span>
 <span><span class="va">shown</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"mean_diff"</span>, <span class="st">"t"</span>, <span class="st">"dz"</span><span class="op">)</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="va">shown</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"mean_diff"</span>, <span class="st">"t"</span>, <span class="st">"dz"</span><span class="op">)</span><span class="op">]</span>, <span class="fl">2</span><span class="op">)</span></span>
-<span><span class="va">shown</span><span class="op">$</span><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html" class="external-link">ifelse</a></span><span class="op">(</span><span class="va">shown</span><span class="op">$</span><span class="va">p</span> <span class="op">&lt;</span> <span class="fl">.001</span>, <span class="st">"&lt; .001"</span>,</span>
-<span>                  <span class="fu"><a href="https://rdrr.io/r/base/grep.html" class="external-link">sub</a></span><span class="op">(</span><span class="st">"^0"</span>, <span class="st">""</span>, <span class="fu"><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf</a></span><span class="op">(</span><span class="st">"%.3f"</span>, <span class="va">shown</span><span class="op">$</span><span class="va">p</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">p_text</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/grep.html" class="external-link">sub</a></span><span class="op">(</span><span class="st">"^0"</span>, <span class="st">""</span>, <span class="fu"><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf</a></span><span class="op">(</span><span class="st">"%.3f"</span>, <span class="va">shown</span><span class="op">$</span><span class="va">p</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">shown</span><span class="op">$</span><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html" class="external-link">ifelse</a></span><span class="op">(</span><span class="va">shown</span><span class="op">$</span><span class="va">p</span> <span class="op">&lt;</span> <span class="fl">.001</span>, <span class="st">"&lt;.001"</span>,</span>
+<span>                  <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html" class="external-link">ifelse</a></span><span class="op">(</span><span class="va">p_text</span> <span class="op">==</span> <span class="st">"1.000"</span>, <span class="st">"&gt;.999"</span>, <span class="va">p_text</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">shown</span></span>
-<span><span class="co">#&gt;   item target competitor mean_diff     t df      p   dz pass</span></span>
-<span><span class="co">#&gt; 1   A1      A          B      2.00  9.59 23 &lt; .001 1.96 TRUE</span></span>
-<span><span class="co">#&gt; 2   A1      A          C      2.46 11.34 23 &lt; .001 2.31 TRUE</span></span>
-<span><span class="co">#&gt; 3   A2      A          B      2.46 10.55 23 &lt; .001 2.15 TRUE</span></span>
-<span><span class="co">#&gt; 4   A2      A          C      2.58 17.64 23 &lt; .001 3.60 TRUE</span></span>
-<span><span class="co">#&gt; 5   A3      A          B      2.21 11.07 23 &lt; .001 2.26 TRUE</span></span>
-<span><span class="co">#&gt; 6   A3      A          C      2.17 11.02 23 &lt; .001 2.25 TRUE</span></span>
-<span><span class="co">#&gt; 7   B1      B          A      2.50 13.13 23 &lt; .001 2.68 TRUE</span></span>
-<span><span class="co">#&gt; 8   B1      B          C      2.42 14.27 23 &lt; .001 2.91 TRUE</span></span></code></pre></div>
+<span><span class="co">#&gt;   item target competitor mean_diff     t df     p   dz pass</span></span>
+<span><span class="co">#&gt; 1   A1      A          B      2.00  9.59 23 &lt;.001 1.96 TRUE</span></span>
+<span><span class="co">#&gt; 2   A1      A          C      2.46 11.34 23 &lt;.001 2.31 TRUE</span></span>
+<span><span class="co">#&gt; 3   A2      A          B      2.46 10.55 23 &lt;.001 2.15 TRUE</span></span>
+<span><span class="co">#&gt; 4   A2      A          C      2.58 17.64 23 &lt;.001 3.60 TRUE</span></span>
+<span><span class="co">#&gt; 5   A3      A          B      2.21 11.07 23 &lt;.001 2.26 TRUE</span></span>
+<span><span class="co">#&gt; 6   A3      A          C      2.17 11.02 23 &lt;.001 2.25 TRUE</span></span>
+<span><span class="co">#&gt; 7   B1      B          A      2.50 13.13 23 &lt;.001 2.68 TRUE</span></span>
+<span><span class="co">#&gt; 8   B1      B          C      2.42 14.27 23 &lt;.001 2.91 TRUE</span></span></code></pre></div>
 <p><code>mean_diff</code> is the target mean less the competitor mean,
 <code>t</code> and <code>df</code> the paired <em>t</em> test, and
 <code>dz</code> the mean difference divided by the standard deviation of

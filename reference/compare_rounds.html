@@ -33,7 +33,7 @@ compared: the criterion did not move."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">contentvalidR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -76,7 +76,7 @@ compared: the criterion did not move."></head><body>
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Compare content-validity evidence across pretest rounds</h1>
-      <small class="dont-index">Source: <a href="https://github.com/JUhalt/contentvalidR/blob/v1.0.0/R/compare_rounds.R" class="external-link"><code>R/compare_rounds.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/JUhalt/contentvalidR/blob/master/R/compare_rounds.R" class="external-link"><code>R/compare_rounds.R</code></a></small>
       <div class="d-none name"><code>compare_rounds.Rd</code></div>
     </div>
 
@@ -157,6 +157,23 @@ change a status.</p></dd>
 <dd><p>Whether the panel size was part of the
 comparison: <code>TRUE</code> for the item sort and for expert relevance and
 essentiality.</p></dd>
+
+<dt>labels</dt>
+<dd><p>The round labels, in order: the names given in <code>...</code> or
+<code>labels</code>, or <code>Round 1</code>, <code>Round 2</code>, and so on. They head the round
+columns of <code>transitions</code>.</p></dd>
+
+<dt>id_col</dt>
+<dd><p>The unit column of <code>transitions</code>: <code>"item"</code>, <code>"judge"</code>
+for <code><a href="judge_validity.html">judge_validity()</a></code> fits, or <code>"cell"</code> for <code><a href="domain_validity.html">domain_validity()</a></code>
+fits.</p></dd>
+
+<dt>workflow</dt>
+<dd><p>The workflow the fits came from, such as
+<code>"item-sort"</code> or <code>"expert-panel"</code>.</p></dd>
+
+<dt>n_rounds</dt>
+<dd><p>The number of rounds compared.</p></dd>
 
 <dt>mode</dt>
 <dd><p>The mode of <code><a href="expert_validity.html">expert_validity()</a></code> fits, <code>NA</code> for other

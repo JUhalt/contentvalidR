@@ -31,7 +31,7 @@ the items cover the domain: see domain_validity() for coverage."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">contentvalidR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -74,7 +74,7 @@ the items cover the domain: see domain_validity() for coverage."></head><body>
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Item-similarity structure of a content domain</h1>
-      <small class="dont-index">Source: <a href="https://github.com/JUhalt/contentvalidR/blob/v1.0.0/R/content_structure.R" class="external-link"><code>R/content_structure.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/JUhalt/contentvalidR/blob/master/R/content_structure.R" class="external-link"><code>R/content_structure.R</code></a></small>
       <div class="d-none name"><code>content_structure.Rd</code></div>
     </div>
 
@@ -155,7 +155,8 @@ distances rather than similarities.</p></dd>
     <p>An object of class <code>contentvalid_structure</code>, a list containing the
 MDS <code>coordinates</code>, <code>clusters</code>, the <code>fit</code> table across dimensionalities, the
 <code>stress</code> and <code>gof</code> of the retained solution, the <code>adjusted_rand</code> index and
-<code>cross_tab</code> against the blueprint, <code>settings</code>, <code>design</code>, <code>status</code>, and an
+<code>cross_tab</code> against the blueprint, <code>hclust</code>, the <code><a href="https://rdrr.io/r/stats/hclust.html" class="external-link">stats::hclust()</a></code> fit
+behind <code>clusters</code>, <code>settings</code>, <code>design</code>, <code>status</code>, and an
 <code>interpretation</code>. <code>status</code> is <code>"Supported"</code> or <code>"Review"</code> by <code>ari_cut</code>,
 <code>"Descriptive only"</code> without a blueprint, and <code>"Insufficient data"</code> when
 the blueprint or the clustering has a single group, or when every item
