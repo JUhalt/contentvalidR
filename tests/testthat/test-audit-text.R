@@ -27,13 +27,15 @@ test_that("the modified kappa key says when it can fall below 0", {
   expect_match(out, "below 0 only when no expert, or one of three, rated it relevant",
                fixed = TRUE)
   expect_false(grepl("below 0 when agreement is below chance", out, fixed = TRUE))
-  # It is true: 1 of 3 is negative, 1 of 4 is not.
+  # It is true: 1 of 3 is negative, 1 of 4 is not. 1 of 4 is exactly 0 on paper
+  # (1/4 less a chance agreement of 1/4); R 4.5.0's dbinom() returns a chance
+  # agreement one unit in the last place above 1/4, so compare with a tolerance.
   k <- function(a, n) {
     pc <- stats::dbinom(a, n, 0.5)
     (a / n - pc) / (1 - pc)
   }
   expect_lt(k(1, 3), 0)
-  expect_gte(k(1, 4), 0)
+  expect_equal(k(1, 4), 0)
   expect_gt(k(2, 8), 0)
 })
 
