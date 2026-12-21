@@ -15,6 +15,16 @@
   where the glossary says it is not. Chance agreement now comes from
   exact integers for panels of up to 50 experts. No value changes by
   more than rounding error, and no printed output changes.
+- [`htd()`](https://juhalt.github.io/contentvalidR/reference/htd.md),
+  [`rating_validity()`](https://juhalt.github.io/contentvalidR/reference/rating_validity.md)
+  and `expert_validity(mode = "congruence")` list tied competitors in
+  alphabetical order, as
+  [`sort_validity()`](https://juhalt.github.io/contentvalidR/reference/sort_validity.md)
+  does ([\#117](https://github.com/JUhalt/contentvalidR/issues/117)).
+  They were listed in the order of the rows, so the same data in another
+  order could give “C / B” for “B / C” in `strongest_competitor`, the
+  interpretation and the note in the handoff. No statistic or decision
+  changes.
 
 ## contentvalidR 1.0.1
 
