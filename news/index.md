@@ -30,6 +30,13 @@
   pipe was escaped, so an item named `*star*` was rendered in italics
   without its asterisks, and `<b>` vanished. Reports whose labels hold
   no Markdown are unchanged.
+- The note of the APA table from
+  [`content_report()`](https://juhalt.github.io/contentvalidR/reference/content_report.md)
+  keeps item names as they were given
+  ([\#121](https://github.com/JUhalt/contentvalidR/issues/121)). Since
+  1.0.1 its minus sign also reached names, so an item called “Site -2”
+  had its hyphen changed there, as did a hyphen between an accented
+  letter and a digit. Negative numbers still take the minus sign.
 
 ## contentvalidR 1.0.1
 

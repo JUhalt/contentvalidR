@@ -63,6 +63,7 @@
 <code><a href="../reference/htd.html">htd()</a></code>, <code><a href="../reference/rating_validity.html">rating_validity()</a></code> and <code>expert_validity(mode = "congruence")</code> list tied competitors in alphabetical order, as <code><a href="../reference/sort_validity.html">sort_validity()</a></code> does (<a href="https://github.com/JUhalt/contentvalidR/issues/117" class="external-link">#117</a>). They were listed in the order of the rows, so the same data in another order could give “C / B” for “B / C” in <code>strongest_competitor</code>, the interpretation and the note in the handoff. No statistic or decision changes.</li>
 <li>
 <code>content_report(format = "markdown")</code> shows a label as it was given (<a href="https://github.com/JUhalt/contentvalidR/issues/119" class="external-link">#119</a>). Only a pipe was escaped, so an item named <code>*star*</code> was rendered in italics without its asterisks, and <code>&lt;b&gt;</code> vanished. Reports whose labels hold no Markdown are unchanged.</li>
+<li>The note of the APA table from <code><a href="../reference/content_report.html">content_report()</a></code> keeps item names as they were given (<a href="https://github.com/JUhalt/contentvalidR/issues/121" class="external-link">#121</a>). Since 1.0.1 its minus sign also reached names, so an item called “Site -2” had its hyphen changed there, as did a hyphen between an accented letter and a digit. Negative numbers still take the minus sign.</li>
 </ul></div>
 </div>
     <div class="section level2">
