@@ -264,20 +264,18 @@ test_that("each page says which form of benchmark_set its workflow stores", {
     rating_fit <- rating_validity(rv1_ratings(), scale_min = 1,
                                   scale_max = 5, orbiting_r = keyed)
     label <- colquitt_benchmarks("psa", orbiting_r = r)$benchmark_label[1]
-    # The values are documented as they are stored, not as they might be:
-    # the sort stores the label and the rating workflow the code.
-    expect_identical(unique(sort_fit$scale_summary$benchmark_set), label)
+    # The values are documented as they are stored: since 1.2.0 both
+    # workflows store the code, and the label as `benchmark_label`.
+    expect_identical(unique(sort_fit$scale_summary$benchmark_set), code)
     expect_identical(unique(rating_fit$scale_summary$benchmark_set), code)
-    expect_match(sort_doc, paste0('`"', label, '"`'), fixed = TRUE,
+    expect_identical(unique(sort_fit$scale_summary$benchmark_label), label)
+    expect_match(sort_doc, paste0('`"', code, '"`'), fixed = TRUE,
                  info = code)
     expect_match(rating_doc, paste0('`"', code, '"`'), fixed = TRUE,
                  info = code)
-    # Each page names the other workflow's form as well, so a reader of
-    # either page alone can match every code to its label.
-    expect_match(sort_doc, paste0('`"', code, '"`'), fixed = TRUE,
-                 info = code)
-    expect_match(rating_doc, paste0('`"', label, '"`'), fixed = TRUE,
-                 info = code)
+    # The label is documented under `benchmark_label` on the sort page.
+    expect_match(rv1_value_item(rv1_page("sort_validity"), "benchmark_label"),
+                 paste0('`"', label, '"`'), fixed = TRUE, info = code)
     # The rating printout shows the label the page pairs with the code.
     expect_match(
       rv1_squish(paste(utils::capture.output(print(rating_fit)),
@@ -286,9 +284,7 @@ test_that("each page says which form of benchmark_set its workflow stores", {
     )
   }
   for (doc in list(sort_doc, rating_doc)) {
-    expect_match(doc, "`colquitt_benchmarks()`", fixed = TRUE)
     expect_match(doc, "`interpret_colquitt()`", fixed = TRUE)
-    expect_match(doc, "`benchmark_label`", fixed = TRUE)
   }
   # The helpers the pages point to do return both forms.
   ic <- interpret_colquitt(.80, "psa", orbiting_r = .40)

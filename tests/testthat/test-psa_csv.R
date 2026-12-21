@@ -66,7 +66,7 @@ test_that("leading and trailing spaces do not split a construct in two", {
   d <- sort_rows("A1", "A", c(rep("A", 17), " A", "B", "C "))
   fit <- sort_validity(d)
   expect_identical(fit$results$n_target, 18L)
-  expect_identical(fit$results$competitor, "B; C")
+  expect_identical(fit$results$competitor, "B / C")
   expect_identical(fit$design$n_constructs_observed, 3L)
 })
 

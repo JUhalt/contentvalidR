@@ -8,7 +8,7 @@ test_that("compute_csv identifies strongest competing constructs including ties"
   )
   out <- compute_csv(d)
   expect_equal(out$competitor[out$item == "I1"], "B")
-  expect_equal(out$competitor[out$item == "I2"], "B; C")
+  expect_equal(out$competitor[out$item == "I2"], "B / C")
 })
 
 test_that("sort_validity adds target-scale Colquitt summaries", {
@@ -40,8 +40,10 @@ test_that("sort_validity supports target-specific orbiting correlations", {
                            rep("B", 17), rep("A", 3))
   )
   fit <- sort_validity(d, orbiting_r = c(A = .60, B = .20))
-  expect_match(fit$scale_summary$benchmark_set[fit$scale_summary$target == "A"], "Stronger")
-  expect_match(fit$scale_summary$benchmark_set[fit$scale_summary$target == "B"], "Weaker")
+  expect_match(fit$scale_summary$benchmark_label[fit$scale_summary$target == "A"], "Stronger")
+  expect_identical(fit$scale_summary$benchmark_set[fit$scale_summary$target == "A"], "stronger")
+  expect_match(fit$scale_summary$benchmark_label[fit$scale_summary$target == "B"], "Weaker")
+  expect_identical(fit$scale_summary$benchmark_set[fit$scale_summary$target == "B"], "weaker")
   expect_error(sort_validity(d, orbiting_r = .40), "named numeric vector")
 })
 

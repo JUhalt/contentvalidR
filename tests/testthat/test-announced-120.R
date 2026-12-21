@@ -1,26 +1,28 @@
-# What 1.1.0 announces for 1.2.0 (#111): the notice stands on the help page,
-# the replacement is there to use, and the old value has not moved yet.
+# Two changes announced in 1.1.0 and made in 1.2.0 (#111): `benchmark_set`
+# holds the short code in both workflows, and tied competitors in an item sort
+# are joined by " / ". The label stays available as `benchmark_label`.
 
 ann_ext <- function(f) {
   read.csv(system.file("extdata", f, package = "contentvalidR"),
            stringsAsFactors = FALSE)
 }
 
-test_that("both workflows give the benchmark set's label under one name", {
+test_that("both workflows hold the code and the label under the same names", {
   sort_fit <- sort_validity(ann_ext("sort_example.csv"))
   rating_fit <- rating_validity(ann_ext("rating_example.csv"))
   label <- "Overall (not correlation-normed)"
-  expect_identical(unique(sort_fit$scale_summary$benchmark_label), label)
-  expect_identical(unique(rating_fit$scale_summary$benchmark_label), label)
-
-  # The announced change has not been made yet.
-  expect_identical(unique(sort_fit$scale_summary$benchmark_set), label)
-  expect_identical(unique(rating_fit$scale_summary$benchmark_set), "overall")
+  for (sc in list(sort_fit$scale_summary, rating_fit$scale_summary)) {
+    expect_identical(unique(sc$benchmark_set), "overall")
+    expect_identical(unique(sc$benchmark_label), label)
+  }
+  # The printout still shows the label, as before.
+  out <- paste(utils::capture.output(print(sort_fit)), collapse = " ")
+  expect_match(out, paste("Benchmark set:", label), fixed = TRUE)
 })
 
-test_that("the label follows the focal-orbiting correlation", {
+test_that("code and label follow the focal-orbiting correlation", {
   for (r in c(.20, .40, .60)) {
-    label <- colquitt_benchmarks("psa", orbiting_r = r)$benchmark_label[1]
+    want <- colquitt_benchmarks("psa", orbiting_r = r)
     sorts <- ann_ext("sort_example.csv")
     ratings <- ann_ext("rating_example.csv")
     # With several targets, the correlations are named by target.
@@ -30,14 +32,17 @@ test_that("the label follows the focal-orbiting correlation", {
     a <- sort_validity(sorts, orbiting_r = by_target(sorts$target_construct))
     b <- rating_validity(ratings,
                          orbiting_r = by_target(ratings$target_construct))
-    expect_identical(unique(a$scale_summary$benchmark_label), label)
-    expect_identical(unique(b$scale_summary$benchmark_label), label)
+    for (sc in list(a$scale_summary, b$scale_summary)) {
+      expect_identical(unique(sc$benchmark_set), want$benchmark_set[1])
+      expect_identical(unique(sc$benchmark_label), want$benchmark_label[1])
+    }
   }
 })
 
-test_that("tied competitors in a sort keep their separator until 1.2.0", {
+test_that("tied competitors in a sort are joined by ' / ', alphabetically", {
   d <- data.frame(item = "A1", rater = 1:6,
-                  assigned_construct = c("A", "A", "B", "B", "C", "C"),
+                  assigned_construct = c("A", "A", "C", "C", "B", "B"),
                   target_construct = "A")
-  expect_identical(sort_validity(d)$results$competitor, "B; C")
+  expect_identical(sort_validity(d)$results$competitor, "B / C")
+  expect_identical(compute_csv(d)$competitor, "B / C")
 })
