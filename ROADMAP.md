@@ -459,7 +459,7 @@ Tracking: [#14](https://github.com/JUhalt/contentvalidR/issues/14).
 
 ## v0.4.0 - Handoff to empirical validation
 
-**Status:** Released (0.4.0 on 2026-09-16; submitted to CRAN the same day)
+**Status:** Released (0.4.0 on 2026-09-16; on CRAN since 2026-09-28)
 **Milestone:** [v0.4.0](https://github.com/JUhalt/contentvalidR/milestone/4)
 **Version:** `0.4.0`
 
@@ -1038,9 +1038,9 @@ reads no handoffs and takes no part in the joint 1.0.
 **Version:** `1.0.1`
 **Milestone:** [v1.0.1](https://github.com/JUhalt/contentvalidR/milestone/9)
 
-The release that goes to CRAN as the update from 0.4.0, on GitHub and
-R-universe first, as the maintainer decided on 2026-10-09. nomologR's first
-CRAN submission follows it.
+Planned as the CRAN update from 0.4.0, on GitHub and R-universe first, as the
+maintainer decided on 2026-10-09. 1.0.2 was submitted in its place, and
+nomologR's first CRAN submission follows that one.
 
 - [x] Print numbers in the forms of APA style, as the maintainer decided on
       2026-11-22 for both packages. In October both had kept three forms for
@@ -1081,8 +1081,8 @@ CRAN submission follows it.
 
 ## v1.0.2 - Fixes found after 1.0.1
 
-**Status:** Released (1.0.2 on 2026-12-21, on GitHub, from which R-universe builds
-it); the CRAN submission is open
+**Status:** Released (1.0.2 on 2026-12-21, on GitHub and R-universe); submitted to
+CRAN the same day and waiting for its decision
 **Version:** `1.0.2`
 **Milestone:** [v1.0.2](https://github.com/JUhalt/contentvalidR/milestone/10)
 
@@ -1101,8 +1101,8 @@ error in the last place. Four small faults were:
       ([#121](https://github.com/JUhalt/contentvalidR/issues/121)).
 - [x] Release 1.0.2 on GitHub. The maintainer decided on 2026-12-21 to release
       it.
-- [ ] Submit 1.0.2 to CRAN, and update the README and
-      `tools/cran-release-date` when CRAN accepts it
+- [x] Submit 1.0.2 to CRAN (2026-12-21).
+- [ ] Update the README and `tools/cran-release-date` when CRAN accepts it
       ([#107](https://github.com/JUhalt/contentvalidR/issues/107)).
 
 ***
