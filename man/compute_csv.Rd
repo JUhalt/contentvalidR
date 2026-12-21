@@ -21,6 +21,8 @@ rater, assigned construct, and intended target construct.}
 \value{
 A data.frame with one row per item and columns \code{item}, \code{target},
 \code{n_total}, \code{n}, \code{n_missing}, \code{n_target}, \code{competitor}, \code{n_other_max}, and \code{csv}.
+Tied competitors are joined by \code{"; "}. \strong{Notice:} from 1.2.0 they
+are joined by \code{" / "}, as in \code{\link[=htd]{htd()}}.
 It prints as a formatted table in APA style; the values themselves are
 unrounded, and \code{as.data.frame()} returns the plain data frame.
 }
