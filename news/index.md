@@ -25,6 +25,11 @@
   order could give “C / B” for “B / C” in `strongest_competitor`, the
   interpretation and the note in the handoff. No statistic or decision
   changes.
+- `content_report(format = "markdown")` shows a label as it was given
+  ([\#119](https://github.com/JUhalt/contentvalidR/issues/119)). Only a
+  pipe was escaped, so an item named `*star*` was rendered in italics
+  without its asterisks, and `<b>` vanished. Reports whose labels hold
+  no Markdown are unchanged.
 
 ## contentvalidR 1.0.1
 
