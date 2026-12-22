@@ -422,3 +422,20 @@ test_that("the glossary defines both probabilities and labels the extension", {
   }
   expect_match(psa_row$definition, "contentvalidR extension", fixed = TRUE)
 })
+
+test_that("the prior-sensitivity sentence covers its three wordings", {
+  shift <- contentvalidR:::.posterior_shift
+  # No item has a probability (every panel empty): no sentence.
+  expect_null(shift(c(NA_real_, NA_real_), c(NA_real_, NA_real_)))
+  # One item: "by", not "by at most", and no "for these items".
+  one <- shift(0.90, 0.85)
+  expect_match(one, "would move by .050.", fixed = TRUE)
+  expect_no_match(one, "at most|these items")
+  # Several items: the largest change.
+  several <- shift(c(0.90, 0.60), c(0.85, 0.58))
+  expect_match(several, "by at most .050 for these items.", fixed = TRUE)
+  # A change below .001 is not printed as "<.001".
+  tiny <- shift(c(0.9999991, 0.9999995), c(0.9999990, 0.9999994))
+  expect_match(tiny, "by less than .001", fixed = TRUE)
+  expect_no_match(tiny, "<", fixed = TRUE)
+})
