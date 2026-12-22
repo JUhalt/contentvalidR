@@ -1108,7 +1108,7 @@ error in the last place. Four small faults were:
 
 ## v1.1.0 - A policy that follows the evidence
 
-**Status:** Released (1.1.0 on 2026-12-21, on GitHub and R-universe)
+**Status:** Released (1.1.0 on 2026-12-22, on GitHub and R-universe)
 **Version:** `1.1.0`
 
 - [x] Let a change that breaks working code follow one minor release of notice,
@@ -1124,15 +1124,24 @@ error in the last place. Four small faults were:
 
 ## v1.2.0 - The announced changes
 
-**Status:** Planned
+**Status:** In progress; the maintainer decides when to release it
 **Version:** `1.2.0`
+**Milestone:** [v1.2.0](https://github.com/JUhalt/contentvalidR/milestone/12)
 
-- [ ] `benchmark_set` holds the short code in `sort_validity()` too.
-- [ ] Tied competitors are joined by `" / "` in the item sort too.
+- [x] `benchmark_set` holds the short code in `sort_validity()` too
+      ([#130](https://github.com/JUhalt/contentvalidR/pull/130)).
+- [x] Tied competitors are joined by `" / "` in the item sort too
+      ([#130](https://github.com/JUhalt/contentvalidR/pull/130)).
+- [x] Fix four faults in tables printed in a narrow console, found by the
+      nomologR maintainers: names shortened when the table still did not fit,
+      CJK names measured in characters rather than columns, a note that could
+      break inside a call, and an out-of-date vignette sentence
+      ([#133](https://github.com/JUhalt/contentvalidR/pull/133), part of
+      [#111](https://github.com/JUhalt/contentvalidR/issues/111)).
 
 ## v1.3.0 - Optional Bayesian summaries of counts
 
-**Status:** Planned
+**Status:** In progress
 **Version:** `1.3.0`
 **Milestone:** [v1.3.0](https://github.com/JUhalt/contentvalidR/milestone/11)
 
@@ -1143,10 +1152,19 @@ and its sensitivity to it. Bayesian measurement models stay in nomologR
 ([nomologR#192](https://github.com/JUhalt/nomologR/issues/192)).
 
 - [ ] The Jeffreys interval as an option for Psa and I-CVI (Brown et al., 2001).
-- [ ] The posterior probability behind a CVR (Baghestani et al., 2019), once the
-      paper has been read in full.
-- [ ] The same probability for Psa above .5, a package extension the maintainer
-      approved on 2026-12-21. It waits for the same reading.
+      Built in draft [#134](https://github.com/JUhalt/contentvalidR/pull/134),
+      held until the paper is read in full (it could not be fetched on
+      2026-12-22) and nomologR confirms it reads the new `interval_method`
+      label.
+- [x] The posterior probability behind a CVR (Baghestani et al., 2019), read in
+      full, beside the exact test and never in place of it
+      ([#135](https://github.com/JUhalt/contentvalidR/pull/135)). Their rule is
+      more lenient than the exact test: under the Jeffreys prior it needs one
+      expert fewer at 16 of the panel sizes from 5 to 40, and passes panels of
+      3 and 4, which the exact test never does at alpha = .05.
+- [x] The same probability for Psa above .5, a package extension the maintainer
+      approved on 2026-12-21, labeled as one
+      ([#135](https://github.com/JUhalt/contentvalidR/pull/135)).
 - [x] Decide the parts without a published basis (2026-12-21): no probability
       for I-CVI above .78, and the Dirichlet-multinomial model for item sorts
       moves to Future research.
