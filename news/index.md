@@ -1,6 +1,11 @@
 # Changelog
 
-## contentvalidR (development version)
+## contentvalidR 1.1.0
+
+Released on GitHub and R-universe; CRAN keeps 1.0.2 for now. This
+release sets how the package changes from here: with one minor release
+of notice, and with the published evidence. No computed value or
+decision changes, and the handoff to nomologR is unchanged.
 
 ### A policy that follows the evidence
 
