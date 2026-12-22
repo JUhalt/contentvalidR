@@ -1,5 +1,27 @@
 # Changelog
 
+## contentvalidR (development version)
+
+### Bug fixes
+
+Four faults in the tables printed in a narrow console, found by the
+nomologR maintainers
+([\#111](https://github.com/JUhalt/contentvalidR/issues/111)).
+
+- When shortened item names would not fit the console, or would read
+  alike, a table shortened them anyway and said “Long names are
+  shortened in the middle to fit”. The names are now shortened only when
+  the table then fits, and the line is printed only then.
+- Names in Chinese, Japanese or Korean were not shortened, because each
+  character was counted as one column. Names are now measured in console
+  columns.
+- The line that names the columns left out could break inside the call
+  it points to, as in `as.data.frame(x,` on one line and the rest on the
+  next. A call that fits on one line now stays on one line.
+- The “Reading the output” vignette said a table with nothing to leave
+  out prints wider than the console. It now says that long names are
+  shortened first.
+
 ## contentvalidR 1.1.0
 
 Released on GitHub and R-universe; CRAN keeps 1.0.2 for now. This
