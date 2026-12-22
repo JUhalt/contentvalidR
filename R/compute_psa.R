@@ -20,9 +20,20 @@
 #'   under `ci` in [cvi()].
 #' @param alpha Two-sided alpha level for the interval; `0.05` gives a 95%
 #'   interval.
+#' @param posterior Add the posterior probability that more than half of
+#'   judges would assign each item to its target construct, under the
+#'   Jeffreys and the uniform priors. Default `FALSE`. This is a
+#'   contentvalidR extension: it applies the model Baghestani et al. (2019)
+#'   give for the CVR to an item sort, and no publication was found that
+#'   does. It decides nothing; see "Posterior probability, a package
+#'   extension" in [sort_validity()].
 #'
 #' @return A data.frame with one row per item and columns `item`, `target`,
 #'   `n_total`, `n`, `n_missing`, `n_target`, `psa`, `psa_low`, and `psa_high`.
+#'   With `posterior = TRUE` it also holds `post_jeffreys` and
+#'   `post_uniform`, the posterior probability that more than half of judges
+#'   would assign the item to its target under each prior; `NA` where no
+#'   judge sorted the item.
 #'   It prints as a formatted table in APA style; the values themselves are
 #'   unrounded, and `as.data.frame()` returns the plain data frame.
 #'
@@ -35,6 +46,11 @@
 #' measures in a confirmatory factor analysis with a pretest assessment of
 #' their substantive validities. *Journal of Applied Psychology, 76*(5),
 #' 732–740. \doi{10.1037/0021-9010.76.5.732}
+#'
+#' Baghestani, A. R., Ahmadi, F., Tanha, A., & Meshkat, M. (2019). Bayesian
+#' critical values for Lawshe's content validity ratio. *Measurement and
+#' Evaluation in Counseling and Development, 52*(1), 69–73.
+#' \doi{10.1080/07481756.2017.1308227}
 #'
 #' Clopper, C. J., & Pearson, E. S. (1934). The use of confidence or fiducial
 #' limits illustrated in the case of the binomial. *Biometrika, 26*(4),
@@ -60,6 +76,9 @@
 #' )
 #' compute_psa(df)
 #' compute_psa(df, ci = "exact")
+#'
+#' # The posterior probability, a package extension, for comparison.
+#' compute_psa(df, posterior = TRUE)
 #' @export
 compute_psa <- function(assignments,
                         item_col = "item",
@@ -67,8 +86,10 @@ compute_psa <- function(assignments,
                         assigned_col = "assigned_construct",
                         target_col = "target_construct",
                         ci = c("wilson", "agresti_coull", "exact", "none"),
-                        alpha = 0.05) {
+                        alpha = 0.05,
+                        posterior = FALSE) {
   ci <- .choose(ci)
+  .validate_flag(posterior, "posterior")
   d <- .prepare_sort_assignments(
     assignments, item_col, rater_col, assigned_col, target_col
   )
@@ -101,5 +122,11 @@ compute_psa <- function(assignments,
   interval <- .proportion_ci(out$n_target, out$n, method = ci, alpha = alpha)
   out$psa_low <- interval$low
   out$psa_high <- interval$high
+  # Added last, so a result made without the option is what it always was.
+  if (isTRUE(posterior)) {
+    post <- .posterior_columns(out$n_target, out$n)
+    out$post_jeffreys <- post$post_jeffreys
+    out$post_uniform <- post$post_uniform
+  }
   .tag_component(out, "contentvalid_psa", alpha = alpha, ci_method = ci)
 }

@@ -20,7 +20,8 @@ expert_validity(
   agreement_level = c("ordinal", "nominal", "interval"),
   agreement_B = 1000,
   seed = NULL,
-  legacy = FALSE
+  legacy = FALSE,
+  posterior = FALSE
 )
 }
 \arguments{
@@ -89,6 +90,16 @@ The random-number stream of the session is left as it was.}
 comparison, in relevance and essentiality modes. Default \code{FALSE}. They are
 computed either way, stored in \code{details$earlier_methods}, and never change
 the decision; \code{print(fit, legacy = TRUE)} shows them for any fit.}
+
+\item{posterior}{In essentiality mode, add the posterior probability that
+more than half of experts would call each item essential, under the
+Jeffreys and the uniform priors of Baghestani et al. (2019). Default
+\code{FALSE}. The printout shows the Jeffreys value beside the exact test and
+says how far the uniform prior moves it. It never changes a decision:
+the rule Baghestani et al. propose is more lenient than the exact test.
+See "Posterior probability" in \code{\link[=cvr]{cvr()}} for the model, the leniency, and
+two errors in their table. The other modes offer no posterior
+probability, so \code{TRUE} there is an error.}
 }
 \value{
 An object of class \code{contentvalid_expert} and
@@ -152,6 +163,11 @@ of .5.}
 criterion at \code{alpha}; \code{NA} when no count can.}
 \item{\code{critical_cvr}}{The CVR of \code{critical_ne}.}
 \item{\code{pass}}{Whether \code{ne} reaches \code{critical_ne}.}
+\item{\code{post_jeffreys}, \code{post_uniform}}{With \code{posterior = TRUE} only:
+the posterior probability that more than half of experts would call
+the item essential, under the Jeffreys prior, Beta(0.5, 0.5), and
+the uniform prior, Beta(1, 1) (Baghestani et al., 2019); \code{NA} where
+no expert rated the item. Neither informs the decision.}
 \item{\code{recommendation}}{\code{"Supported"}, \code{"Review"},
 \code{"Insufficient panel"} (no count could meet the test), or
 \code{"Insufficient data"} (no expert rated the item).}
@@ -285,6 +301,11 @@ Ayre, C., & Scally, A. J. (2014). Critical values for Lawshe's content
 validity ratio: Revisiting the original methods of calculation.
 \emph{Measurement and Evaluation in Counseling and Development, 47}(1), 79–86.
 \doi{10.1177/0748175613513808}
+
+Baghestani, A. R., Ahmadi, F., Tanha, A., & Meshkat, M. (2019). Bayesian
+critical values for Lawshe's content validity ratio. \emph{Measurement and
+Evaluation in Counseling and Development, 52}(1), 69–73.
+\doi{10.1080/07481756.2017.1308227}
 
 Fleiss, J. L. (1971). Measuring nominal scale agreement among many raters.
 \emph{Psychological Bulletin, 76}(5), 378–382. \doi{10.1037/h0031619}

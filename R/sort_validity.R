@@ -183,6 +183,11 @@
 #'   caution added to the Colquitt et al. (2019) bands when it is not three.
 #'   By default it is the number of constructs that appear in the data, which
 #'   is too few when judges were offered a construct none of them chose.
+#' @param posterior Add the posterior probability that more than half of
+#'   judges would assign each item to its target construct, under the
+#'   Jeffreys and the uniform priors. Default `FALSE`. This is a contentvalidR
+#'   extension, not a published method, and it never changes a decision; see
+#'   "Posterior probability, a package extension" below.
 #'
 #' @return An object of class `contentvalid_sort` and `contentvalid_workflow`.
 #'   All flagship workflow objects expose the common components `results`,
@@ -215,6 +220,11 @@
 #'       criterion with `n` judges; `NA` when no count can.}
 #'     \item{`passes_chance`}{Whether `n_target` reaches
 #'       `critical_n_target`.}
+#'     \item{`post_jeffreys`, `post_uniform`}{With `posterior = TRUE` only:
+#'       the posterior probability that more than half of judges would assign
+#'       the item to its target, under the Jeffreys prior, Beta(0.5, 0.5),
+#'       and the uniform prior, Beta(1, 1); `NA` when no judge sorted the
+#'       item. A package extension that never informs the decision.}
 #'     \item{`recommendation`}{`"Retain"`, `"Review"`, `"Insufficient panel"`
 #'       (no count could meet the test), or `"Insufficient data"` (no judge
 #'       sorted the item).}
@@ -293,11 +303,49 @@
 #' 1991, p. 734). Pooling every other construct into that count instead gives
 #' `2 * Psa - 1`, a different index; the printout notes this.
 #'
+#' @section Posterior probability, a package extension:
+#' With `posterior = TRUE`, each item gets the probability that more than
+#' half of judges would assign it to its target construct, given the
+#' assignments. This is a contentvalidR extension, not a published method.
+#' Baghestani et al. (2019) give the model for Lawshe's CVR, and the package
+#' applies it to an item sort; no publication was found that does. The output
+#' says so wherever the probability is printed.
+#'
+#' Call `p` the share of judges who would choose the target. Before the sort,
+#' `p` follows a beta prior. After `n_target` of `n` judges choose the
+#' target, it follows Beta(`n_target + a`, `n - n_target + a`), and the
+#' probability is `1 - pbeta(.5, n_target + a, n - n_target + a)`. `n`
+#' counts the judges who sorted the item. `post_jeffreys` uses the Jeffreys
+#' prior, Beta(0.5, 0.5), and is the one printed. `post_uniform` uses the
+#' uniform prior, Beta(1, 1). The printout says how far the probability
+#' moves from one prior to the other; with few judges the prior alone can
+#' move an item across .95.
+#'
+#' The probability is always for .5. That is the default `p0` of the exact
+#' test, the benchmark Howard and Melloy (2016) used, so at the default the
+#' probability and the test ask about the same share. With another `p0` the
+#' probability is still for .5, and the printout says that the test uses
+#' `p0`. No probability is given for another `p0`.
+#'
+#' The probability decides nothing. The rule Baghestani et al. propose for
+#' the CVR, a probability above .95, is more lenient than the exact test at
+#' `p0 = .5`. For panels of 5 to 40 judges, at alpha = .05, it needs one
+#' judge fewer at 16 panel sizes under the Jeffreys prior and at 14 under
+#' the uniform prior. It also passes 4 of 4, and 3 of 3 under the Jeffreys
+#' prior, where the exact test needs at least 5 judges. "Posterior
+#' probability" in [cvr()] gives the details, and two errors in the table of
+#' Baghestani et al.
+#'
 #' @references
 #' Anderson, J. C., & Gerbing, D. W. (1991). Predicting the performance of
 #' measures in a confirmatory factor analysis with a pretest assessment of
 #' their substantive validities. *Journal of Applied Psychology, 76*(5),
 #' 732–740. \doi{10.1037/0021-9010.76.5.732}
+#'
+#' Baghestani, A. R., Ahmadi, F., Tanha, A., & Meshkat, M. (2019). Bayesian
+#' critical values for Lawshe's content validity ratio. *Measurement and
+#' Evaluation in Counseling and Development, 52*(1), 69–73.
+#' \doi{10.1080/07481756.2017.1308227}
 #'
 #' Colquitt, J. A., Sabey, T. B., Rodell, J. B., & Hill, E. T. (2019).
 #' Content validation guidelines: Evaluation criteria for definitional
@@ -343,10 +391,12 @@ sort_validity <- function(assignments,
                           judge_type = c("naive", "expert"),
                           proportion_ci = c("wilson", "agresti_coull", "exact", "none"),
                           legacy = FALSE,
-                          n_constructs = NULL) {
+                          n_constructs = NULL,
+                          posterior = FALSE) {
   judge_type <- .choose(judge_type)
   proportion_ci <- .choose(proportion_ci)
   .validate_flag(legacy, "legacy")
+  .validate_flag(posterior, "posterior")
   if (!is.null(n_constructs) &&
       (!is.numeric(n_constructs) || length(n_constructs) != 1L ||
        !is.finite(n_constructs) || n_constructs != floor(n_constructs) ||
@@ -387,6 +437,14 @@ sort_validity <- function(assignments,
   results$p_value <- vapply(tests, function(z) if (is.null(z)) NA_real_ else z$p.value, numeric(1))
   results$critical_n_target <- vapply(tests, function(z) if (is.null(z)) NA_integer_ else z$critical_n_target, integer(1))
   results$passes_chance <- vapply(tests, function(z) if (is.null(z)) FALSE else z$passes_chance, logical(1))
+  # A package extension, beside the test and never in its place; always for
+  # .5, whatever p0 the test uses. Without the option the results are what
+  # they were before it existed.
+  if (isTRUE(posterior)) {
+    post <- .posterior_columns(results$n_target, results$n)
+    results$post_jeffreys <- post$post_jeffreys
+    results$post_uniform <- post$post_uniform
+  }
   # With very few judges no count can reach alpha (4 of 4 gives p = .0625 at
   # p0 = .5), so no decision is possible, whatever the judges did.
   too_few <- results$n >= 1L & is.na(results$critical_n_target)
@@ -628,13 +686,17 @@ print.contentvalid_sort <- function(x, digits = 2, legacy = NULL, ...) {
   tab$Csv <- .fmt(r$csv, digits)
   tab$competitor <- r$competitor
   tab$p <- .fmt_p(r$p_value)
-  shown <- .print_table(tab)
+  # The posterior probability, when asked for, follows the exact test and is
+  # kept at any width: it is what the option was set to show.
+  if (.has_posterior(r)) tab$posterior <- .fmt_posterior(r$post_jeffreys)
+  shown <- .print_table(tab, keep = c(.table_keep, "posterior"))
   cat("\n")
   .say("Judges: assignments to the target construct, out of the judges who",
        "sorted the item.")
   if (!is.null(s$proportion_ci)) .say(.proportion_ci_note(s$proportion_ci, s$alpha))
   ci_note <- if (has_ci) .sort_interval_note(r, s)
   if (length(ci_note)) .say(ci_note)
+  if ("posterior" %in% shown) .say(.posterior_note(r, "psa", p0 = s$p0))
 
   sc <- x$scale_summary
   expert <- identical(s$judge_type, "expert")
@@ -673,8 +735,9 @@ print.contentvalid_sort <- function(x, digits = 2, legacy = NULL, ...) {
   }
 
   if (.show_key()) {
-    .print_key(c("psa", "psa_low/psa_high", "csv", "competitor", "p_value"),
-               headings = c("Psa", ci, "Csv", "competitor", "p"),
+    .print_key(c("psa", "psa_low/psa_high", "csv", "competitor", "p_value",
+                 "posterior_psa"),
+               headings = c("Psa", ci, "Csv", "competitor", "p", "posterior"),
                shown = shown)
     .print_decision_legend(x$results$recommendation, "item-sort")
     .say_competitor_hidden(r$recommendation, shown)

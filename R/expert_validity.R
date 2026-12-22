@@ -114,6 +114,15 @@
 #'   comparison, in relevance and essentiality modes. Default `FALSE`. They are
 #'   computed either way, stored in `details$earlier_methods`, and never change
 #'   the decision; `print(fit, legacy = TRUE)` shows them for any fit.
+#' @param posterior In essentiality mode, add the posterior probability that
+#'   more than half of experts would call each item essential, under the
+#'   Jeffreys and the uniform priors of Baghestani et al. (2019). Default
+#'   `FALSE`. The printout shows the Jeffreys value beside the exact test and
+#'   says how far the uniform prior moves it. It never changes a decision:
+#'   the rule Baghestani et al. propose is more lenient than the exact test.
+#'   See "Posterior probability" in [cvr()] for the model, the leniency, and
+#'   two errors in their table. The other modes offer no posterior
+#'   probability, so `TRUE` there is an error.
 #'
 #' @section Earlier methods, for comparison:
 #' The decisions use Lynn's (1986) criterion in relevance mode (beyond the ten
@@ -229,6 +238,11 @@
 #'       criterion at `alpha`; `NA` when no count can.}
 #'     \item{`critical_cvr`}{The CVR of `critical_ne`.}
 #'     \item{`pass`}{Whether `ne` reaches `critical_ne`.}
+#'     \item{`post_jeffreys`, `post_uniform`}{With `posterior = TRUE` only:
+#'       the posterior probability that more than half of experts would call
+#'       the item essential, under the Jeffreys prior, Beta(0.5, 0.5), and
+#'       the uniform prior, Beta(1, 1) (Baghestani et al., 2019); `NA` where
+#'       no expert rated the item. Neither informs the decision.}
 #'     \item{`recommendation`}{`"Supported"`, `"Review"`,
 #'       `"Insufficient panel"` (no count could meet the test), or
 #'       `"Insufficient data"` (no expert rated the item).}
@@ -267,6 +281,11 @@
 #' validity ratio: Revisiting the original methods of calculation.
 #' *Measurement and Evaluation in Counseling and Development, 47*(1), 79–86.
 #' \doi{10.1177/0748175613513808}
+#'
+#' Baghestani, A. R., Ahmadi, F., Tanha, A., & Meshkat, M. (2019). Bayesian
+#' critical values for Lawshe's content validity ratio. *Measurement and
+#' Evaluation in Counseling and Development, 52*(1), 69–73.
+#' \doi{10.1080/07481756.2017.1308227}
 #'
 #' Fleiss, J. L. (1971). Measuring nominal scale agreement among many raters.
 #' *Psychological Bulletin, 76*(5), 378–382. \doi{10.1037/h0031619}
@@ -347,7 +366,8 @@ expert_validity <- function(data,
                             agreement_level = c("ordinal", "nominal", "interval"),
                             agreement_B = 1000,
                             seed = NULL,
-                            legacy = FALSE) {
+                            legacy = FALSE,
+                            posterior = FALSE) {
   mode <- .choose(mode)
   # Checked in every mode, though only congruence mode uses it: `ioc_cut`
   # entered the signature in 1.0.0 ahead of `proportion_ci`, so a call that
@@ -368,6 +388,13 @@ expert_validity <- function(data,
   agreement_level <- .choose(agreement_level)
   .validate_flag(na.rm, "na.rm")
   .validate_flag(legacy, "legacy")
+  .validate_flag(posterior, "posterior")
+  # Asked for where none is offered, the option would be ignored in silence.
+  if (isTRUE(posterior) && mode != "essentiality") {
+    stop("`posterior` gives the posterior probability behind a CVR, so it ",
+         "needs mode = \"essentiality\". contentvalidR offers none for the ",
+         "I-CVI or the index of item-objective congruence.", call. = FALSE)
+  }
 
   if (mode == "relevance") {
     if (!is.numeric(lo) || length(lo) != 1L || !is.finite(lo) ||
@@ -500,7 +527,8 @@ expert_validity <- function(data,
   } else if (mode == "essentiality") {
     if (is.matrix(data) || is.data.frame(data)) .check_no_id_column(data, "data")
     res <- .untag_component(.as_argument(
-      cvr(data, N = N, alpha = alpha, na.rm = na.rm), "data", rater = "expert"
+      cvr(data, N = N, alpha = alpha, na.rm = na.rm, posterior = posterior),
+      "data", rater = "expert"
     ))
     # With very few experts no count can reach alpha (4 of 4 gives p = .0625),
     # so no decision is possible, whatever the experts said.
@@ -765,8 +793,11 @@ expert_validity <- function(data,
 # results rows. print() shows every item; summary() shows the flagged ones.
 # The criterion each item needs is a column when panel sizes differ (`needed`;
 # by default, when they differ among the rows given), since then no single
-# criterion can be stated beside the table.
-.expert_item_table <- function(r, mode, digits, alpha, needed = NULL) {
+# criterion can be stated beside the table. In essentiality mode the
+# posterior probability, when the fit has it, follows the exact test's p
+# (`posterior`; print() shows it, summary() does not).
+.expert_item_table <- function(r, mode, digits, alpha, needed = NULL,
+                               posterior = FALSE) {
   if (mode == "relevance") {
     ci <- .ci_label(alpha)
     tab <- data.frame(item = r$item, decision = r$recommendation, experts = r$N,
@@ -795,6 +826,9 @@ expert_validity <- function(data,
                       essential = paste0(r$ne, "/", r$N),
                       CVR = .fmt(r$cvr, digits), p = .fmt_p(r$p_value),
                       stringsAsFactors = FALSE, check.names = FALSE)
+    if (posterior && .has_posterior(r)) {
+      tab$posterior <- .fmt_posterior(r$post_jeffreys)
+    }
     # "none" where no count can meet the test at that panel size, and "--"
     # where no expert rated the item, as cvr() prints them.
     if (is.null(needed)) needed <- length(unique(r$N)) > 1L
@@ -1137,15 +1171,19 @@ print.contentvalid_expert <- function(x, digits = 2, legacy = NULL, ...) {
     r <- x$results
     # With panels of several sizes the count each item needed is the
     # criterion it was held to, so a narrow console never drops it.
+    # The posterior probability, when asked for, is kept too: it is what the
+    # option was set to show.
     shown <- .print_table(.expert_item_table(r, "essentiality", digits,
-                                             x$settings$alpha),
-                          keep = c(.table_keep, "needed"))
+                                             x$settings$alpha,
+                                             posterior = TRUE),
+                          keep = c(.table_keep, "needed", "posterior"))
     cat("\n")
     .say("Essential: experts rating the item essential, out of those who",
          "rated it.")
     # The test, its alpha and its source are stated whatever the panel sizes.
     .say(.essentiality_criterion_text(r$N, r$critical_ne, x$settings$alpha,
                                       column = "needed" %in% shown))
+    if ("posterior" %in% shown) .say(.posterior_note(r, "cvr"))
   } else {
     cat("Items: ", d$n_items, " | Experts per cell: ", d$n_judges_min,
         if (d$n_judges_min != d$n_judges_max) paste0(" to ", d$n_judges_max),
@@ -1226,7 +1264,9 @@ print.contentvalid_expert <- function(x, digits = 2, legacy = NULL, ...) {
         shown = c("S-CVI/Ave", "S-CVI/UA", "Panel agreement",
                   intersect(c("V", "I-CVI", "kappa"), shown),
                   if (cvi_ci) paste(ci, "after I-CVI"))),
-      essentiality = .print_key("cvr", headings = "CVR", shown = shown),
+      essentiality = .print_key(c("cvr", "posterior_cvr"),
+                                headings = c("CVR", "posterior"),
+                                shown = shown),
       # An item rated against its target alone has no index to explain.
       .print_key(c("ioc", "ioc"), headings = c("IOC", "best IOC"),
                  shown = shown)
