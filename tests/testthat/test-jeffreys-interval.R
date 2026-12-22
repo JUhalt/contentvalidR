@@ -107,3 +107,15 @@ test_that("Jeffreys handles one judge and missing ratings", {
   expect_equal(fit$item_level$I_CVI_low, ref$low)
   expect_equal(fit$item_level$I_CVI_high, ref$high)
 })
+
+test_that("the sensitivity sentence handles no counts and a negligible shift", {
+  sens <- contentvalidR:::.jeffreys_sensitivity
+  # No item has a judge: no sentence.
+  expect_null(sens(c(NA, 3), c(NA, 0), 0.05))
+  # Many judges: the prior hardly matters, and the sentence says so.
+  big <- sens(500, 1000, 0.05)
+  expect_match(big, "every limit would move by less than .01.", fixed = TRUE)
+  j <- contentvalidR:::.beta_limits(500, 1000, 0.5, 0.05)
+  u <- contentvalidR:::.beta_limits(500, 1000, 1, 0.05)
+  expect_lt(max(abs(c(j$low - u$low, j$high - u$high))), 0.005)
+})
