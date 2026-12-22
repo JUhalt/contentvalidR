@@ -1080,8 +1080,8 @@ nomologR's first CRAN submission follows that one.
 
 ## v1.0.2 - Fixes found after 1.0.1
 
-**Status:** Released (1.0.2 on 2026-12-21, on GitHub and R-universe); submitted to
-CRAN the same day and waiting for its decision
+**Status:** Released (1.0.2 on 2026-12-21, on GitHub and R-universe); accepted on
+CRAN the same day
 **Version:** `1.0.2`
 **Milestone:** [v1.0.2](https://github.com/JUhalt/contentvalidR/milestone/10)
 
@@ -1101,7 +1101,7 @@ error in the last place. Four small faults were:
 - [x] Release 1.0.2 on GitHub. The maintainer decided on 2026-12-21 to release
       it.
 - [x] Submit 1.0.2 to CRAN (2026-12-21).
-- [ ] Update the README and `tools/cran-release-date` when CRAN accepts it
+- [x] CRAN accepted 1.0.2 on 2026-12-21; `tools/cran-release-date` records it
       ([#107](https://github.com/JUhalt/contentvalidR/issues/107)).
 
 ***
