@@ -81,7 +81,7 @@
   paste(
     "Posterior: the probability that more than half of judges would assign",
     "the item to its target construct, from these assignments and the",
-    "Jeffreys prior, Beta(0.5, 0.5). This is a contentvalidR extension: it",
+    "Jeffreys prior, Beta(0.5, 0.5). This is a contentvalidR extension. It",
     "applies the model Baghestani et al. (2019) give for the CVR to an item",
     "sort, and no publication was found that does.", shift, benchmark,
     "The probability decides nothing. The rule Baghestani et al. propose for",

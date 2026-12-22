@@ -52,12 +52,13 @@
       label = "Posterior probability that most judges would choose the target",
       definition = paste(
         "Given the assignments, the probability that more than half of judges",
-        "would assign the item to its target construct: `post_jeffreys` under",
-        "the Jeffreys prior, Beta(0.5, 0.5), the one printed, and",
+        "would assign the item to its target construct, as `post_jeffreys`",
+        "under the Jeffreys prior, Beta(0.5, 0.5), the one printed, and",
         "`post_uniform` under the uniform prior, Beta(1, 1). A contentvalidR",
         "extension that applies the CVR model of Baghestani et al. (2019) to",
-        "item sorts, shown with `posterior = TRUE`. It decides nothing: the",
-        "rule of a probability above .95 is more lenient than the exact test."
+        "item sorts, shown with `posterior = TRUE`. It decides nothing,",
+        "because the rule of a probability above .95 is more lenient than the",
+        "exact test."
       ),
       range = "0 to 1; always for .5, the default p0 of the exact test",
       stringsAsFactors = FALSE
@@ -202,12 +203,12 @@
       label = "Posterior probability that most experts would call the item essential",
       definition = paste(
         "Given the ratings, the probability that more than half of experts",
-        "would call the item essential (Baghestani et al., 2019):",
+        "would call the item essential (Baghestani et al., 2019), as",
         "`post_jeffreys` under the Jeffreys prior, Beta(0.5, 0.5), the one",
         "printed, and `post_uniform` under the uniform prior, Beta(1, 1).",
         "Shown with `posterior = TRUE` in essentiality mode. It decides",
-        "nothing: the rule its authors propose, a probability above .95, is",
-        "more lenient than the exact test."
+        "nothing, because the rule its authors propose, a probability above",
+        ".95, is more lenient than the exact test."
       ),
       range = "0 to 1; the prior alone can move a small panel across .95",
       stringsAsFactors = FALSE
