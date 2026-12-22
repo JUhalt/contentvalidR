@@ -1364,8 +1364,7 @@ clean. 1.0.2 is submitted in its place (see v1.0.2 below).
 ## v1.0.2 - Fixes found after 1.0.1
 
 **Status:** Released (1.0.2 on 2026-12-21, on GitHub and R-universe);
-submitted to CRAN the same day and waiting for its decision **Version:**
-`1.0.2` **Milestone:**
+accepted on CRAN the same day **Version:** `1.0.2` **Milestone:**
 [v1.0.2](https://github.com/JUhalt/contentvalidR/milestone/10)
 
 After 1.0.1 was tagged, the indices, tests, and power functions were
@@ -1392,7 +1391,7 @@ it.
 
 Submit 1.0.2 to CRAN (2026-12-21).
 
-Update the README and `tools/cran-release-date` when CRAN accepts it
+CRAN accepted 1.0.2 on 2026-12-21; `tools/cran-release-date` records it
 ([\#107](https://github.com/JUhalt/contentvalidR/issues/107)).
 
 ------------------------------------------------------------------------

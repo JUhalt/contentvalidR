@@ -47,6 +47,8 @@ Nothing changes yet; code that reads these values can be updated now
 
 ## contentvalidR 1.0.2
 
+CRAN release: 2026-12-21
+
 The update that goes to CRAN, which has 0.4.0; it is released on GitHub
 and R-universe first. It is 1.0.1 with four small faults fixed. No
 decision changes, and no statistic changes by more than rounding error.
