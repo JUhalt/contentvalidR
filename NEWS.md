@@ -1,5 +1,18 @@
 # contentvalidR (development version)
 
+## Changes announced in 1.1.0
+
+Both were announced in 1.1.0, and each could break code that reads the old
+value ([#111](https://github.com/JUhalt/contentvalidR/issues/111)).
+
+* `benchmark_set` in the `scale_summary` of `sort_validity()` holds the short
+  code, `"overall"`, `"weaker"`, `"moderate"` or `"stronger"`, as it does in
+  `rating_validity()`. It held the label, which is now in `benchmark_label`.
+* `competitor` in the results of `sort_validity()` and `compute_csv()` joins
+  tied constructs with `" / "`, in alphabetical order, as `rating_validity()`,
+  `htd()` and `anova_content()` do. It joined them with `"; "`. Code that
+  splits the value should split on `" / "`.
+
 ## Bug fixes
 
 Four faults in the tables printed in a narrow console, found by the nomologR
