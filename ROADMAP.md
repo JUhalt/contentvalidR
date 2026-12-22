@@ -1108,7 +1108,7 @@ error in the last place. Four small faults were:
 
 ## v1.1.0 - A policy that follows the evidence
 
-**Status:** In progress
+**Status:** Released (1.1.0 on 2026-12-21, on GitHub and R-universe)
 **Version:** `1.1.0`
 
 - [x] Let a change that breaks working code follow one minor release of notice,
@@ -1119,7 +1119,8 @@ error in the last place. Four small faults were:
 - [x] Add `benchmark_label` to the `scale_summary` of both workflows, and
       announce the two changes below
       ([#111](https://github.com/JUhalt/contentvalidR/issues/111)).
-- [ ] Release 1.1.0 once CRAN has decided on 1.0.2.
+- [x] Release 1.1.0 once CRAN has decided on 1.0.2 (it accepted 1.0.2 on
+      2026-12-21).
 
 ## v1.2.0 - The announced changes
 
