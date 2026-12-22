@@ -69,6 +69,15 @@ contentvalid_glossary()
 #>       is 1 divided by the number of constructs. Small values mean judges chose
 #>       the intended construct more often than that benchmark. (0 to 1; compared
 #>       against alpha)
+#>   posterior_psa -- Posterior probability that most judges would choose the
+#>       target. Given the assignments, the probability that more than half of
+#>       judges would assign the item to its target construct, as `post_jeffreys`
+#>       under the Jeffreys prior, Beta(0.5, 0.5), the one printed, and
+#>       `post_uniform` under the uniform prior, Beta(1, 1). A contentvalidR
+#>       extension that applies the CVR model of Baghestani et al. (2019) to item
+#>       sorts, shown with `posterior = TRUE`. It decides nothing, because the
+#>       rule of a probability above .95 is more lenient than the exact test. (0
+#>       to 1; always for .5, the default p0 of the exact test)
 #>   psa_low/psa_high -- Interval for Psa. Lower and upper limits of an interval
 #>       around Psa. A wide interval means few judges sorted the item, so a
 #>       different sample of judges could plausibly give a quite different Psa.
@@ -143,6 +152,15 @@ contentvalid_glossary()
 #>   cvr -- Lawshe's Content Validity Ratio. How far the panel leans toward
 #>       calling the item essential rather than merely useful. (-1 to 1; above 0
 #>       means more than half the panel called it essential)
+#>   posterior_cvr -- Posterior probability that most experts would call the item
+#>       essential. Given the ratings, the probability that more than half of
+#>       experts would call the item essential (Baghestani et al., 2019), as
+#>       `post_jeffreys` under the Jeffreys prior, Beta(0.5, 0.5), the one
+#>       printed, and `post_uniform` under the uniform prior, Beta(1, 1). Shown
+#>       with `posterior = TRUE` in essentiality mode. It decides nothing,
+#>       because the rule its authors propose, a probability above .95, is more
+#>       lenient than the exact test. (0 to 1; the prior alone can move a small
+#>       panel across .95)
 #>   ioc -- Index of item-objective congruence. Whether experts matched the item
 #>       to an objective and not to the item's other objectives: half the gap
 #>       between their mean rating on the objective and their mean rating on the
@@ -312,6 +330,15 @@ contentvalid_glossary("item-sort")
 #>       is 1 divided by the number of constructs. Small values mean judges chose
 #>       the intended construct more often than that benchmark. (0 to 1; compared
 #>       against alpha)
+#>   posterior_psa -- Posterior probability that most judges would choose the
+#>       target. Given the assignments, the probability that more than half of
+#>       judges would assign the item to its target construct, as `post_jeffreys`
+#>       under the Jeffreys prior, Beta(0.5, 0.5), the one printed, and
+#>       `post_uniform` under the uniform prior, Beta(1, 1). A contentvalidR
+#>       extension that applies the CVR model of Baghestani et al. (2019) to item
+#>       sorts, shown with `posterior = TRUE`. It decides nothing, because the
+#>       rule of a probability above .95 is more lenient than the exact test. (0
+#>       to 1; always for .5, the default p0 of the exact test)
 #>   psa_low/psa_high -- Interval for Psa. Lower and upper limits of an interval
 #>       around Psa. A wide interval means few judges sorted the item, so a
 #>       different sample of judges could plausibly give a quite different Psa.

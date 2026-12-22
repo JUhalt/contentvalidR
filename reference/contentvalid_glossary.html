@@ -134,6 +134,15 @@ because each is a percentile position; their numbers cannot.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span>       is 1 divided by the number of constructs. Small values mean judges chose</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>       the intended construct more often than that benchmark. (0 to 1; compared</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>       against alpha)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   posterior_psa -- Posterior probability that most judges would choose the</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       target. Given the assignments, the probability that more than half of</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       judges would assign the item to its target construct, as `post_jeffreys`</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       under the Jeffreys prior, Beta(0.5, 0.5), the one printed, and</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       `post_uniform` under the uniform prior, Beta(1, 1). A contentvalidR</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       extension that applies the CVR model of Baghestani et al. (2019) to item</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       sorts, shown with `posterior = TRUE`. It decides nothing, because the</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       rule of a probability above .95 is more lenient than the exact test. (0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       to 1; always for .5, the default p0 of the exact test)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   psa_low/psa_high -- Interval for Psa. Lower and upper limits of an interval</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>       around Psa. A wide interval means few judges sorted the item, so a</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>       different sample of judges could plausibly give a quite different Psa.</span>
@@ -208,6 +217,15 @@ because each is a percentile position; their numbers cannot.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   cvr -- Lawshe's Content Validity Ratio. How far the panel leans toward</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>       calling the item essential rather than merely useful. (-1 to 1; above 0</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>       means more than half the panel called it essential)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   posterior_cvr -- Posterior probability that most experts would call the item</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       essential. Given the ratings, the probability that more than half of</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       experts would call the item essential (Baghestani et al., 2019), as</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       `post_jeffreys` under the Jeffreys prior, Beta(0.5, 0.5), the one</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       printed, and `post_uniform` under the uniform prior, Beta(1, 1). Shown</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       with `posterior = TRUE` in essentiality mode. It decides nothing,</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       because the rule its authors propose, a probability above .95, is more</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       lenient than the exact test. (0 to 1; the prior alone can move a small</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       panel across .95)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   ioc -- Index of item-objective congruence. Whether experts matched the item</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>       to an objective and not to the item's other objectives: half the gap</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>       between their mean rating on the objective and their mean rating on the</span>
@@ -377,6 +395,15 @@ because each is a percentile position; their numbers cannot.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span>       is 1 divided by the number of constructs. Small values mean judges chose</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>       the intended construct more often than that benchmark. (0 to 1; compared</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>       against alpha)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   posterior_psa -- Posterior probability that most judges would choose the</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       target. Given the assignments, the probability that more than half of</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       judges would assign the item to its target construct, as `post_jeffreys`</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       under the Jeffreys prior, Beta(0.5, 0.5), the one printed, and</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       `post_uniform` under the uniform prior, Beta(1, 1). A contentvalidR</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       extension that applies the CVR model of Baghestani et al. (2019) to item</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       sorts, shown with `posterior = TRUE`. It decides nothing, because the</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       rule of a probability above .95 is more lenient than the exact test. (0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       to 1; always for .5, the default p0 of the exact test)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   psa_low/psa_high -- Interval for Psa. Lower and upper limits of an interval</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>       around Psa. A wide interval means few judges sorted the item, so a</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>       different sample of judges could plausibly give a quite different Psa.</span>

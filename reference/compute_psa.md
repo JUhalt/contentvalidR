@@ -19,7 +19,8 @@ compute_psa(
   assigned_col = "assigned_construct",
   target_col = "target_construct",
   ci = c("wilson", "agresti_coull", "exact", "none"),
-  alpha = 0.05
+  alpha = 0.05,
+  posterior = FALSE
 )
 ```
 
@@ -48,12 +49,25 @@ compute_psa(
 
   Two-sided alpha level for the interval; `0.05` gives a 95% interval.
 
+- posterior:
+
+  Add the posterior probability that more than half of judges would
+  assign each item to its target construct, under the Jeffreys and the
+  uniform priors. Default `FALSE`. This is a contentvalidR extension: it
+  applies the model Baghestani et al. (2019) give for the CVR to an item
+  sort, and no publication was found that does. It decides nothing; see
+  "Posterior probability, a package extension" in
+  [`sort_validity()`](https://juhalt.github.io/contentvalidR/reference/sort_validity.md).
+
 ## Value
 
 A data.frame with one row per item and columns `item`, `target`,
 `n_total`, `n`, `n_missing`, `n_target`, `psa`, `psa_low`, and
-`psa_high`. It prints as a formatted table in APA style; the values
-themselves are unrounded, and
+`psa_high`. With `posterior = TRUE` it also holds `post_jeffreys` and
+`post_uniform`, the posterior probability that more than half of judges
+would assign the item to its target under each prior; `NA` where no
+judge sorted the item. It prints as a formatted table in APA style; the
+values themselves are unrounded, and
 [`as.data.frame()`](https://rdrr.io/r/base/as.data.frame.html) returns
 the plain data frame.
 
@@ -69,6 +83,11 @@ measures in a confirmatory factor analysis with a pretest assessment of
 their substantive validities. *Journal of Applied Psychology, 76*(5),
 732–740.
 [doi:10.1037/0021-9010.76.5.732](https://doi.org/10.1037/0021-9010.76.5.732)
+
+Baghestani, A. R., Ahmadi, F., Tanha, A., & Meshkat, M. (2019). Bayesian
+critical values for Lawshe's content validity ratio. *Measurement and
+Evaluation in Counseling and Development, 52*(1), 69–73.
+[doi:10.1080/07481756.2017.1308227](https://doi.org/10.1080/07481756.2017.1308227)
 
 Clopper, C. J., & Pearson, E. S. (1934). The use of confidence or
 fiducial limits illustrated in the case of the binomial. *Biometrika,
@@ -129,6 +148,33 @@ compute_psa(df, ci = "exact")
 #> Agresti and Coull (1998) show its coverage runs above the nominal level, so
 #> intervals are wider than they need to be. An interval reflects how few ratings
 #> an item received, not whether the right people rated it.
+#> 
+#> See as.data.frame(x) for the unrounded values.
+
+# The posterior probability, a package extension, for comparison.
+compute_psa(df, posterior = TRUE)
+#> <contentvalid_psa> Proportion of substantive agreement (Psa)
+#> Anderson and Gerbing (1991).
+#> 
+#>   Item  Target  Judges  Psa      95% CI  Posterior
+#>   I1    A          3/4  .75  [.30, .95]       .840
+#>   I2    B          3/4  .75  [.30, .95]       .840
+#> 
+#> Judges: assignments to the target construct, out of the judges who sorted the
+#> item.
+#> 95% intervals for proportions: Wilson score (the default). Newcombe (1998)
+#> compared seven methods and recommends score intervals over the Wald interval.
+#> An interval reflects how few ratings an item received, not whether the right
+#> people rated it.
+#> Posterior: the probability that more than half of judges would assign the item
+#> to its target construct, from these assignments and the Jeffreys prior,
+#> Beta(0.5, 0.5). This is a contentvalidR extension. It applies the model
+#> Baghestani et al. (2019) give for the CVR to an item sort, and no publication
+#> was found that does. Under the uniform prior, Beta(1, 1), the other prior they
+#> use, it would move by at most .027 for these items.  The probability decides
+#> nothing. The rule Baghestani et al. propose for the CVR, a probability above
+#> .95, is more lenient than the exact test that sort_validity() decides with,
+#> whose default p0 is also .5.
 #> 
 #> See as.data.frame(x) for the unrounded values.
 ```

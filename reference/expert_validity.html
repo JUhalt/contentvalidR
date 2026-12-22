@@ -127,7 +127,8 @@ which would say the experts had disagreed.</p>
 <span>  agreement_level <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"ordinal"</span>, <span class="st">"nominal"</span>, <span class="st">"interval"</span><span class="op">)</span>,</span>
 <span>  agreement_B <span class="op">=</span> <span class="fl">1000</span>,</span>
 <span>  seed <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  legacy <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span>  legacy <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  posterior <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -229,6 +230,18 @@ The random-number stream of the session is left as it was.</p></dd>
 comparison, in relevance and essentiality modes. Default <code>FALSE</code>. They are
 computed either way, stored in <code>details$earlier_methods</code>, and never change
 the decision; <code>print(fit, legacy = TRUE)</code> shows them for any fit.</p></dd>
+
+
+<dt id="arg-posterior">posterior<a class="anchor" aria-label="anchor" href="#arg-posterior"></a></dt>
+<dd><p>In essentiality mode, add the posterior probability that
+more than half of experts would call each item essential, under the
+Jeffreys and the uniform priors of Baghestani et al. (2019). Default
+<code>FALSE</code>. The printout shows the Jeffreys value beside the exact test and
+says how far the uniform prior moves it. It never changes a decision:
+the rule Baghestani et al. propose is more lenient than the exact test.
+See "Posterior probability" in <code><a href="cvr.html">cvr()</a></code> for the model, the leniency, and
+two errors in their table. The other modes offer no posterior
+probability, so <code>TRUE</code> there is an error.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -332,6 +345,13 @@ criterion at <code>alpha</code>; <code>NA</code> when no count can.</p></dd>
 
 <dt><code>pass</code></dt>
 <dd><p>Whether <code>ne</code> reaches <code>critical_ne</code>.</p></dd>
+
+<dt><code>post_jeffreys</code>, <code>post_uniform</code></dt>
+<dd><p>With <code>posterior = TRUE</code> only:
+the posterior probability that more than half of experts would call
+the item essential, under the Jeffreys prior, Beta(0.5, 0.5), and
+the uniform prior, Beta(1, 1) (Baghestani et al., 2019); <code>NA</code> where
+no expert rated the item. Neither informs the decision.</p></dd>
 
 <dt><code>recommendation</code></dt>
 <dd><p><code>"Supported"</code>, <code>"Review"</code>,
@@ -441,6 +461,10 @@ questionnaires. <em>Educational and Psychological Measurement, 40</em>(4), 955�
 validity ratio: Revisiting the original methods of calculation.
 <em>Measurement and Evaluation in Counseling and Development, 47</em>(1), 79–86.
 <a href="https://doi.org/10.1177/0748175613513808" class="external-link">doi:10.1177/0748175613513808</a></p>
+<p>Baghestani, A. R., Ahmadi, F., Tanha, A., &amp; Meshkat, M. (2019). Bayesian
+critical values for Lawshe's content validity ratio. <em>Measurement and
+Evaluation in Counseling and Development, 52</em>(1), 69–73.
+<a href="https://doi.org/10.1080/07481756.2017.1308227" class="external-link">doi:10.1080/07481756.2017.1308227</a></p>
 <p>Fleiss, J. L. (1971). Measuring nominal scale agreement among many raters.
 <em>Psychological Bulletin, 76</em>(5), 378–382. <a href="https://doi.org/10.1037/h0031619" class="external-link">doi:10.1037/h0031619</a></p>
 <p>Hayes, A. F., &amp; Krippendorff, K. (2007). Answering the call for a standard

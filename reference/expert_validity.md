@@ -44,7 +44,8 @@ expert_validity(
   agreement_level = c("ordinal", "nominal", "interval"),
   agreement_B = 1000,
   seed = NULL,
-  legacy = FALSE
+  legacy = FALSE,
+  posterior = FALSE
 )
 ```
 
@@ -150,6 +151,19 @@ expert_validity(
   computed either way, stored in `details$earlier_methods`, and never
   change the decision; `print(fit, legacy = TRUE)` shows them for any
   fit.
+
+- posterior:
+
+  In essentiality mode, add the posterior probability that more than
+  half of experts would call each item essential, under the Jeffreys and
+  the uniform priors of Baghestani et al. (2019). Default `FALSE`. The
+  printout shows the Jeffreys value beside the exact test and says how
+  far the uniform prior moves it. It never changes a decision: the rule
+  Baghestani et al. propose is more lenient than the exact test. See
+  "Posterior probability" in
+  [`cvr()`](https://juhalt.github.io/contentvalidR/reference/cvr.md) for
+  the model, the leniency, and two errors in their table. The other
+  modes offer no posterior probability, so `TRUE` there is an error.
 
 ## Value
 
@@ -281,6 +295,14 @@ In essentiality mode:
 
   Whether `ne` reaches `critical_ne`.
 
+- `post_jeffreys`, `post_uniform`:
+
+  With `posterior = TRUE` only: the posterior probability that more than
+  half of experts would call the item essential, under the Jeffreys
+  prior, Beta(0.5, 0.5), and the uniform prior, Beta(1, 1) (Baghestani
+  et al., 2019); `NA` where no expert rated the item. Neither informs
+  the decision.
+
 - `recommendation`:
 
   `"Supported"`, `"Review"`, `"Insufficient panel"` (no count could meet
@@ -407,6 +429,11 @@ validity ratio: Revisiting the original methods of calculation.
 *Measurement and Evaluation in Counseling and Development, 47*(1),
 79–86.
 [doi:10.1177/0748175613513808](https://doi.org/10.1177/0748175613513808)
+
+Baghestani, A. R., Ahmadi, F., Tanha, A., & Meshkat, M. (2019). Bayesian
+critical values for Lawshe's content validity ratio. *Measurement and
+Evaluation in Counseling and Development, 52*(1), 69–73.
+[doi:10.1080/07481756.2017.1308227](https://doi.org/10.1080/07481756.2017.1308227)
 
 Fleiss, J. L. (1971). Measuring nominal scale agreement among many
 raters. *Psychological Bulletin, 76*(5), 378–382.

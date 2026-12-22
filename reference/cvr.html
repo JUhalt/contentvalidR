@@ -90,7 +90,14 @@ exact test also requires.</p>
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">cvr</span><span class="op">(</span><span class="va">essential</span>, N <span class="op">=</span> <span class="cn">NULL</span>, alpha <span class="op">=</span> <span class="fl">0.05</span>, na.rm <span class="op">=</span> <span class="cn">FALSE</span>, item_names <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">cvr</span><span class="op">(</span></span>
+<span>  <span class="va">essential</span>,</span>
+<span>  N <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  alpha <span class="op">=</span> <span class="fl">0.05</span>,</span>
+<span>  na.rm <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  item_names <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  posterior <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -124,6 +131,13 @@ calculated itemwise.</p></dd>
 the names of <code>essential</code> are used when every count has a distinct,
 non-blank name, and <code>Item1</code>, <code>Item2</code>, and so on otherwise.</p></dd>
 
+
+<dt id="arg-posterior">posterior<a class="anchor" aria-label="anchor" href="#arg-posterior"></a></dt>
+<dd><p>Add the posterior probability that more than half of
+experts would call each item essential, under two priors. Default
+<code>FALSE</code>. It is shown beside the exact test and decides nothing; see
+"Posterior probability" below.</p></dd>
+
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
@@ -131,9 +145,50 @@ non-blank name, and <code>Item1</code>, <code>Item2</code>, and so on otherwise.
 <em>p</em> value, critical essential count/CVR, and <code>pass</code>. With very few
 experts no count can reach <code>alpha</code> (4 of 4 gives <em>p</em> = .0625), so the
 critical count and CVR are <code>NA</code> and <code>pass</code> is <code>FALSE</code>; the printout says
-so.
+so. With <code>posterior = TRUE</code> it also holds <code>post_jeffreys</code> and
+<code>post_uniform</code>, the posterior probability that more than half of experts
+would call the item essential under the Jeffreys prior and under the
+uniform prior; both are <code>NA</code> where no expert rated the item.
 It prints as a formatted table in APA style; the values themselves are
 unrounded, and <code><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame()</a></code> returns the plain data frame.</p>
+    </div>
+    <div class="section level2">
+    <h2 id="posterior-probability">Posterior probability<a class="anchor" aria-label="anchor" href="#posterior-probability"></a></h2>
+
+
+<p>With <code>posterior = TRUE</code>, each item gets the probability that more than
+half of experts would call it essential, given the ratings. This is the
+model of Baghestani et al. (2019). Call <code>p</code> the proportion of experts who
+would call the item essential. Before the ratings, <code>p</code> follows a beta
+prior. After <code>ne</code> of <code>N</code> experts call the item essential, it follows
+Beta(<code>ne + a</code>, <code>N - ne + a</code>), and the probability is
+<code>1 - pbeta(.5, ne + a, N - ne + a)</code>. <code>N</code> counts the experts who rated the
+item, as everywhere in <code>cvr()</code>.</p>
+<p>The paper uses two priors meant to carry no information about the item,
+and both are reported. <code>post_jeffreys</code> uses the Jeffreys prior, Beta(0.5, 0.5),
+and is the one printed. <code>post_uniform</code> uses the uniform prior, Beta(1, 1).
+The printout says how far the probability moves from one prior to the
+other. The move is largest for small panels: 3 of 3 gives .967 under the
+Jeffreys prior and .938 under the uniform prior, so the prior alone moves
+the item across .95.</p>
+<p>The probability decides nothing. The rule Baghestani et al. propose
+passes an item when the probability is above .95. It is more lenient
+than the exact test this package uses (Ayre &amp; Scally, 2014). Under either
+prior, the posterior probability that <code>p</code> is at most .5 is below the
+exact <em>p</em> value for every count, so the rule is never stricter. For
+panels of 5 to 40 experts, at alpha = .05, it needs one expert fewer than
+the exact test at 16 panel sizes under the Jeffreys prior and at 14 under
+the uniform prior. It also passes 4 of 4 under either prior, and 3 of 3
+under the Jeffreys prior, where the exact test needs at least 5 experts.</p>
+<p>Their Table 1 has two errors, so the package computes every value and
+copies none. The exact-binomial column is one expert too low at every
+panel size: it gives the smallest <code>ne</code> with P(X &gt; <code>ne</code>) at or below .05,
+where the test needs P(X &gt;= <code>ne</code>). At 5 experts it gives 4, but 4 of 5
+has <em>p</em> = .1875. And at 28 experts the uniform-prior column gives 18,
+where the rule gives 19: 18 of 28 leaves a probability of .068 that <code>p</code>
+is at most .5. Every other value in their two Bayesian columns matches.
+With the exact column corrected, their statement that the Bayesian
+values are equal to or greater than the exact ones is reversed.</p>
     </div>
     <div class="section level2">
     <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>
@@ -141,6 +196,10 @@ unrounded, and <code><a href="https://rdrr.io/r/base/as.data.frame.html" class="
 validity ratio: Revisiting the original methods of calculation.
 <em>Measurement and Evaluation in Counseling and Development, 47</em>(1), 79–86.
 <a href="https://doi.org/10.1177/0748175613513808" class="external-link">doi:10.1177/0748175613513808</a></p>
+<p>Baghestani, A. R., Ahmadi, F., Tanha, A., &amp; Meshkat, M. (2019). Bayesian
+critical values for Lawshe's content validity ratio. <em>Measurement and
+Evaluation in Counseling and Development, 52</em>(1), 69–73.
+<a href="https://doi.org/10.1080/07481756.2017.1308227" class="external-link">doi:10.1080/07481756.2017.1308227</a></p>
 <p>Lawshe, C. H. (1975). A quantitative approach to content validity.
 <em>Personnel Psychology, 28</em>(4), 563–575. <a href="https://doi.org/10.1111/j.1744-6570.1975.tb01393.x" class="external-link">doi:10.1111/j.1744-6570.1975.tb01393.x</a></p>
 <p>Wilson, F. R., Pan, W., &amp; Schumsky, D. A. (2012). Recalculation of the
@@ -162,6 +221,29 @@ Evaluation in Counseling and Development, 45</em>(3), 197–210.
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Needed: essential ratings the exact one-sided binomial test requires at</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> alpha = .05 (Ayre &amp; Scally, 2014).</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> See as.data.frame(x) for the unrounded values.</span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># The posterior probability beside the exact test, for comparison.</span></span></span>
+<span class="r-in"><span><span class="fu">cvr</span><span class="op">(</span>essential <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">3</span>, <span class="fl">4</span>, <span class="fl">9</span><span class="op">)</span>, N <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">3</span>, <span class="fl">4</span>, <span class="fl">10</span><span class="op">)</span>, posterior <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;contentvalid_cvr&gt; Content validity ratio (CVR)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Lawshe (1975).</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Item   Essential   CVR     p  Posterior  Needed  Meets</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Item1        3/3  1.00  .125       .967    none  --</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Item2        4/4  1.00  .063       .985    none  --</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Item3       9/10   .80  .011       .996       9  yes</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Needed: essential ratings the exact one-sided binomial test requires at</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> alpha = .05 (Ayre &amp; Scally, 2014).</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> With 4 or fewer experts, no count of essential ratings reaches alpha = .05, so</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> the test cannot be met at that panel size.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Posterior: the probability that more than half of experts would rate the item</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> essential, from these ratings and the Jeffreys prior, Beta(0.5, 0.5)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> (Baghestani et al., 2019). Under the uniform prior, Beta(1, 1), the other</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> prior they use, it would move by at most .029 for these items. The probability</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> decides nothing. The rule Baghestani et al. propose, a probability above .95,</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> is more lenient than the exact test, so each decision stays with the test.</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> See as.data.frame(x) for the unrounded values.</span>
 </code></pre></div>

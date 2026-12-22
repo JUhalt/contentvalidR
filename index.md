@@ -425,6 +425,10 @@ Works cited in this README, the help pages, and the vignettes.
   validity ratio: Revisiting the original methods of calculation.
   *Measurement and Evaluation in Counseling and Development, 47*(1),
   79–86. <https://doi.org/10.1177/0748175613513808>
+- Baghestani, A. R., Ahmadi, F., Tanha, A., & Meshkat, M. (2019).
+  Bayesian critical values for Lawshe’s content validity ratio.
+  *Measurement and Evaluation in Counseling and Development, 52*(1),
+  69–73. <https://doi.org/10.1080/07481756.2017.1308227>
 - Brennan, R. L. (2001). *Generalizability theory*. Springer.
   <https://doi.org/10.1007/978-1-4757-3456-0>
 - Chaffin, W. W., & Talley, W. K. (1980). Individual stability in Delphi
