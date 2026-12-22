@@ -109,7 +109,7 @@ fit_normed$scale_summary[, c("target", "orbiting_r", "psa_strength",
                              "csv_strength")]
 # The benchmark set behind each target's labels
 writeLines(paste0(fit_normed$scale_summary$target, ": ",
-                  fit_normed$scale_summary$benchmark_set))
+                  fit_normed$scale_summary$benchmark_label))
 ```
 
 The conditional panels are:

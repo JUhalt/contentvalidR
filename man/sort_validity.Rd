@@ -83,9 +83,9 @@ missing.}
 \item{\code{n_missing}}{Missing assignments, \code{n_total - n}.}
 \item{\code{n_target}}{Assignments to the target construct.}
 \item{\code{competitor}}{The other construct judges chose most often, with
-ties joined by \code{"; "}; \code{NA} when no judge chose another construct.
-\strong{Notice:} from 1.2.0 ties are joined by \code{" / "}, as in
-\code{\link[=rating_validity]{rating_validity()}}.}
+ties joined by \code{" / "}, in alphabetical order, as in
+\code{\link[=rating_validity]{rating_validity()}}; \code{NA} when no judge chose another construct.
+Before 1.2.0 ties were joined by \code{"; "}.}
 \item{\code{n_other_max}}{Assignments to the competitor.}
 \item{\code{psa}}{Psa, \code{n_target / n}.}
 \item{\code{psa_low}, \code{psa_high}}{The interval for Psa at level
@@ -123,20 +123,17 @@ of each mean: \code{"Very Strong"}, \code{"Strong"}, \code{"Moderate"}, \code{"W
 \item{\code{orbiting_r}}{The focal-orbiting correlation that chose the
 benchmark set; \code{NA} when \code{orbiting_r} was not given.}
 \item{\code{benchmark_set}}{The Colquitt et al. (2019) benchmark set behind
-the levels, stored here as its label:
-\code{"Overall (not correlation-normed)"} when \code{orbiting_r} was not given,
-and otherwise \code{"Weaker focal-orbiting correlation (r <= .34)"},
-\code{"More moderate focal-orbiting correlation (.35-.50)"}, or
-\code{"Stronger focal-orbiting correlation (r >= .51)"}. The column of the
-same name from \code{\link[=rating_validity]{rating_validity()}} holds the short code instead
-(\code{"overall"}, \code{"weaker"}, \code{"moderate"}, or \code{"stronger"}), so code
-that reads both workflows should not compare the two columns
-directly. \code{\link[=colquitt_benchmarks]{colquitt_benchmarks()}} and \code{\link[=interpret_colquitt]{interpret_colquitt()}} return
-both forms, the code as \code{benchmark_set} and the label as
-\code{benchmark_label}. \strong{Notice:} from 1.2.0 this column holds the
-code too. Read \code{benchmark_label} for the label.}
+the levels, as its short code: \code{"overall"} when \code{orbiting_r} was not
+given, and otherwise \code{"weaker"} (\emph{r} of .34 or less), \code{"moderate"}
+(above .34 to .50), or \code{"stronger"} (above .50). \code{\link[=rating_validity]{rating_validity()}},
+\code{\link[=colquitt_benchmarks]{colquitt_benchmarks()}} and \code{\link[=interpret_colquitt]{interpret_colquitt()}} use the same codes.
+Before 1.2.0 this column held the label.}
 \item{\code{benchmark_label}}{The label of the benchmark set, the same in
-both workflows.}
+both workflows: \code{"Overall (not correlation-normed)"},
+\code{"Weaker focal-orbiting correlation (r <= .34)"},
+\code{"More moderate focal-orbiting correlation (.35-.50)"}, or
+\code{"Stronger focal-orbiting correlation (r >= .51)"}. The printout shows
+it.}
 \item{\code{benchmark_applicable}}{Whether the Colquitt et al. (2019) levels
 apply: \code{FALSE} for expert judges.}
 \item{\code{n_definitions}}{The number of construct definitions judges

@@ -130,13 +130,9 @@ The printout shows each code's label: \code{"overall"} prints as
 \code{"Weaker focal-orbiting correlation (r <= .34)"}, \code{"moderate"} as
 \code{"More moderate focal-orbiting correlation (.35-.50)"}, and
 \code{"stronger"} as \code{"Stronger focal-orbiting correlation (r >= .51)"}.
-The column of the same name from \code{\link[=sort_validity]{sort_validity()}} holds the label
-instead, so code that reads both workflows should not compare the
-two columns directly.
-\code{\link[=colquitt_benchmarks]{colquitt_benchmarks()}} and \code{\link[=interpret_colquitt]{interpret_colquitt()}} return both
-forms, the code as \code{benchmark_set} and the label as
-\code{benchmark_label}. From 1.2.0 \code{\link[=sort_validity]{sort_validity()}} holds the code here
-too.}
+\code{\link[=sort_validity]{sort_validity()}}, \code{\link[=colquitt_benchmarks]{colquitt_benchmarks()}} and
+\code{\link[=interpret_colquitt]{interpret_colquitt()}} use the same codes, and give the label as
+\code{benchmark_label}.}
 \item{\code{benchmark_label}}{The label of the benchmark set, the same in
 both workflows.}
 \item{\code{evidence}}{The scale-level reading in words: the band of each

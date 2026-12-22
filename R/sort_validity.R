@@ -106,9 +106,7 @@
       mean_csv = mean_csv,
       csv_strength = csv_i$interpretation,
       orbiting_r = if (is.null(r_arg)) NA_real_ else r,
-      # The label until 1.2.0, when this column holds the code, as it does in
-      # rating_validity().
-      benchmark_set = psa_i$benchmark_label,
+      benchmark_set = psa_i$benchmark_set,
       benchmark_label = psa_i$benchmark_label,
       benchmark_applicable = psa_i$applicable,
       n_definitions = if (is.null(n_definitions)) NA_integer_ else as.integer(n_definitions),
@@ -203,9 +201,9 @@
 #'     \item{`n_missing`}{Missing assignments, `n_total - n`.}
 #'     \item{`n_target`}{Assignments to the target construct.}
 #'     \item{`competitor`}{The other construct judges chose most often, with
-#'       ties joined by `"; "`; `NA` when no judge chose another construct.
-#'       \strong{Notice:} from 1.2.0 ties are joined by `" / "`, as in
-#'       [rating_validity()].}
+#'       ties joined by `" / "`, in alphabetical order, as in
+#'       [rating_validity()]; `NA` when no judge chose another construct.
+#'       Before 1.2.0 ties were joined by `"; "`.}
 #'     \item{`n_other_max`}{Assignments to the competitor.}
 #'     \item{`psa`}{Psa, `n_target / n`.}
 #'     \item{`psa_low`, `psa_high`}{The interval for Psa at level
@@ -244,20 +242,17 @@
 #'     \item{`orbiting_r`}{The focal-orbiting correlation that chose the
 #'       benchmark set; `NA` when `orbiting_r` was not given.}
 #'     \item{`benchmark_set`}{The Colquitt et al. (2019) benchmark set behind
-#'       the levels, stored here as its label:
-#'       `"Overall (not correlation-normed)"` when `orbiting_r` was not given,
-#'       and otherwise `"Weaker focal-orbiting correlation (r <= .34)"`,
-#'       `"More moderate focal-orbiting correlation (.35-.50)"`, or
-#'       `"Stronger focal-orbiting correlation (r >= .51)"`. The column of the
-#'       same name from [rating_validity()] holds the short code instead
-#'       (`"overall"`, `"weaker"`, `"moderate"`, or `"stronger"`), so code
-#'       that reads both workflows should not compare the two columns
-#'       directly. [colquitt_benchmarks()] and [interpret_colquitt()] return
-#'       both forms, the code as `benchmark_set` and the label as
-#'       `benchmark_label`. \strong{Notice:} from 1.2.0 this column holds the
-#'       code too. Read `benchmark_label` for the label.}
+#'       the levels, as its short code: `"overall"` when `orbiting_r` was not
+#'       given, and otherwise `"weaker"` (*r* of .34 or less), `"moderate"`
+#'       (above .34 to .50), or `"stronger"` (above .50). [rating_validity()],
+#'       [colquitt_benchmarks()] and [interpret_colquitt()] use the same codes.
+#'       Before 1.2.0 this column held the label.}
 #'     \item{`benchmark_label`}{The label of the benchmark set, the same in
-#'       both workflows.}
+#'       both workflows: `"Overall (not correlation-normed)"`,
+#'       `"Weaker focal-orbiting correlation (r <= .34)"`,
+#'       `"More moderate focal-orbiting correlation (.35-.50)"`, or
+#'       `"Stronger focal-orbiting correlation (r >= .51)"`. The printout shows
+#'       it.}
 #'     \item{`benchmark_applicable`}{Whether the Colquitt et al. (2019) levels
 #'       apply: `FALSE` for expert judges.}
 #'     \item{`n_definitions`}{The number of construct definitions judges
@@ -651,7 +646,7 @@ print.contentvalid_sort <- function(x, digits = 2, legacy = NULL, ...) {
   # The benchmark set explains each level. One shared by every scale is
   # stated once; different ones are named for their targets beneath the
   # table, where a long label cannot push the levels out.
-  if (!expert) .say_benchmark_sets(sc$target, sc$benchmark_set)
+  if (!expert) .say_benchmark_sets(sc$target, sc$benchmark_label)
   if (!expert) {
     how <- if (isTRUE(x$design$n_constructs_given)) "offered" else "used"
     for (line in .colquitt_caution_lines(sc, how)) .say(line)
