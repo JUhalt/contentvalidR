@@ -73,7 +73,7 @@ Colquitt et al.'s."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">contentvalidR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.0.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -116,7 +116,7 @@ Colquitt et al.'s."></head><body>
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Analyze a Hinkin-Tracey construct-rating content-validity pretest</h1>
-      <small class="dont-index">Source: <a href="https://github.com/JUhalt/contentvalidR/blob/v1.1.0/R/rating_validity.R" class="external-link"><code>R/rating_validity.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/JUhalt/contentvalidR/blob/master/R/rating_validity.R" class="external-link"><code>R/rating_validity.R</code></a></small>
       <div class="d-none name"><code>rating_validity.Rd</code></div>
     </div>
 
@@ -366,13 +366,9 @@ The printout shows each code's label: <code>"overall"</code> prints as
 <code>"Weaker focal-orbiting correlation (r &lt;= .34)"</code>, <code>"moderate"</code> as
 <code>"More moderate focal-orbiting correlation (.35-.50)"</code>, and
 <code>"stronger"</code> as <code>"Stronger focal-orbiting correlation (r &gt;= .51)"</code>.
-The column of the same name from <code><a href="sort_validity.html">sort_validity()</a></code> holds the label
-instead, so code that reads both workflows should not compare the
-two columns directly.
-<code><a href="colquitt_benchmarks.html">colquitt_benchmarks()</a></code> and <code><a href="interpret_colquitt.html">interpret_colquitt()</a></code> return both
-forms, the code as <code>benchmark_set</code> and the label as
-<code>benchmark_label</code>. From 1.2.0 <code><a href="sort_validity.html">sort_validity()</a></code> holds the code here
-too.</p></dd>
+<code><a href="sort_validity.html">sort_validity()</a></code>, <code><a href="colquitt_benchmarks.html">colquitt_benchmarks()</a></code> and
+<code><a href="interpret_colquitt.html">interpret_colquitt()</a></code> use the same codes, and give the label as
+<code>benchmark_label</code>.</p></dd>
 
 <dt><code>benchmark_label</code></dt>
 <dd><p>The label of the benchmark set, the same in

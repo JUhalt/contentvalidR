@@ -85,11 +85,11 @@ fit_sort
 #> 
 #> Item-level evidence
 #>   Item  Target  Decision  Judges  Psa      95% CI  Csv  Competitor       p
-#>   A1    A       Retain     18/20  .90  [.70, .97]  .85  B; C        < .001
+#>   A1    A       Retain     18/20  .90  [.70, .97]  .85  B / C       < .001
 #>   A2    A       Retain     15/20  .75  [.53, .89]  .60  B             .021
 #>   B1    B       Retain     17/20  .85  [.64, .95]  .75  A             .001
 #>   B2    B       Review     13/20  .65  [.43, .82]  .40  A             .132
-#>   C1    C       Retain     18/20  .90  [.70, .97]  .85  A; B        < .001
+#>   C1    C       Retain     18/20  .90  [.70, .97]  .85  A / B       < .001
 #>   C2    C       Review     14/20  .70  [.48, .85]  .50  B             .058
 #> 
 #>   Judges: assignments to the target construct, out of the judges who sorted
@@ -186,8 +186,10 @@ table keeps every value at full precision.
 In a narrow console, columns that do not fit are left out from the
 right, never the item, its decision or the statistic the decision rests
 on, and a line beneath the table names them and the call that shows
-them. A table with nothing it may leave out prints wider than the
-console.
+them. If the table is still too wide, long item names are shortened in
+the middle, keeping their start and end, and a line says so. Names are
+shortened only when that makes the table fit and they stay distinct;
+otherwise the table prints wider than the console.
 
 The status words read across this package and nomologR as follows (the
 same table is in

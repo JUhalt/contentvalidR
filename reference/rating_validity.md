@@ -293,17 +293,11 @@ construct:
   `"moderate"` as
   `"More moderate focal-orbiting correlation (.35-.50)"`, and
   `"stronger"` as `"Stronger focal-orbiting correlation (r >= .51)"`.
-  The column of the same name from
-  [`sort_validity()`](https://juhalt.github.io/contentvalidR/reference/sort_validity.md)
-  holds the label instead, so code that reads both workflows should not
-  compare the two columns directly.
+  [`sort_validity()`](https://juhalt.github.io/contentvalidR/reference/sort_validity.md),
   [`colquitt_benchmarks()`](https://juhalt.github.io/contentvalidR/reference/colquitt_benchmarks.md)
   and
   [`interpret_colquitt()`](https://juhalt.github.io/contentvalidR/reference/interpret_colquitt.md)
-  return both forms, the code as `benchmark_set` and the label as
-  `benchmark_label`. From 1.2.0
-  [`sort_validity()`](https://juhalt.github.io/contentvalidR/reference/sort_validity.md)
-  holds the code here too.
+  use the same codes, and give the label as `benchmark_label`.
 
 - `benchmark_label`:
 

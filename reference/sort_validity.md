@@ -154,9 +154,10 @@ user-facing interpretation; see
 - `competitor`:
 
   The other construct judges chose most often, with ties joined by
-  `"; "`; `NA` when no judge chose another construct. **Notice:** from
-  1.2.0 ties are joined by `" / "`, as in
-  [`rating_validity()`](https://juhalt.github.io/contentvalidR/reference/rating_validity.md).
+  `" / "`, in alphabetical order, as in
+  [`rating_validity()`](https://juhalt.github.io/contentvalidR/reference/rating_validity.md);
+  `NA` when no judge chose another construct. Before 1.2.0 ties were
+  joined by `"; "`.
 
 - `n_other_max`:
 
@@ -242,27 +243,24 @@ construct:
 
 - `benchmark_set`:
 
-  The Colquitt et al. (2019) benchmark set behind the levels, stored
-  here as its label: `"Overall (not correlation-normed)"` when
-  `orbiting_r` was not given, and otherwise
-  `"Weaker focal-orbiting correlation (r <= .34)"`,
-  `"More moderate focal-orbiting correlation (.35-.50)"`, or
-  `"Stronger focal-orbiting correlation (r >= .51)"`. The column of the
-  same name from
-  [`rating_validity()`](https://juhalt.github.io/contentvalidR/reference/rating_validity.md)
-  holds the short code instead (`"overall"`, `"weaker"`, `"moderate"`,
-  or `"stronger"`), so code that reads both workflows should not compare
-  the two columns directly.
+  The Colquitt et al. (2019) benchmark set behind the levels, as its
+  short code: `"overall"` when `orbiting_r` was not given, and otherwise
+  `"weaker"` (*r* of .34 or less), `"moderate"` (above .34 to .50), or
+  `"stronger"` (above .50).
+  [`rating_validity()`](https://juhalt.github.io/contentvalidR/reference/rating_validity.md),
   [`colquitt_benchmarks()`](https://juhalt.github.io/contentvalidR/reference/colquitt_benchmarks.md)
   and
   [`interpret_colquitt()`](https://juhalt.github.io/contentvalidR/reference/interpret_colquitt.md)
-  return both forms, the code as `benchmark_set` and the label as
-  `benchmark_label`. **Notice:** from 1.2.0 this column holds the code
-  too. Read `benchmark_label` for the label.
+  use the same codes. Before 1.2.0 this column held the label.
 
 - `benchmark_label`:
 
-  The label of the benchmark set, the same in both workflows.
+  The label of the benchmark set, the same in both workflows:
+  `"Overall (not correlation-normed)"`,
+  `"Weaker focal-orbiting correlation (r <= .34)"`,
+  `"More moderate focal-orbiting correlation (.35-.50)"`, or
+  `"Stronger focal-orbiting correlation (r >= .51)"`. The printout shows
+  it.
 
 - `benchmark_applicable`:
 

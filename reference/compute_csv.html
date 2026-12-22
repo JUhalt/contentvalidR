@@ -19,7 +19,7 @@ Missing assignments are excluded itemwise and reported in n_missing."></head><bo
 
     <a class="navbar-brand me-2" href="../index.html">contentvalidR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.0.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -62,7 +62,7 @@ Missing assignments are excluded itemwise and reported in n_missing."></head><bo
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Substantive Validity Coefficient (Csv)</h1>
-      <small class="dont-index">Source: <a href="https://github.com/JUhalt/contentvalidR/blob/v1.1.0/R/compute_csv.R" class="external-link"><code>R/compute_csv.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/JUhalt/contentvalidR/blob/master/R/compute_csv.R" class="external-link"><code>R/compute_csv.R</code></a></small>
       <div class="d-none name"><code>compute_csv.Rd</code></div>
     </div>
 
@@ -104,8 +104,8 @@ rater, assigned construct, and intended target construct.</p></dd>
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>A data.frame with one row per item and columns <code>item</code>, <code>target</code>,
 <code>n_total</code>, <code>n</code>, <code>n_missing</code>, <code>n_target</code>, <code>competitor</code>, <code>n_other_max</code>, and <code>csv</code>.
-Tied competitors are joined by <code>"; "</code>. <strong>Notice:</strong> from 1.2.0 they
-are joined by <code>" / "</code>, as in <code><a href="htd.html">htd()</a></code>.
+Tied competitors are joined by <code>" / "</code>, as in <code><a href="htd.html">htd()</a></code>; before 1.2.0 they
+were joined by <code>"; "</code>.
 It prints as a formatted table in APA style; the values themselves are
 unrounded, and <code><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame()</a></code> returns the plain data frame.</p>
     </div>

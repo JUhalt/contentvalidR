@@ -47,7 +47,7 @@ Colquitt et al.'s."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">contentvalidR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.0.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -90,7 +90,7 @@ Colquitt et al.'s."></head><body>
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Analyze an item-sort content-validity pretest</h1>
-      <small class="dont-index">Source: <a href="https://github.com/JUhalt/contentvalidR/blob/v1.1.0/R/sort_validity.R" class="external-link"><code>R/sort_validity.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/JUhalt/contentvalidR/blob/master/R/sort_validity.R" class="external-link"><code>R/sort_validity.R</code></a></small>
       <div class="d-none name"><code>sort_validity.Rd</code></div>
     </div>
 
@@ -232,9 +232,9 @@ missing.</p></dd>
 
 <dt><code>competitor</code></dt>
 <dd><p>The other construct judges chose most often, with
-ties joined by <code>"; "</code>; <code>NA</code> when no judge chose another construct.
-<strong>Notice:</strong> from 1.2.0 ties are joined by <code>" / "</code>, as in
-<code><a href="rating_validity.html">rating_validity()</a></code>.</p></dd>
+ties joined by <code>" / "</code>, in alphabetical order, as in
+<code><a href="rating_validity.html">rating_validity()</a></code>; <code>NA</code> when no judge chose another construct.
+Before 1.2.0 ties were joined by <code>"; "</code>.</p></dd>
 
 <dt><code>n_other_max</code></dt>
 <dd><p>Assignments to the competitor.</p></dd>
@@ -307,22 +307,19 @@ benchmark set; <code>NA</code> when <code>orbiting_r</code> was not given.</p></
 
 <dt><code>benchmark_set</code></dt>
 <dd><p>The Colquitt et al. (2019) benchmark set behind
-the levels, stored here as its label:
-<code>"Overall (not correlation-normed)"</code> when <code>orbiting_r</code> was not given,
-and otherwise <code>"Weaker focal-orbiting correlation (r &lt;= .34)"</code>,
-<code>"More moderate focal-orbiting correlation (.35-.50)"</code>, or
-<code>"Stronger focal-orbiting correlation (r &gt;= .51)"</code>. The column of the
-same name from <code><a href="rating_validity.html">rating_validity()</a></code> holds the short code instead
-(<code>"overall"</code>, <code>"weaker"</code>, <code>"moderate"</code>, or <code>"stronger"</code>), so code
-that reads both workflows should not compare the two columns
-directly. <code><a href="colquitt_benchmarks.html">colquitt_benchmarks()</a></code> and <code><a href="interpret_colquitt.html">interpret_colquitt()</a></code> return
-both forms, the code as <code>benchmark_set</code> and the label as
-<code>benchmark_label</code>. <strong>Notice:</strong> from 1.2.0 this column holds the
-code too. Read <code>benchmark_label</code> for the label.</p></dd>
+the levels, as its short code: <code>"overall"</code> when <code>orbiting_r</code> was not
+given, and otherwise <code>"weaker"</code> (<em>r</em> of .34 or less), <code>"moderate"</code>
+(above .34 to .50), or <code>"stronger"</code> (above .50). <code><a href="rating_validity.html">rating_validity()</a></code>,
+<code><a href="colquitt_benchmarks.html">colquitt_benchmarks()</a></code> and <code><a href="interpret_colquitt.html">interpret_colquitt()</a></code> use the same codes.
+Before 1.2.0 this column held the label.</p></dd>
 
 <dt><code>benchmark_label</code></dt>
 <dd><p>The label of the benchmark set, the same in
-both workflows.</p></dd>
+both workflows: <code>"Overall (not correlation-normed)"</code>,
+<code>"Weaker focal-orbiting correlation (r &lt;= .34)"</code>,
+<code>"More moderate focal-orbiting correlation (.35-.50)"</code>, or
+<code>"Stronger focal-orbiting correlation (r &gt;= .51)"</code>. The printout shows
+it.</p></dd>
 
 <dt><code>benchmark_applicable</code></dt>
 <dd><p>Whether the Colquitt et al. (2019) levels

@@ -269,7 +269,7 @@ fit_normed$scale_summary[, c("target", "orbiting_r", "psa_strength",
 #> 2      B       0.28         Weak         Weak
 # The benchmark set behind each target's labels
 writeLines(paste0(fit_normed$scale_summary$target, ": ",
-                  fit_normed$scale_summary$benchmark_set))
+                  fit_normed$scale_summary$benchmark_label))
 #> A: More moderate focal-orbiting correlation (.35-.50)
 #> B: Weaker focal-orbiting correlation (r <= .34)
 ```
@@ -494,11 +494,11 @@ sort_validity(three, legacy = TRUE)
 #> 
 #> Item-level evidence
 #>   Item  Target  Decision  Judges  Psa      95% CI  Csv  Competitor       p
-#>   A1    A       Retain     18/20  .90  [.70, .97]  .85  B; C        < .001
+#>   A1    A       Retain     18/20  .90  [.70, .97]  .85  B / C       < .001
 #>   A2    A       Retain     15/20  .75  [.53, .89]  .60  B             .021
 #>   B1    B       Retain     17/20  .85  [.64, .95]  .75  A             .001
 #>   B2    B       Review     13/20  .65  [.43, .82]  .40  A             .132
-#>   C1    C       Retain     18/20  .90  [.70, .97]  .85  A; B        < .001
+#>   C1    C       Retain     18/20  .90  [.70, .97]  .85  A / B       < .001
 #>   C2    C       Review     14/20  .70  [.48, .85]  .50  B             .058
 #> 
 #>   Judges: assignments to the target construct, out of the judges who sorted

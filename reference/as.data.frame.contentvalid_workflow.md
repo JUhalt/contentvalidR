@@ -67,11 +67,11 @@ sorts <- read.csv(
 fit <- sort_validity(sorts)
 head(as.data.frame(fit, include_interpretation = FALSE))
 #>    workflow item target n_total  n n_missing n_target competitor n_other_max
-#> 1 item-sort   A1      A      20 20         0       18       B; C           1
+#> 1 item-sort   A1      A      20 20         0       18      B / C           1
 #> 2 item-sort   A2      A      20 20         0       15          B           3
 #> 3 item-sort   B1      B      20 20         0       17          A           2
 #> 4 item-sort   B2      B      20 20         0       13          A           5
-#> 5 item-sort   C1      C      20 20         0       18       A; B           1
+#> 5 item-sort   C1      C      20 20         0       18      A / B           1
 #> 6 item-sort   C2      C      20 20         0       14          B           4
 #>    psa   psa_low  psa_high  csv      p_value critical_n_target passes_chance
 #> 1 0.90 0.6989664 0.9721335 0.85 0.0002012253                15          TRUE

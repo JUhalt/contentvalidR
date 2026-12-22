@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">contentvalidR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.0.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -75,7 +75,7 @@
       <h1>Item-Sort Content Validation: Anderson-Gerbing to Howard-Melloy to Colquitt</h1>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/JUhalt/contentvalidR/blob/v1.1.0/vignettes/item-sort-validity.Rmd" class="external-link"><code>vignettes/item-sort-validity.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/JUhalt/contentvalidR/blob/master/vignettes/item-sort-validity.Rmd" class="external-link"><code>vignettes/item-sort-validity.Rmd</code></a></small>
       <div class="d-none name"><code>item-sort-validity.Rmd</code></div>
     </div>
 
@@ -340,7 +340,7 @@ multiple focal scales, use a named vector.</p>
 <span><span class="co">#&gt; 2      B       0.28         Weak         Weak</span></span>
 <span><span class="co"># The benchmark set behind each target's labels</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/writeLines.html" class="external-link">writeLines</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="va">fit_normed</span><span class="op">$</span><span class="va">scale_summary</span><span class="op">$</span><span class="va">target</span>, <span class="st">": "</span>,</span>
-<span>                  <span class="va">fit_normed</span><span class="op">$</span><span class="va">scale_summary</span><span class="op">$</span><span class="va">benchmark_set</span><span class="op">)</span><span class="op">)</span></span>
+<span>                  <span class="va">fit_normed</span><span class="op">$</span><span class="va">scale_summary</span><span class="op">$</span><span class="va">benchmark_label</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; A: More moderate focal-orbiting correlation (.35-.50)</span></span>
 <span><span class="co">#&gt; B: Weaker focal-orbiting correlation (r &lt;= .34)</span></span></code></pre></div>
 <p>The conditional panels are:</p>
@@ -518,11 +518,11 @@ package’s shipped example has three constructs:</p>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Item-level evidence</span></span>
 <span><span class="co">#&gt;   Item  Target  Decision  Judges  Psa      95% CI  Csv  Competitor       p</span></span>
-<span><span class="co">#&gt;   A1    A       Retain     18/20  .90  [.70, .97]  .85  B; C        &lt; .001</span></span>
+<span><span class="co">#&gt;   A1    A       Retain     18/20  .90  [.70, .97]  .85  B / C       &lt; .001</span></span>
 <span><span class="co">#&gt;   A2    A       Retain     15/20  .75  [.53, .89]  .60  B             .021</span></span>
 <span><span class="co">#&gt;   B1    B       Retain     17/20  .85  [.64, .95]  .75  A             .001</span></span>
 <span><span class="co">#&gt;   B2    B       Review     13/20  .65  [.43, .82]  .40  A             .132</span></span>
-<span><span class="co">#&gt;   C1    C       Retain     18/20  .90  [.70, .97]  .85  A; B        &lt; .001</span></span>
+<span><span class="co">#&gt;   C1    C       Retain     18/20  .90  [.70, .97]  .85  A / B       &lt; .001</span></span>
 <span><span class="co">#&gt;   C2    C       Review     14/20  .70  [.48, .85]  .50  B             .058</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;   Judges: assignments to the target construct, out of the judges who sorted</span></span>

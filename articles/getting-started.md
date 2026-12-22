@@ -83,7 +83,7 @@ sort_fit
 #> Item-level evidence
 #>   Item  Target  Decision  Judges  Psa      95% CI   Csv  Competitor     p
 #>   I1    A       Retain     11/12  .92  [.65, .99]   .83  C           .003
-#>   I2    A       Retain     10/12  .83  [.55, .95]   .75  B; C        .019
+#>   I2    A       Retain     10/12  .83  [.55, .95]   .75  B / C       .019
 #>   I3    B       Review      7/12  .58  [.32, .81]   .25  A           .387
 #>   I4    B       Review      4/12  .33  [.14, .61]  -.17  A           .927
 #> 
@@ -164,7 +164,7 @@ compute_csv(toy_sort)
 #> 
 #>   Item  Target  Judges  Competitor  Competitor judges   Csv
 #>   I1    A        11/12  C                        1/12   .83
-#>   I2    A        10/12  B; C                     1/12   .75
+#>   I2    A        10/12  B / C                    1/12   .75
 #>   I3    B         7/12  A                        4/12   .25
 #>   I4    B         4/12  A                        6/12  -.17
 #> 

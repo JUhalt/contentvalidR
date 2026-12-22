@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">contentvalidR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.0.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -50,9 +50,28 @@
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Changelog</h1>
-      <small>Source: <a href="https://github.com/JUhalt/contentvalidR/blob/v1.1.0/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
+      <small>Source: <a href="https://github.com/JUhalt/contentvalidR/blob/master/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="development version" id="contentvalidr-development-version">contentvalidR (development version)<a class="anchor" aria-label="anchor" href="#contentvalidr-development-version"></a></h2>
+<div class="section level3">
+<h3 id="changes-announced-in-development-version">Changes announced in 1.1.0<a class="anchor" aria-label="anchor" href="#changes-announced-in-development-version"></a></h3>
+<p>Both were announced in 1.1.0, and each could break code that reads the old value (<a href="https://github.com/JUhalt/contentvalidR/issues/111" class="external-link">#111</a>).</p>
+<ul><li>
+<code>benchmark_set</code> in the <code>scale_summary</code> of <code><a href="../reference/sort_validity.html">sort_validity()</a></code> holds the short code, <code>"overall"</code>, <code>"weaker"</code>, <code>"moderate"</code> or <code>"stronger"</code>, as it does in <code><a href="../reference/rating_validity.html">rating_validity()</a></code>. It held the label, which is now in <code>benchmark_label</code>.</li>
+<li>
+<code>competitor</code> in the results of <code><a href="../reference/sort_validity.html">sort_validity()</a></code> and <code><a href="../reference/compute_csv.html">compute_csv()</a></code> joins tied constructs with <code>" / "</code>, in alphabetical order, as <code><a href="../reference/rating_validity.html">rating_validity()</a></code>, <code><a href="../reference/htd.html">htd()</a></code> and <code><a href="../reference/anova_content.html">anova_content()</a></code> do. It joined them with <code>"; "</code>. Code that splits the value should split on <code>" / "</code>.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="bug-fixes-development-version">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-development-version"></a></h3>
+<p>Four faults in the tables printed in a narrow console, found by the nomologR maintainers (<a href="https://github.com/JUhalt/contentvalidR/issues/111" class="external-link">#111</a>).</p>
+<ul><li>When shortened item names would not fit the console, or would read alike, a table shortened them anyway and said “Long names are shortened in the middle to fit”. The names are now shortened only when the table then fits, and the line is printed only then.</li>
+<li>Names in Chinese, Japanese or Korean were not shortened, because each character was counted as one column. Names are now measured in console columns.</li>
+<li>The line that names the columns left out could break inside the call it points to, as in <code>as.data.frame(x,</code> on one line and the rest on the next. A call that fits on one line now stays on one line.</li>
+<li>The “Reading the output” vignette said a table with nothing to leave out prints wider than the console. It now says that long names are shortened first.</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.1.0" id="contentvalidr-110">contentvalidR 1.1.0<a class="anchor" aria-label="anchor" href="#contentvalidr-110"></a></h2>
 <p>Released on GitHub and R-universe; CRAN keeps 1.0.2 for now. This release sets how the package changes from here: with one minor release of notice, and with the published evidence. No computed value or decision changes, and the handoff to nomologR is unchanged.</p>

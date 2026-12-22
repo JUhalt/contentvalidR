@@ -92,14 +92,14 @@ panel$results[c("item", "target", "n_target", "competitor", "n_other_max",
                 "csv", "recommendation")]
 #>    item target n_target competitor n_other_max   csv recommendation
 #> 1   EF1     EF       19         TF           1  0.90         Retain
-#> 2   EF2     EF       18     TA; TF           1  0.85         Retain
+#> 2   EF2     EF       18    TA / TF           1  0.85         Retain
 #> 3   EF3     EF       18         TF           2  0.80         Retain
 #> 4   EF4     EF       18         TF           2  0.80         Retain
 #> 5   EF5     EF       11         TA           8  0.15         Review
 #> 6   EF6     EF       15         TF           3  0.60         Retain
 #> 7   TF1     TF       19         EF           1  0.90         Retain
 #> 8   TF2     TF       17         EF           2  0.75         Retain
-#> 9   TF3     TF       18     EF; TA           1  0.85         Retain
+#> 9   TF3     TF       18    EF / TA           1  0.85         Retain
 #> 10  TF4     TF       16         EF           4  0.60         Retain
 #> 11  TF5     TF        6         EF          13 -0.35         Review
 #> 12  TF6     TF       18         EF           2  0.80         Retain
