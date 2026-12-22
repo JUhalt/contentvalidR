@@ -72,6 +72,12 @@ to nomologR is unchanged.
 
 ## New
 
+* `proportion_ci = "jeffreys"` (`ci` in `cvi()` and `compute_psa()`) gives the
+  Jeffreys interval for I-CVI and Psa, which Brown, Cai, and DasGupta (2001)
+  recommend with the Wilson interval for small samples. It is Bayesian and
+  never the default. The printout names its prior, Beta(.5, .5), and says how
+  far the limits would move under a uniform prior. No decision changes
+  ([#127](https://github.com/JUhalt/contentvalidR/issues/127)).
 * The `scale_summary` of `sort_validity()` and `rating_validity()` gains
   `benchmark_label`, the label of the Colquitt et al. (2019) benchmark set
   ([#111](https://github.com/JUhalt/contentvalidR/issues/111)).

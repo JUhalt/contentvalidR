@@ -10,9 +10,8 @@ compute_psa(
   rater_col = "rater",
   assigned_col = "assigned_construct",
   target_col = "target_construct",
-  ci = c("wilson", "agresti_coull", "exact", "none"),
-  alpha = 0.05,
-  posterior = FALSE
+  ci = c("wilson", "agresti_coull", "exact", "jeffreys", "none"),
+  alpha = 0.05
 )
 }
 \arguments{
@@ -23,29 +22,17 @@ rater, assigned construct, and intended target construct.}
 
 \item{ci}{Interval method for Psa: \code{"wilson"} (default), the score interval
 of Wilson (1927); \code{"agresti_coull"}, the adjusted Wald interval of Agresti
-and Coull (1998); \code{"exact"}, the Clopper and Pearson (1934) interval; or
-\code{"none"}. Newcombe (1998) compared seven methods and recommends score
+and Coull (1998); \code{"exact"}, the Clopper and Pearson (1934) interval;
+\code{"jeffreys"}, the Jeffreys interval of Brown et al. (2001); or \code{"none"}. Newcombe (1998) compared seven methods and recommends score
 intervals over the Wald interval; the evidence for each is described
 under \code{ci} in \code{\link[=cvi]{cvi()}}.}
 
 \item{alpha}{Two-sided alpha level for the interval; \code{0.05} gives a 95\%
 interval.}
-
-\item{posterior}{Add the posterior probability that more than half of
-judges would assign each item to its target construct, under the
-Jeffreys and the uniform priors. Default \code{FALSE}. This is a
-contentvalidR extension: it applies the model Baghestani et al. (2019)
-give for the CVR to an item sort, and no publication was found that
-does. It decides nothing; see "Posterior probability, a package
-extension" in \code{\link[=sort_validity]{sort_validity()}}.}
 }
 \value{
 A data.frame with one row per item and columns \code{item}, \code{target},
 \code{n_total}, \code{n}, \code{n_missing}, \code{n_target}, \code{psa}, \code{psa_low}, and \code{psa_high}.
-With \code{posterior = TRUE} it also holds \code{post_jeffreys} and
-\code{post_uniform}, the posterior probability that more than half of judges
-would assign the item to its target under each prior; \code{NA} where no
-judge sorted the item.
 It prints as a formatted table in APA style; the values themselves are
 unrounded, and \code{as.data.frame()} returns the plain data frame.
 }
@@ -67,9 +54,6 @@ df <- data.frame(
 )
 compute_psa(df)
 compute_psa(df, ci = "exact")
-
-# The posterior probability, a package extension, for comparison.
-compute_psa(df, posterior = TRUE)
 }
 \references{
 Agresti, A., & Coull, B. A. (1998). Approximate is better than "exact" for
@@ -81,10 +65,9 @@ measures in a confirmatory factor analysis with a pretest assessment of
 their substantive validities. \emph{Journal of Applied Psychology, 76}(5),
 732–740. \doi{10.1037/0021-9010.76.5.732}
 
-Baghestani, A. R., Ahmadi, F., Tanha, A., & Meshkat, M. (2019). Bayesian
-critical values for Lawshe's content validity ratio. \emph{Measurement and
-Evaluation in Counseling and Development, 52}(1), 69–73.
-\doi{10.1080/07481756.2017.1308227}
+Brown, L. D., Cai, T. T., & DasGupta, A. (2001). Interval estimation for a
+binomial proportion. \emph{Statistical Science, 16}(2), 101–133.
+\doi{10.1214/ss/1009213286}
 
 Clopper, C. J., & Pearson, E. S. (1934). The use of confidence or fiducial
 limits illustrated in the case of the binomial. \emph{Biometrika, 26}(4),

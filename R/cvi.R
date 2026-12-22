@@ -56,6 +56,15 @@
 #'     clipped so they stay between 0 and 1.
 #'   * `"exact"`: the Clopper and Pearson (1934) interval. It is conservative:
 #'     Agresti and Coull (1998) show its coverage runs above the nominal level.
+#'   * `"jeffreys"`: the Jeffreys interval, the equal-tailed interval of the
+#'     posterior under the Jeffreys prior, Beta(.5, .5), with the lower limit
+#'     0 when no expert agreed and the upper limit 1 when all did. Brown, Cai,
+#'     and DasGupta (2001) recommend it, with the Wilson interval, for small
+#'     samples. It is Bayesian and never the default; the printout names the
+#'     prior and how far the limits would move under a uniform prior,
+#'     Beta(1, 1). It is not stronger evidence than Wilson's: for panels of 5
+#'     to 20 and true proportions from .50 to .99, the two intervals have
+#'     about the same coverage on average, .95 to .96.
 #'   * `"none"`: no interval is computed, and the interval columns are `NA`.
 #' @param alpha Two-sided alpha level for the interval; `0.05` gives a 95%
 #'   interval.
@@ -69,6 +78,10 @@
 #' Agresti, A., & Coull, B. A. (1998). Approximate is better than "exact" for
 #' interval estimation of binomial proportions. *The American Statistician,
 #' 52*(2), 119–126. \doi{10.1080/00031305.1998.10480550}
+#'
+#' Brown, L. D., Cai, T. T., & DasGupta, A. (2001). Interval estimation for a
+#' binomial proportion. *Statistical Science, 16*(2), 101–133.
+#' \doi{10.1214/ss/1009213286}
 #'
 #' Clopper, C. J., & Pearson, E. S. (1934). The use of confidence or fiducial
 #' limits illustrated in the case of the binomial. *Biometrika, 26*(4),
@@ -106,7 +119,8 @@
 #' @export
 cvi <- function(binary,
                 na.rm = FALSE,
-                ci = c("wilson", "agresti_coull", "exact", "none"),
+                ci = c("wilson", "agresti_coull", "exact",
+                       "jeffreys", "none"),
                 alpha = 0.05) {
   .validate_flag(na.rm, "na.rm")
   ci <- .choose(ci)
@@ -211,7 +225,7 @@ print.contentvalid_cvi <- function(x, digits = 2, ...) {
        "chance-corrected by Pc.")
   if (has_ci) {
     cat("\n")
-    .say(.proportion_ci_note(x$ci, x$alpha))
+    .say(.proportion_ci_note(x$ci, x$alpha, it$A, it$N))
   }
   .closing(c("Polit and Beck (2006) recommend reporting both S-CVI/Ave and S-CVI/UA.",
              "Interpretation should consider panel size, item purpose, and",

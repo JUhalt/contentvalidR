@@ -111,7 +111,9 @@
       definition = paste(
         "Lower and upper limits of an interval around I-CVI. Expert panels are",
         "usually small, so these intervals are often wide: a single I-CVI value",
-        "can look more settled than the number of experts behind it supports."
+        "can look more settled than the number of experts behind it supports.",
+        "With proportion_ci = \"jeffreys\" it is a Bayesian interval under the",
+        "Jeffreys prior, and the output names the prior."
       ),
       range = "between 0 and 1; the method and level are named in the output",
       stringsAsFactors = FALSE
@@ -122,7 +124,9 @@
       definition = paste(
         "Lower and upper limits of an interval around Psa. A wide interval means",
         "few judges sorted the item, so a different sample of judges could",
-        "plausibly give a quite different Psa."
+        "plausibly give a quite different Psa. With proportion_ci =",
+        "\"jeffreys\" it is a Bayesian interval under the Jeffreys prior, and",
+        "the output names the prior."
       ),
       range = "between 0 and 1; the method and level are named in the output",
       stringsAsFactors = FALSE

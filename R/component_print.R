@@ -81,7 +81,9 @@ print.contentvalid_psa <- function(x, digits = 2, ...) {
     },
     notes = c(
       "Judges: assignments to the target construct, out of the judges who sorted the item.",
-      if (has_ci && is.character(method)) .proportion_ci_note(method, alpha),
+      if (has_ci && is.character(method)) {
+        .proportion_ci_note(method, alpha, x$n_target, x$n)
+      },
       if ("n_missing" %in% names(x) && any(x$n_missing > 0, na.rm = TRUE)) {
         paste("Missing assignments:", sum(x$n_missing, na.rm = TRUE),
               "in all; each item uses the judges who sorted it.")

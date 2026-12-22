@@ -93,7 +93,8 @@
 #'   the index to items written for more than one objective, which this
 #'   package does not do.
 #' @param proportion_ci Interval method for I-CVI in relevance mode:
-#'   `"wilson"` (default), `"agresti_coull"`, `"exact"`, or `"none"`. The
+#'   `"wilson"` (default), `"agresti_coull"`, `"exact"`, `"jeffreys"`, or
+#'   `"none"`. The
 #'   interval uses the same `alpha` as Aiken's V. See `ci` in [cvi()] for the
 #'   methods and the evidence for each.
 #' @param agreement Panel-level agreement coefficient for relevance mode:
@@ -361,7 +362,8 @@ expert_validity <- function(data,
                             na.rm = FALSE,
                             target_col = "target_objective",
                             ioc_cut = 0.70,
-                            proportion_ci = c("wilson", "agresti_coull", "exact", "none"),
+                            proportion_ci = c("wilson", "agresti_coull", "exact",
+                                              "jeffreys", "none"),
                             agreement = c("krippendorff", "ac1", "none"),
                             agreement_level = c("ordinal", "nominal", "interval"),
                             agreement_B = 1000,
@@ -1140,7 +1142,8 @@ print.contentvalid_expert <- function(x, digits = 2, legacy = NULL, ...) {
     # absence explained when none was computed.
     if (!is.null(x$settings$proportion_ci) &&
         (cvi_ci || identical(x$settings$proportion_ci, "none"))) {
-      .say(.proportion_ci_note(x$settings$proportion_ci, x$settings$alpha))
+      .say(.proportion_ci_note(x$settings$proportion_ci, x$settings$alpha,
+                               r$A, r$N))
     }
     if (show_agreement && !is.null(x$details$agreement)) {
       cat("\n")
