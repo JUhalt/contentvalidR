@@ -104,7 +104,7 @@
     ),
     jeffreys = paste(
       "Jeffreys, the equal-tailed interval of the posterior under the",
-      "Jeffreys prior, Beta(.5, .5), with the lower limit 0 when no judge",
+      "Jeffreys prior, Beta(0.5, 0.5), with the lower limit 0 when no judge",
       "agreed and the upper limit 1 when all did. Brown, Cai, and DasGupta",
       "(2001) recommend it, with the Wilson interval, for small samples."
     )

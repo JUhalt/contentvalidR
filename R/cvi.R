@@ -57,7 +57,7 @@
 #'   * `"exact"`: the Clopper and Pearson (1934) interval. It is conservative:
 #'     Agresti and Coull (1998) show its coverage runs above the nominal level.
 #'   * `"jeffreys"`: the Jeffreys interval, the equal-tailed interval of the
-#'     posterior under the Jeffreys prior, Beta(.5, .5), with the lower limit
+#'     posterior under the Jeffreys prior, Beta(0.5, 0.5), with the lower limit
 #'     0 when no expert agreed and the upper limit 1 when all did. Brown, Cai,
 #'     and DasGupta (2001) recommend it, with the Wilson interval, for small
 #'     samples. It is Bayesian and never the default; the printout names the

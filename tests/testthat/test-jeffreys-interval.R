@@ -32,7 +32,7 @@ test_that("Jeffreys intervals stay in [0, 1] and contain the estimate", {
 
 test_that("the note names the prior, the source, and the sensitivity", {
   note <- contentvalidR:::.proportion_ci_note("jeffreys", 0.05, c(3, 5), c(6, 6))
-  expect_match(note, "Beta(.5, .5)", fixed = TRUE)
+  expect_match(note, "Beta(0.5, 0.5)", fixed = TRUE)
   expect_match(note, "Brown, Cai, and DasGupta (2001)", fixed = TRUE)
   expect_match(note, "uniform prior, Beta(1, 1)", fixed = TRUE)
   # The largest shift, computed independently.
