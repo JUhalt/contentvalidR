@@ -65,6 +65,8 @@ print.contentvalid_psa <- function(x, digits = 2, ...) {
   alpha <- .alpha_attr(x)
   method <- attr(x, "ci_method")
   has_ci <- all(c("psa_low", "psa_high") %in% names(x)) && any(!is.na(x$psa_low))
+  # Made with `posterior = TRUE`: the Jeffreys value follows the interval.
+  posterior <- .has_posterior(x)
   .print_component(
     x, c("item", "target", "n", "n_target", "psa"),
     title = c("Proportion of substantive agreement (Psa)",
@@ -74,6 +76,7 @@ print.contentvalid_psa <- function(x, digits = 2, ...) {
                         judges = paste0(x$n_target, "/", x$n),
                         Psa = .fmt(x$psa, digits), stringsAsFactors = FALSE)
       if (has_ci) tab[[.ci_label(alpha)]] <- .fmt_ci(x$psa_low, x$psa_high, digits)
+      if (posterior) tab$posterior <- .fmt_posterior(x$post_jeffreys)
       tab
     },
     notes = c(
@@ -82,9 +85,10 @@ print.contentvalid_psa <- function(x, digits = 2, ...) {
       if ("n_missing" %in% names(x) && any(x$n_missing > 0, na.rm = TRUE)) {
         paste("Missing assignments:", sum(x$n_missing, na.rm = TRUE),
               "in all; each item uses the judges who sorted it.")
-      }
+      },
+      if (posterior) .posterior_note(x, "psa")
     ),
-    keep = "Psa"
+    keep = c("Psa", if (posterior) "posterior")
   )
 }
 
@@ -250,20 +254,24 @@ print.contentvalid_aiken <- function(x, digits = 2, ...) {
 print.contentvalid_cvr <- function(x, digits = 2, ...) {
   .validate_digits(digits)
   alpha <- .alpha_attr(x)
+  # Made with `posterior = TRUE`: the Jeffreys value follows the exact test.
+  posterior <- .has_posterior(x)
   .print_component(
     x, c("item", "ne", "N", "cvr", "p_value", "critical_ne", "pass"),
     title = c("Content validity ratio (CVR)", "Lawshe (1975)."),
     build = function() {
       unreachable <- is.na(x$critical_ne) & x$N >= 1L
-      data.frame(item = x$item, essential = paste0(x$ne, "/", x$N),
-                 CVR = .fmt(x$cvr, digits), p = .fmt_p(x$p_value),
-                 needed = ifelse(unreachable, "none",
-                                 ifelse(is.na(x$critical_ne), "--",
-                                        as.character(x$critical_ne))),
-                 # No critical count means no decision, whether the panel is
-                 # too small or nobody rated the item.
-                 meets = ifelse(is.na(x$critical_ne), "--", .yes_no(x$pass)),
-                 stringsAsFactors = FALSE)
+      tab <- data.frame(item = x$item, essential = paste0(x$ne, "/", x$N),
+                        CVR = .fmt(x$cvr, digits), p = .fmt_p(x$p_value),
+                        stringsAsFactors = FALSE)
+      if (posterior) tab$posterior <- .fmt_posterior(x$post_jeffreys)
+      tab$needed <- ifelse(unreachable, "none",
+                           ifelse(is.na(x$critical_ne), "--",
+                                  as.character(x$critical_ne)))
+      # No critical count means no decision, whether the panel is too small
+      # or nobody rated the item.
+      tab$meets <- ifelse(is.na(x$critical_ne), "--", .yes_no(x$pass))
+      tab
     },
     notes = c(
       sprintf(paste("Needed: essential ratings the exact one-sided binomial",
@@ -274,9 +282,10 @@ print.contentvalid_cvr <- function(x, digits = 2, ...) {
                       "%s, so the test cannot be met at that panel size."),
                 .or_fewer(max(x$N[is.na(x$critical_ne) & x$N >= 1L]), "expert"),
                 .fmt_alpha(alpha))
-      }
+      },
+      if (posterior) .posterior_note(x, "cvr")
     ),
-    keep = "CVR"
+    keep = c("CVR", if (posterior) "posterior")
   )
 }
 

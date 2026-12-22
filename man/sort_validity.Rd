@@ -16,7 +16,8 @@ sort_validity(
   judge_type = c("naive", "expert"),
   proportion_ci = c("wilson", "agresti_coull", "exact", "none"),
   legacy = FALSE,
-  n_constructs = NULL
+  n_constructs = NULL,
+  posterior = FALSE
 )
 }
 \arguments{
@@ -64,6 +65,12 @@ It is used by the comparison block's chance-based extension and by the
 caution added to the Colquitt et al. (2019) bands when it is not three.
 By default it is the number of constructs that appear in the data, which
 is too few when judges were offered a construct none of them chose.}
+
+\item{posterior}{Add the posterior probability that more than half of
+judges would assign each item to its target construct, under the
+Jeffreys and the uniform priors. Default \code{FALSE}. This is a contentvalidR
+extension, not a published method, and it never changes a decision; see
+"Posterior probability, a package extension" below.}
 }
 \value{
 An object of class \code{contentvalid_sort} and \code{contentvalid_workflow}.
@@ -97,6 +104,11 @@ against \code{p0}.}
 criterion with \code{n} judges; \code{NA} when no count can.}
 \item{\code{passes_chance}}{Whether \code{n_target} reaches
 \code{critical_n_target}.}
+\item{\code{post_jeffreys}, \code{post_uniform}}{With \code{posterior = TRUE} only:
+the posterior probability that more than half of judges would assign
+the item to its target, under the Jeffreys prior, Beta(0.5, 0.5),
+and the uniform prior, Beta(1, 1); \code{NA} when no judge sorted the
+item. A package extension that never informs the decision.}
 \item{\code{recommendation}}{\code{"Retain"}, \code{"Review"}, \code{"Insufficient panel"}
 (no count could meet the test), or \code{"Insufficient data"} (no judge
 sorted the item).}
@@ -202,6 +214,41 @@ Csv counts only the single most-chosen rival construct (Anderson & Gerbing,
 \code{2 * Psa - 1}, a different index; the printout notes this.
 }
 
+\section{Posterior probability, a package extension}{
+
+With \code{posterior = TRUE}, each item gets the probability that more than
+half of judges would assign it to its target construct, given the
+assignments. This is a contentvalidR extension, not a published method.
+Baghestani et al. (2019) give the model for Lawshe's CVR, and the package
+applies it to an item sort; no publication was found that does. The output
+says so wherever the probability is printed.
+
+Call \code{p} the share of judges who would choose the target. Before the sort,
+\code{p} follows a beta prior. After \code{n_target} of \code{n} judges choose the
+target, it follows Beta(\code{n_target + a}, \code{n - n_target + a}), and the
+probability is \code{1 - pbeta(.5, n_target + a, n - n_target + a)}. \code{n}
+counts the judges who sorted the item. \code{post_jeffreys} uses the Jeffreys
+prior, Beta(0.5, 0.5), and is the one printed. \code{post_uniform} uses the
+uniform prior, Beta(1, 1). The printout says how far the probability
+moves from one prior to the other; with few judges the prior alone can
+move an item across .95.
+
+The probability is always for .5. That is the default \code{p0} of the exact
+test, the benchmark Howard and Melloy (2016) used, so at the default the
+probability and the test ask about the same share. With another \code{p0} the
+probability is still for .5, and the printout says that the test uses
+\code{p0}. No probability is given for another \code{p0}.
+
+The probability decides nothing. The rule Baghestani et al. propose for
+the CVR, a probability above .95, is more lenient than the exact test at
+\code{p0 = .5}. For panels of 5 to 40 judges, at alpha = .05, it needs one
+judge fewer at 16 panel sizes under the Jeffreys prior and at 14 under
+the uniform prior. It also passes 4 of 4, and 3 of 3 under the Jeffreys
+prior, where the exact test needs at least 5 judges. "Posterior
+probability" in \code{\link[=cvr]{cvr()}} gives the details, and two errors in the table of
+Baghestani et al.
+}
+
 \examples{
 sort_dat <- data.frame(
   item = rep(c("A1", "A2", "A3"), each = 20),
@@ -225,6 +272,11 @@ Anderson, J. C., & Gerbing, D. W. (1991). Predicting the performance of
 measures in a confirmatory factor analysis with a pretest assessment of
 their substantive validities. \emph{Journal of Applied Psychology, 76}(5),
 732–740. \doi{10.1037/0021-9010.76.5.732}
+
+Baghestani, A. R., Ahmadi, F., Tanha, A., & Meshkat, M. (2019). Bayesian
+critical values for Lawshe's content validity ratio. \emph{Measurement and
+Evaluation in Counseling and Development, 52}(1), 69–73.
+\doi{10.1080/07481756.2017.1308227}
 
 Colquitt, J. A., Sabey, T. B., Rodell, J. B., & Hill, E. T. (2019).
 Content validation guidelines: Evaluation criteria for definitional

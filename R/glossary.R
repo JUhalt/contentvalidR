@@ -48,6 +48,21 @@
       stringsAsFactors = FALSE
     ),
     data.frame(
+      term = "posterior_psa", workflow = "item-sort",
+      label = "Posterior probability that most judges would choose the target",
+      definition = paste(
+        "Given the assignments, the probability that more than half of judges",
+        "would assign the item to its target construct: `post_jeffreys` under",
+        "the Jeffreys prior, Beta(0.5, 0.5), the one printed, and",
+        "`post_uniform` under the uniform prior, Beta(1, 1). A contentvalidR",
+        "extension that applies the CVR model of Baghestani et al. (2019) to",
+        "item sorts, shown with `posterior = TRUE`. It decides nothing: the",
+        "rule of a probability above .95 is more lenient than the exact test."
+      ),
+      range = "0 to 1; always for .5, the default p0 of the exact test",
+      stringsAsFactors = FALSE
+    ),
+    data.frame(
       term = "htc", workflow = "construct-rating",
       label = "Hinkin-Tracey Correspondence",
       definition = paste(
@@ -180,6 +195,21 @@
       label = "Lawshe's Content Validity Ratio",
       definition = "How far the panel leans toward calling the item essential rather than merely useful.",
       range = "-1 to 1; above 0 means more than half the panel called it essential",
+      stringsAsFactors = FALSE
+    ),
+    data.frame(
+      term = "posterior_cvr", workflow = "expert-panel",
+      label = "Posterior probability that most experts would call the item essential",
+      definition = paste(
+        "Given the ratings, the probability that more than half of experts",
+        "would call the item essential (Baghestani et al., 2019):",
+        "`post_jeffreys` under the Jeffreys prior, Beta(0.5, 0.5), the one",
+        "printed, and `post_uniform` under the uniform prior, Beta(1, 1).",
+        "Shown with `posterior = TRUE` in essentiality mode. It decides",
+        "nothing: the rule its authors propose, a probability above .95, is",
+        "more lenient than the exact test."
+      ),
+      range = "0 to 1; the prior alone can move a small panel across .95",
       stringsAsFactors = FALSE
     ),
     data.frame(
@@ -389,6 +419,7 @@
     csv = "How much more often judges chose the intended construct than its closest rival (-1 to 1; 0 is a tie).",
     competitor = "The construct other than the intended one that judges chose most often.",
     p_value = "Probability of at least this many target assignments if each judge picked the target at rate p0; compare with alpha.",
+    posterior_psa = "Chance that most judges would pick the target (Jeffreys prior); a package extension that decides nothing.",
     htc = "Mean rating against the intended definition, divided by the number of scale points (1/points to 1).",
     htd = "How far that rating exceeds the other constructs' ratings on average, as a share of the scale (usually small).",
     V = "Mean relevance rating rescaled to run from 0 (lowest possible) to 1 (highest).",
@@ -401,6 +432,7 @@
     S_CVI_Ave = "Mean of the items' I-CVIs; Polit and Beck (2006) recommend .90 or higher.",
     S_CVI_UA = "Share of items every expert rated relevant; it falls as experts are added.",
     cvr = "Lean of the panel toward calling the item essential (-1 to 1; above 0 means more than half did).",
+    posterior_cvr = "Chance that most experts would call it essential (Jeffreys prior); it decides nothing.",
     ioc = "Whether experts matched the item to this objective and not to the others (-1 to 1; Rovinelli and Hambleton used .70).",
     severity_raw = "How much harsher (positive) or more lenient (negative) the judge is than the panel, in rating points.",
     severity = "Severity on the relevant/not-relevant decision from the facets model; the flags use it when estimable.",

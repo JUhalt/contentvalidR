@@ -56,6 +56,22 @@ to nomologR is unchanged.
 * The `scale_summary` of `sort_validity()` and `rating_validity()` gains
   `benchmark_label`, the label of the Colquitt et al. (2019) benchmark set
   ([#111](https://github.com/JUhalt/contentvalidR/issues/111)).
+* `cvr()` and `expert_validity(mode = "essentiality")` gain `posterior`, off
+  by default. It adds the posterior probability that more than half of
+  experts would call an item essential, under the Jeffreys and the uniform
+  priors of Baghestani et al. (2019), as `post_jeffreys` and `post_uniform`.
+  The printout shows the Jeffreys value beside the exact test, names the
+  prior, and says how far the uniform prior moves it. It decides nothing:
+  the rule Baghestani et al. propose is more lenient than the exact test, and
+  the help says by how much. Their Table 1 has two errors, which the help
+  describes, so every value is computed
+  ([#127](https://github.com/JUhalt/contentvalidR/issues/127)).
+* `sort_validity()` and `compute_psa()` gain the same `posterior` option: the
+  probability that more than half of judges would assign an item to its
+  target construct. It is a contentvalidR extension of the same model, and
+  the output and the help label it as one. It is always for .5, the default
+  `p0` of the exact test, and decides nothing
+  ([#127](https://github.com/JUhalt/contentvalidR/issues/127)).
 
 ## Changes announced for 1.2.0
 

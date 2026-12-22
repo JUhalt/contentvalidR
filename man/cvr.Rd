@@ -4,7 +4,14 @@
 \alias{cvr}
 \title{Lawshe's Content Validity Ratio (CVR)}
 \usage{
-cvr(essential, N = NULL, alpha = 0.05, na.rm = FALSE, item_names = NULL)
+cvr(
+  essential,
+  N = NULL,
+  alpha = 0.05,
+  na.rm = FALSE,
+  item_names = NULL,
+  posterior = FALSE
+)
 }
 \arguments{
 \item{essential}{Numeric/integer vector of essential counts, or a matrix/data
@@ -24,13 +31,21 @@ calculated itemwise.}
 \item{item_names}{Optional item names for count-vector input. By default
 the names of \code{essential} are used when every count has a distinct,
 non-blank name, and \code{Item1}, \code{Item2}, and so on otherwise.}
+
+\item{posterior}{Add the posterior probability that more than half of
+experts would call each item essential, under two priors. Default
+\code{FALSE}. It is shown beside the exact test and decides nothing; see
+"Posterior probability" below.}
 }
 \value{
 A data.frame containing item, \code{ne}, effective \code{N}, CVR, exact
 \emph{p} value, critical essential count/CVR, and \code{pass}. With very few
 experts no count can reach \code{alpha} (4 of 4 gives \emph{p} = .0625), so the
 critical count and CVR are \code{NA} and \code{pass} is \code{FALSE}; the printout says
-so.
+so. With \code{posterior = TRUE} it also holds \code{post_jeffreys} and
+\code{post_uniform}, the posterior probability that more than half of experts
+would call the item essential under the Jeffreys prior and under the
+uniform prior; both are \code{NA} where no expert rated the item.
 It prints as a formatted table in APA style; the values themselves are
 unrounded, and \code{as.data.frame()} returns the plain data frame.
 }
@@ -48,14 +63,62 @@ exact binomial values, which are the ones used here, and showed that the
 step is not an anomaly: .78 is 8 of 9 and .75 is 7 of 8, the counts the
 exact test also requires.
 }
+\section{Posterior probability}{
+
+With \code{posterior = TRUE}, each item gets the probability that more than
+half of experts would call it essential, given the ratings. This is the
+model of Baghestani et al. (2019). Call \code{p} the proportion of experts who
+would call the item essential. Before the ratings, \code{p} follows a beta
+prior. After \code{ne} of \code{N} experts call the item essential, it follows
+Beta(\code{ne + a}, \code{N - ne + a}), and the probability is
+\code{1 - pbeta(.5, ne + a, N - ne + a)}. \code{N} counts the experts who rated the
+item, as everywhere in \code{cvr()}.
+
+The paper uses two priors meant to carry no information about the item,
+and both are reported. \code{post_jeffreys} uses the Jeffreys prior, Beta(0.5, 0.5),
+and is the one printed. \code{post_uniform} uses the uniform prior, Beta(1, 1).
+The printout says how far the probability moves from one prior to the
+other. The move is largest for small panels: 3 of 3 gives .967 under the
+Jeffreys prior and .938 under the uniform prior, so the prior alone moves
+the item across .95.
+
+The probability decides nothing. The rule Baghestani et al. propose
+passes an item when the probability is above .95. It is more lenient
+than the exact test this package uses (Ayre & Scally, 2014). Under either
+prior, the posterior probability that \code{p} is at most .5 is below the
+exact \emph{p} value for every count, so the rule is never stricter. For
+panels of 5 to 40 experts, at alpha = .05, it needs one expert fewer than
+the exact test at 16 panel sizes under the Jeffreys prior and at 14 under
+the uniform prior. It also passes 4 of 4 under either prior, and 3 of 3
+under the Jeffreys prior, where the exact test needs at least 5 experts.
+
+Their Table 1 has two errors, so the package computes every value and
+copies none. The exact-binomial column is one expert too low at every
+panel size: it gives the smallest \code{ne} with P(X > \code{ne}) at or below .05,
+where the test needs P(X >= \code{ne}). At 5 experts it gives 4, but 4 of 5
+has \emph{p} = .1875. And at 28 experts the uniform-prior column gives 18,
+where the rule gives 19: 18 of 28 leaves a probability of .068 that \code{p}
+is at most .5. Every other value in their two Bayesian columns matches.
+With the exact column corrected, their statement that the Bayesian
+values are equal to or greater than the exact ones is reversed.
+}
+
 \examples{
 cvr(essential = c(8, 10, 5), N = 12)
+
+# The posterior probability beside the exact test, for comparison.
+cvr(essential = c(3, 4, 9), N = c(3, 4, 10), posterior = TRUE)
 }
 \references{
 Ayre, C., & Scally, A. J. (2014). Critical values for Lawshe's content
 validity ratio: Revisiting the original methods of calculation.
 \emph{Measurement and Evaluation in Counseling and Development, 47}(1), 79–86.
 \doi{10.1177/0748175613513808}
+
+Baghestani, A. R., Ahmadi, F., Tanha, A., & Meshkat, M. (2019). Bayesian
+critical values for Lawshe's content validity ratio. \emph{Measurement and
+Evaluation in Counseling and Development, 52}(1), 69–73.
+\doi{10.1080/07481756.2017.1308227}
 
 Lawshe, C. H. (1975). A quantitative approach to content validity.
 \emph{Personnel Psychology, 28}(4), 563–575. \doi{10.1111/j.1744-6570.1975.tb01393.x}
