@@ -186,10 +186,8 @@ table keeps every value at full precision.
 In a narrow console, columns that do not fit are left out from the
 right, never the item, its decision or the statistic the decision rests
 on, and a line beneath the table names them and the call that shows
-them. If the table is still too wide, long item names are shortened in
-the middle, keeping their start and end, and a line says so. Names are
-shortened only when that makes the table fit and they stay distinct;
-otherwise the table prints wider than the console.
+them. A table with nothing it may leave out prints wider than the
+console.
 
 The status words read across this package and nomologR as follows (the
 same table is in
