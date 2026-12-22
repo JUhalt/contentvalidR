@@ -248,18 +248,19 @@
   }
   # Nothing left to drop and still too wide (long item names beside the
   # columns a decision rests on): the names are shortened in the middle,
-  # keeping their start and end, to no fewer than 12 columns, and only while
-  # they stay distinct.
+  # keeping their start and end, to no fewer than 12 columns. They are
+  # shortened only when that makes the table fit and the names stay
+  # distinct; otherwise they are printed in full, since a line still too
+  # wide wraps on the console all the same (#111).
   shortened <- FALSE
   if (total() > room && widths[1] > 12L) {
     names_now <- cells[[1]]
-    for (w in seq(max(12L, widths[1] - (total() - room)), widths[1] - 1L)) {
-      short <- .shorten_middle(names_now, w)
-      if (!anyDuplicated(short)) break
-    }
-    if (!anyDuplicated(short) && !identical(short, names_now)) {
+    short <- .shorten_middle(names_now, max(12L, widths[1] - (total() - room)))
+    short_width <- max(nchar(c(shown[1], short), type = "width"))
+    fits <- total() - widths[1] + short_width <= room
+    if (fits && !anyDuplicated(short) && !identical(short, names_now)) {
       cells[[1]] <- short
-      widths[1] <- max(nchar(c(shown[1], short), type = "width"))
+      widths[1] <- short_width
       shortened <- TRUE
     }
   }
@@ -278,6 +279,9 @@
                               right)))
   }
   cat(out, sep = "\n")
+  # The call a note points to is not split across lines when it fits on one
+  # (#111).
+  more <- .bind_call(more, room = .say_width() - indent)
   if (length(dropped)) {
     .say(paste0("Not shown for width: ", paste(dropped, collapse = ", "),
                 ". See ", more, " for every column."), indent = indent,
@@ -293,17 +297,38 @@
 .table_keep <- c("decision", "status", "result", "p", "omnibus p",
                  "contrast p", "F test", "met", "meets")
 
-# Text no wider than `w` columns: a longer string keeps its start and end,
-# joined by "...", so names that share an opening stay apart.
+# Text no wider than `w` console columns: a longer string keeps its start
+# and end, joined by "...", so names that share an opening stay apart.
+# Widths are display columns, so a wide (CJK) character counts as two.
 .shorten_middle <- function(x, w) {
   x <- as.character(x)
-  n <- nchar(x, type = "chars")
-  long <- !is.na(x) & n > w
+  long <- !is.na(x) & nchar(x, type = "width") > w
   keep <- max(2L, w - 3L)
   head <- ceiling(keep / 2)
   tail <- keep - head
-  x[long] <- paste0(substr(x[long], 1L, head), "...",
-                    substring(x[long], n[long] - tail + 1L))
+  x[long] <- vapply(x[long], function(s) {
+    ch <- strsplit(s, "", fixed = TRUE)[[1]]
+    cw <- nchar(ch, type = "width")
+    n_head <- sum(cumsum(cw) <= head)
+    n_tail <- sum(cumsum(rev(cw)) <= tail)
+    paste0(paste(ch[seq_len(n_head)], collapse = ""), "...",
+           paste(ch[length(ch) - rev(seq_len(n_tail)) + 1L], collapse = ""))
+  }, character(1), USE.NAMES = FALSE)
+  x
+}
+
+# The R calls in a pointer such as 'as.data.frame(x, component = "items")'
+# with their spaces made no-break, so that .say() never wraps inside one.
+# A parenthesis after a space, as in "x$table (one row per panel size)", is
+# prose and may wrap. A call wider than `room`, the line's width, is left
+# free to wrap, since bound it would run past the console.
+.bind_call <- function(x, room = Inf) {
+  calls <- gregexpr("[A-Za-z.][A-Za-z0-9._$]*\\([^()]*\\)", x)
+  regmatches(x, calls) <- lapply(regmatches(x, calls), function(m) {
+    fits <- nchar(m, type = "width") <= room
+    m[fits] <- gsub(" ", .nbsp, m[fits], fixed = TRUE)
+    m
+  })
   x
 }
 
