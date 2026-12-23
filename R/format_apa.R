@@ -251,8 +251,10 @@
   cells <- cells[!empty]
   heads <- heads[!empty]
   shown <- shown[!empty]
+  kept <- in_list(shown, keep)
   right <- vapply(cells, .looks_numeric, logical(1))
-  width_of <- function(v) if (length(v)) max(nchar(v, type = "width")) else 0L
+  # Every column has a cell: a table with no rows has already returned.
+  width_of <- function(v) max(nchar(v, type = "width"))
   widths <- pmax(nchar(shown, type = "width"), vapply(cells, width_of, 0L))
   room <- getOption("width", 80L)
   usual_gap <- gap
@@ -266,7 +268,7 @@
   named[shared] <- paste(shown[shared], "for", shown[shared - 1L])
   dropped <- character(0)
   while (total() > room) {
-    can_go <- which(seq_along(shown) > 1L & !in_list(shown, keep))
+    can_go <- which(seq_along(shown) > 1L & !kept)
     if (!length(can_go)) break
     j <- max(can_go)
     dropped <- c(named[j], dropped)
@@ -274,6 +276,7 @@
     heads <- heads[-j]
     shown <- shown[-j]
     named <- named[-j]
+    kept <- kept[-j]
     right <- right[-j]
     widths <- widths[-j]
   }
