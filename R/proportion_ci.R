@@ -56,8 +56,10 @@
 }
 
 # Equal-tailed limits of the Beta(x + a, n - x + a) posterior, with the end
-# rule of Brown, Cai, and DasGupta (2001): the lower limit is 0 when x = 0 and
-# the upper limit 1 when x = n. a = 0.5 is the Jeffreys prior, a = 1 uniform.
+# rule of Brown, Cai, and DasGupta (2001, Section 3.1.3, Equations 6 to 8):
+# the lower limit is 0 when x = 0 and the upper limit 1 when x = n. a = 0.5 is
+# the Jeffreys prior, a = 1 uniform. This is their unmodified interval, the
+# one they recommend, not the modified one of their Section 4.1.2.
 .beta_limits <- function(x, n, a, alpha) {
   low <- stats::qbeta(alpha / 2, x + a, n - x + a)
   high <- stats::qbeta(1 - alpha / 2, x + a, n - x + a)
@@ -105,8 +107,8 @@
     jeffreys = paste(
       "Jeffreys, the equal-tailed interval of the posterior under the",
       "Jeffreys prior, Beta(0.5, 0.5), with the lower limit 0 when no judge",
-      "agreed and the upper limit 1 when all did. Brown, Cai, and DasGupta",
-      "(2001) recommend it, with the Wilson interval, for small samples."
+      "agreed and the upper limit 1 when all did. Brown et al. (2001)",
+      "recommend it, with the Wilson interval, for samples of 40 or fewer."
     )
   )
   if (identical(method, "jeffreys") && !is.null(x)) {

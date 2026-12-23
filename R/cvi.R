@@ -58,13 +58,15 @@
 #'     Agresti and Coull (1998) show its coverage runs above the nominal level.
 #'   * `"jeffreys"`: the Jeffreys interval, the equal-tailed interval of the
 #'     posterior under the Jeffreys prior, Beta(0.5, 0.5), with the lower limit
-#'     0 when no expert agreed and the upper limit 1 when all did. Brown, Cai,
-#'     and DasGupta (2001) recommend it, with the Wilson interval, for small
-#'     samples. It is Bayesian and never the default; the printout names the
-#'     prior and how far the limits would move under a uniform prior,
-#'     Beta(1, 1). It is not stronger evidence than Wilson's: for panels of 5
-#'     to 20 and true proportions from .50 to .99, the two intervals have
-#'     about the same coverage on average, .95 to .96.
+#'     0 when no expert agreed and the upper limit 1 when all did (Brown et
+#'     al., 2001, Section 3.1.3). For samples of 40 or fewer, Brown et al.
+#'     found it comparable to the Wilson interval in coverage and length and
+#'     recommend either, so it is not stronger evidence than Wilson's. Both
+#'     have narrow dips in coverage for true proportions very near 0 or 1,
+#'     which Brown et al. remove with modified versions; contentvalidR gives
+#'     the unmodified intervals they recommend. It is Bayesian and never the
+#'     default; the printout names the prior and how far the limits would move
+#'     under a uniform prior, Beta(1, 1).
 #'   * `"none"`: no interval is computed, and the interval columns are `NA`.
 #' @param alpha Two-sided alpha level for the interval; `0.05` gives a 95%
 #'   interval.

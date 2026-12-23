@@ -1,7 +1,9 @@
 # The Jeffreys interval, an optional Bayesian interval for Psa and I-CVI
-# (#127). Brown, Cai, and DasGupta (2001, Section 4.1.2) define it as the
-# equal-tailed interval of the Beta(x + 1/2, n - x + 1/2) posterior, with the
-# lower limit 0 when x = 0 and the upper limit 1 when x = n.
+# (#127). Brown, Cai, and DasGupta (2001, Section 3.1.3, Equations 6 to 8)
+# define it as the equal-tailed interval of the Beta(x + 1/2, n - x + 1/2)
+# posterior, with the lower limit 0 when x = 0 and the upper limit 1 when
+# x = n. Their Section 4.1.2 modifies it near the ends; that version is not
+# offered.
 
 jf_cases <- rbind(expand.grid(x = 0:6, n = 6), expand.grid(x = 0:10, n = 10))
 
@@ -22,6 +24,22 @@ test_that("Jeffreys limits are the Beta(x + .5, n - x + .5) quantiles", {
   expect_equal(round(c(ci$low, ci$high), 4), c(0.3942, 0.9073))
 })
 
+test_that("Jeffreys limits match Table 5 of Brown et al. (2001)", {
+  # 95% limits printed to three places in their Table 5, page 109. All 252
+  # rows of the table (n = 7 to 30) agree with these limits to within .00055;
+  # where the third place differs, the exact limit lies within .00005 of a
+  # rounding boundary. These rows agree to three places.
+  tab <- data.frame(
+    x =    c(0,     3,     0,     5,     13,    1),
+    n =    c(10,    10,    20,    20,    30,    7),
+    low =  c(0,     0.093, 0,     0.102, 0.269, 0.016),
+    high = c(0.217, 0.606, 0.117, 0.464, 0.610, 0.501)
+  )
+  ci <- contentvalidR:::.proportion_ci(tab$x, tab$n, "jeffreys")
+  expect_equal(round(ci$low, 3), tab$low)
+  expect_equal(round(ci$high, 3), tab$high)
+})
+
 test_that("Jeffreys intervals stay in [0, 1] and contain the estimate", {
   ci <- contentvalidR:::.proportion_ci(jf_cases$x, jf_cases$n, "jeffreys")
   p <- jf_cases$x / jf_cases$n
@@ -33,7 +51,8 @@ test_that("Jeffreys intervals stay in [0, 1] and contain the estimate", {
 test_that("the note names the prior, the source, and the sensitivity", {
   note <- contentvalidR:::.proportion_ci_note("jeffreys", 0.05, c(3, 5), c(6, 6))
   expect_match(note, "Beta(0.5, 0.5)", fixed = TRUE)
-  expect_match(note, "Brown, Cai, and DasGupta (2001)", fixed = TRUE)
+  expect_match(note, "Brown et al. (2001)", fixed = TRUE)
+  expect_match(note, "40 or fewer", fixed = TRUE)
   expect_match(note, "uniform prior, Beta(1, 1)", fixed = TRUE)
   # The largest shift, computed independently.
   x <- c(3, 5); n <- c(6, 6)
