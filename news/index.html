@@ -73,6 +73,22 @@
 <code><a href="../reference/sort_validity.html">sort_validity()</a></code> and <code><a href="../reference/compute_psa.html">compute_psa()</a></code> gain the same <code>posterior</code> option: the probability that more than half of judges would assign an item to its target construct. It is a contentvalidR extension of the same model, and the output and the help label it as one. It is always for .5, the default <code>p0</code> of the exact test, and decides nothing (<a href="https://github.com/JUhalt/contentvalidR/issues/127" class="external-link">#127</a>).</li>
 </ul></div>
 <div class="section level3">
+<h3 id="tables-in-a-narrow-console-development-version">Tables in a narrow console<a class="anchor" aria-label="anchor" href="#tables-in-a-narrow-console-development-version"></a></h3>
+<p>contentvalidR and nomologR now follow one written rule for a table wider than the console (<a href="https://github.com/JUhalt/contentvalidR/issues/111" class="external-link">#111</a>). It changes only what a narrow console shows; no value or decision changes.</p>
+<ul><li>A table never leaves out its decision or what the decision is read from: its test, or its count and the criterion the count is compared with. A table that makes no decision keeps the statistic it reports. These tables changed:
+<ul><li>
+<code><a href="../reference/cvi.html">cvi()</a></code> keeps I-CVI;</li>
+<li>the earlier methods beside a decision (<code>legacy = TRUE</code>) keep the CVR or Csv, and the cuts, that their verdicts are read from;</li>
+<li>
+<code><a href="../reference/domain_validity.html">domain_validity()</a></code> keeps the count and the two shares its flags read;</li>
+<li>two-by-two and cross-tabulated tables keep every column. When their headings are too wide, a column is headed by its category alone, and a line above the table names the variable.</li>
+</ul></li>
+<li>Once columns have been left out, the rest are spaced two apart again if they then fit.</li>
+<li>A column that is empty everywhere is dropped unless it is a decisive test whose “–” a note explains. Before, every column a table kept for width was also kept when empty.</li>
+<li>A table with no rows prints no table. A component filtered to no rows says “The table has no rows.” where it printed a heading line alone.</li>
+<li>The items whose status changes when one judge is removed print as sentences when their table would not fit the console. Before, a narrow console printed the table without the judges’ names.</li>
+</ul></div>
+<div class="section level3">
 <h3 id="bug-fixes-development-version">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-development-version"></a></h3>
 <p>Four faults in the tables printed in a narrow console, found by the nomologR maintainers (<a href="https://github.com/JUhalt/contentvalidR/issues/111" class="external-link">#111</a>).</p>
 <ul><li>When shortened item names would not fit the console, or would read alike, a table shortened them anyway and said “Long names are shortened in the middle to fit”. The names are now shortened only when the table then fits, and the line is printed only then.</li>

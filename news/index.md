@@ -56,6 +56,37 @@ old value ([\#111](https://github.com/JUhalt/contentvalidR/issues/111)).
   test, and decides nothing
   ([\#127](https://github.com/JUhalt/contentvalidR/issues/127)).
 
+### Tables in a narrow console
+
+contentvalidR and nomologR now follow one written rule for a table wider
+than the console
+([\#111](https://github.com/JUhalt/contentvalidR/issues/111)). It
+changes only what a narrow console shows; no value or decision changes.
+
+- A table never leaves out its decision or what the decision is read
+  from: its test, or its count and the criterion the count is compared
+  with. A table that makes no decision keeps the statistic it reports.
+  These tables changed:
+  - [`cvi()`](https://juhalt.github.io/contentvalidR/reference/cvi.md)
+    keeps I-CVI;
+  - the earlier methods beside a decision (`legacy = TRUE`) keep the CVR
+    or Csv, and the cuts, that their verdicts are read from;
+  - [`domain_validity()`](https://juhalt.github.io/contentvalidR/reference/domain_validity.md)
+    keeps the count and the two shares its flags read;
+  - two-by-two and cross-tabulated tables keep every column. When their
+    headings are too wide, a column is headed by its category alone, and
+    a line above the table names the variable.
+- Once columns have been left out, the rest are spaced two apart again
+  if they then fit.
+- A column that is empty everywhere is dropped unless it is a decisive
+  test whose “–” a note explains. Before, every column a table kept for
+  width was also kept when empty.
+- A table with no rows prints no table. A component filtered to no rows
+  says “The table has no rows.” where it printed a heading line alone.
+- The items whose status changes when one judge is removed print as
+  sentences when their table would not fit the console. Before, a narrow
+  console printed the table without the judges’ names.
+
 ### Bug fixes
 
 Four faults in the tables printed in a narrow console, found by the
