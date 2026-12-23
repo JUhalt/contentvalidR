@@ -454,7 +454,9 @@ print.contentvalid_gtheory <- function(x, digits = 2, ...) {
                      `% of total` = formatC(.half_up(vc$percent, 1),
                                             format = "f", digits = 1),
                      stringsAsFactors = FALSE, check.names = FALSE)
-  .print_table(show, more = "x$variance_components")
+  # No decision: the estimate is the statistic the table reports (#111).
+  .print_table(show, keep = c(.table_keep, "estimate"),
+               more = "x$variance_components")
   cat("\n")
   .say("MS: mean square.",
        "Estimate: the ANOVA estimate of each variance component. Used: the",
@@ -464,7 +466,7 @@ print.contentvalid_gtheory <- function(x, digits = 2, ...) {
   if (nrow(x$judges_needed)) {
     .section("Judges needed to reach each coefficient")
     .print_table(.judges_needed_table(x$judges_needed, digits),
-                 more = "x$judges_needed")
+                 keep = c(.table_keep, "relative (G)"), more = "x$judges_needed")
     if (anyNA(unlist(x$judges_needed[c("n_judges_relative",
                                        "n_judges_absolute")]))) {
       vc_item <- x$variance_components$variance[

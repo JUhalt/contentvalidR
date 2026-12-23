@@ -41,6 +41,9 @@ as.data.frame.contentvalid_component <- function(x, ...) {
   .print_header(x, title[1])
   for (line in title[-1]) .say(line)
   cat("\n")
+  # A table with no rows, such as a component filtered to none, prints no
+  # table and says so (#111).
+  if (!NROW(x)) .say("The table has no rows.")
   .print_table(build(), keep = c(.table_keep, keep))
   notes <- notes[!is.na(notes) & nzchar(notes)]
   on.exit(.closing(pointer = "See as.data.frame(x) for the unrounded values."),
@@ -342,7 +345,8 @@ print.contentvalid_colquitt <- function(x, digits = 2, ...) {
                  benchmarks = x$benchmark_label,
                  stringsAsFactors = FALSE)
     },
-    notes = if ("note" %in% names(x)) unique(x$note)
+    notes = if ("note" %in% names(x)) unique(x$note),
+    keep = "value"
   )
 }
 
@@ -361,7 +365,8 @@ print.contentvalid_colquitt_norms <- function(x, digits = 2, ...) {
     },
     notes = paste("A scale-level mean at or above a band's minimum falls in that",
                   "band. The bands are percentiles of published scales, not",
-                  "validity cutoffs.")
+                  "validity cutoffs."),
+    keep = "minimum"
   )
 }
 
@@ -408,7 +413,7 @@ print.contentvalid_binom <- function(x, digits = 2, ...) {
 .print_two_by_two <- function(tab, title, x, digits, extra = NULL) {
   .print_header(x, title)
   cat("\n")
-  .print_table(.table_frame(tab))
+  .print_cross_tab(tab)
   cat("\n")
   # APA reports a chi-square test of association with its degrees of freedom
   # and the sample size. Objects saved before `n` existed take it from the

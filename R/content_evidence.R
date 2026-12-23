@@ -398,12 +398,7 @@ content_evidence <- function(..., keep = "Supported") {
 # Whether the evidence table fits the console with its stage columns headed
 # by the stages' names, at the tightest spacing .print_table() uses before it
 # leaves a column out.
-.evidence_names_fit <- function(tab) {
-  width <- vapply(seq_along(tab), function(j) {
-    max(nchar(c(names(tab)[j], as.character(tab[[j]])), type = "width"))
-  }, numeric(1))
-  2 + sum(width) + length(width) - 1 <= getOption("width", 80L)
-}
+.evidence_names_fit <- function(tab) .fits_console(tab)
 
 # What the handoffs do with the items no stage decided on, said once: a
 # stage's handoff carries an item it only described only when `keep` asks for
@@ -515,6 +510,9 @@ print.contentvalid_evidence <- function(x, ...) {
   numbered <- !.evidence_names_fit(tab) && any(name_wider)
   heads <- if (numbered) as.character(seq_len(ns)) else stage_names
   names(tab)[seq_len(ns) + 1L] <- heads
+  # The result names the stages that held an item back ("Held back: 2"), so
+  # it states what it was read from, and a narrow console may leave out a
+  # stage's column (#111).
   shown <- .print_table(tab, as_is = heads)
 
   if (.show_key()) {

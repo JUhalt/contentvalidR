@@ -210,7 +210,8 @@ print.contentvalid_expert_power <- function(x, digits = 2, ...) {
       .fmt(sel$power[match(sizes, sel$n_experts)], digits)
   }
   .section("Probability that an item clears the criterion")
-  .print_table(tab)
+  # No decision: the count required is what the table reports (#111).
+  .print_table(tab, keep = c(.table_keep, "required"))
   cat("\n")
   .say(paste0(
     if (st$response_rate >= 1) {

@@ -1138,10 +1138,16 @@ error in the last place. Four small faults were:
       break inside a call, and an out-of-date vignette sentence
       ([#133](https://github.com/JUhalt/contentvalidR/pull/133), part of
       [#111](https://github.com/JUhalt/contentvalidR/issues/111)).
+- [x] One written rule for tables in a narrow console, shared with nomologR:
+      the maintainer's decisions (a) to (i) of 2026-12-23
+      ([#137](https://github.com/JUhalt/contentvalidR/pull/137), closing
+      [#111](https://github.com/JUhalt/contentvalidR/issues/111)). nomologR
+      adopts it in its release after 1.0.1
+      ([nomologR#198](https://github.com/JUhalt/nomologR/issues/198)).
 
 ## v1.3.0 - Optional Bayesian summaries of counts
 
-**Status:** In progress
+**Status:** Complete on master (2026-12-23)
 **Version:** `1.3.0`
 **Milestone:** [v1.3.0](https://github.com/JUhalt/contentvalidR/milestone/11)
 
@@ -1151,11 +1157,11 @@ Closed-form summaries in base R, scoped in
 and its sensitivity to it. Bayesian measurement models stay in nomologR
 ([nomologR#192](https://github.com/JUhalt/nomologR/issues/192)).
 
-- [ ] The Jeffreys interval as an option for Psa and I-CVI (Brown et al., 2001).
-      Built in draft [#134](https://github.com/JUhalt/contentvalidR/pull/134),
-      held until the paper is read in full (it could not be fetched on
-      2026-12-22) and nomologR confirms it reads the new `interval_method`
-      label.
+- [x] The Jeffreys interval as an option for Psa and I-CVI (Brown et al., 2001),
+      read in full and checked against all 252 rows of its Table 5
+      ([#134](https://github.com/JUhalt/contentvalidR/pull/134)). nomologR
+      reads the handoff's `interval_method` as free text, so the new label
+      needs no change there.
 - [x] The posterior probability behind a CVR (Baghestani et al., 2019), read in
       full, beside the exact test and never in place of it
       ([#135](https://github.com/JUhalt/contentvalidR/pull/135)). Their rule is

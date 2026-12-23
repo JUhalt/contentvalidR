@@ -232,7 +232,7 @@ test_that("a table with no columns prints nothing", {
   expect_identical(res$value, character(0))
 })
 
-test_that("a component filtered to no rows prints its headings alone", {
+test_that("a component filtered to no rows says so and prints no table", {
   x <- ioc(data.frame(item = "I1", judge = rep(1:3, 2),
                       objective = rep(c("A", "B"), each = 3),
                       score = c(1, 1, 1, 0, -1, 0)))
@@ -240,7 +240,9 @@ test_that("a component filtered to no rows prints its headings alone", {
   expect_s3_class(none, "contentvalid_ioc")
   expect_identical(nrow(none), 0L)
   out <- utils::capture.output(print(none))
-  expect_true("  Item  Objective  Experts  Mean  IOC" %in% out)
+  # A table with no rows prints nothing, and the caller says why (#111).
+  expect_true("The table has no rows." %in% out)
+  expect_false(any(grepl("^  Item ", out)))
   expect_false(any(grepl("^  I1", out)))
 })
 

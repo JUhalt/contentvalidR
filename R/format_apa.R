@@ -189,43 +189,76 @@
 }
 
 # Prints a table of already-formatted text in the style shared with
-# nomologR: indented two spaces, text left-aligned and numbers right-aligned,
-# headings in sentence case (standard abbreviations kept). Two columns may
-# share a heading, such as "95% CI" after each of two estimates. A column
-# empty in every row is dropped, except the status and the tests a decision
-# rests on, whose "--" the notes explain (`keep`, matched in any case). A
-# table wider than the console tightens its columns, then drops trailing
-# ones, never the stub or a `keep` column, and names them, a shared heading
-# after the estimate it follows, with the call that shows them (`more`).
+# nomologR, under the narrow-console rule the two packages agreed (#111):
+#
+# 1. Layout. Indented two spaces, columns two spaces apart, text left-aligned
+#    and numbers right-aligned. Intervals ("[.12, .34]"), counts ("18/20"),
+#    percentages and "< .001" are numbers. Headings are in sentence case; a
+#    symbol lowercase by convention (p, n, df, r) keeps its case, and a
+#    heading that is data, such as an item ID, is printed as given (`as_is`).
+#    Two columns may share a heading, such as "95% CI" after each of two
+#    estimates. A table with no rows prints nothing: the caller says why.
+# 2. Empty columns. A column whose every cell is blank or the missing mark is
+#    dropped, except the stub and the columns in `keep_empty`: the decisive
+#    tests whose "--" a note explains.
+# 3. Width. The console's width, getOption("width"), with no floor.
+# 4. A table wider than the console tightens its gaps to one space, then
+#    drops columns from the right, never the stub or a `keep` column (matched
+#    to the printed heading in any case), and widens its gaps again if what
+#    is left fits with them.
+# 5. `keep` holds what a reader needs to check the decision: the decision or
+#    status, and what it is read from, whether its test (with the statistic
+#    and df an APA results table reports beside a p, so that a p never stands
+#    without its test) or its count and the criterion the count is compared
+#    with. A decision that names what it was read from, as the evidence
+#    table's "Held back: 2" does, needs nothing more. A table that makes no
+#    decision keeps the statistic it reports.
+# 6. Still too wide with nothing left to drop: the stub's names are shortened
+#    in the middle, keeping their start and end, to no fewer than 12 columns,
+#    but only if the table then fits and the names stay distinct; otherwise
+#    they print in full and the lines wrap. A table may use its own fallback
+#    instead: the evidence table numbers its stages, a cross-tabulation names
+#    its column variable once (.print_cross_tab()), and the items that change
+#    without one judge become sentences.
+# 7. The note: "Not shown for width: A, B. See <call> for every column.", a
+#    column that shares its heading named after the one it follows ("95% CI
+#    for V"). Each name, and the call (`more`), is kept on one line when it
+#    fits on one.
+#
 # Returns the headings it printed, invisibly, so a key can leave out a
 # column that was not shown.
 .print_table <- function(tab, keep = .table_keep, more = "as.data.frame(x)",
-                         indent = 2L, gap = 2L, as_is = character(0)) {
+                         indent = 2L, gap = 2L, as_is = character(0),
+                         keep_empty = .table_keep) {
   tab <- as.data.frame(tab, stringsAsFactors = FALSE, check.names = FALSE)
-  if (!ncol(tab)) return(invisible(character(0)))
+  if (!ncol(tab) || !nrow(tab)) return(invisible(character(0)))
   heads <- names(tab)
-  kept <- function(h) tolower(h) %in% tolower(keep)
+  # A heading that is data, such as an item ID or a round label, is printed
+  # as given (`as_is`); `keep` and `keep_empty` name printed headings.
+  shown <- ifelse(heads %in% as_is, heads, .sentence_case(heads))
+  in_list <- function(h, list) tolower(h) %in% tolower(list)
   cells <- lapply(tab, function(v) {
     v <- as.character(v)
     v[is.na(v)] <- .missing_mark
     v
   })
-  # Empty everywhere: nothing a reader can use. The stub and the status stay.
-  empty <- vapply(cells, function(v) {
-    length(v) > 0L && all(v %in% c("", .missing_mark))
-  }, logical(1))
+  # Empty everywhere: nothing a reader can use. The stub stays, and so does
+  # a decisive test whose "--" the notes explain.
+  empty <- vapply(cells, function(v) all(v %in% c("", .missing_mark)),
+                  logical(1))
   empty[1L] <- FALSE
-  empty[kept(heads)] <- FALSE
+  empty[in_list(shown, keep_empty)] <- FALSE
   cells <- cells[!empty]
   heads <- heads[!empty]
-  # A heading that is data, such as an item ID or a round label, is printed
-  # as given (`as_is`).
-  shown <- ifelse(heads %in% as_is, heads, .sentence_case(heads))
+  shown <- shown[!empty]
+  kept <- in_list(shown, keep)
   right <- vapply(cells, .looks_numeric, logical(1))
-  width_of <- function(v) if (length(v)) max(nchar(v, type = "width")) else 0L
+  # Every column has a cell: a table with no rows has already returned.
+  width_of <- function(v) max(nchar(v, type = "width"))
   widths <- pmax(nchar(shown, type = "width"), vapply(cells, width_of, 0L))
   room <- getOption("width", 80L)
-  total <- function() indent + sum(widths) + gap * (length(widths) - 1L)
+  usual_gap <- gap
+  total <- function(g = gap) indent + sum(widths) + g * (length(widths) - 1L)
   # Tighter columns before fewer columns.
   if (total() > room && gap > 1L) gap <- 1L
   # A column left out is named by its heading, or, where two share one,
@@ -235,7 +268,7 @@
   named[shared] <- paste(shown[shared], "for", shown[shared - 1L])
   dropped <- character(0)
   while (total() > room) {
-    can_go <- which(seq_along(heads) > 1L & !kept(heads))
+    can_go <- which(seq_along(shown) > 1L & !kept)
     if (!length(can_go)) break
     j <- max(can_go)
     dropped <- c(named[j], dropped)
@@ -243,9 +276,12 @@
     heads <- heads[-j]
     shown <- shown[-j]
     named <- named[-j]
+    kept <- kept[-j]
     right <- right[-j]
     widths <- widths[-j]
   }
+  # The columns left may fit with the usual gaps again.
+  if (length(dropped) && total(usual_gap) <= room) gap <- usual_gap
   # Nothing left to drop and still too wide (long item names beside the
   # columns a decision rests on): the names are shortened in the middle,
   # keeping their start and end, to no fewer than 12 columns. They are
@@ -283,6 +319,9 @@
   # (#111).
   more <- .bind_call(more, room = .say_width() - indent)
   if (length(dropped)) {
+    # So is each name it gives, such as "95% CI for V".
+    fits <- nchar(dropped, type = "width") <= .say_width() - indent
+    dropped[fits] <- gsub(" ", .nbsp, dropped[fits], fixed = TRUE)
     .say(paste0("Not shown for width: ", paste(dropped, collapse = ", "),
                 ". See ", more, " for every column."), indent = indent,
          exdent = indent)
@@ -292,6 +331,16 @@
                 " for them in full."), indent = indent, exdent = indent)
   }
   invisible(heads)
+}
+
+# Whether a table fits the console at the tightest spacing .print_table()
+# uses before it leaves a column out: indented two, columns one space apart.
+# A table with its own fallback (rule 6 above) asks this first.
+.fits_console <- function(tab, indent = 2L) {
+  width <- vapply(seq_along(tab), function(j) {
+    max(nchar(c(names(tab)[j], as.character(tab[[j]])), type = "width"))
+  }, numeric(1))
+  indent + sum(width) + length(width) - 1 <= getOption("width", 80L)
 }
 
 .table_keep <- c("decision", "status", "result", "p", "omnibus p",
@@ -346,7 +395,7 @@
 # A contingency table as a printable frame: the row variable's categories in
 # the stub, one column per category of the column variable, headed with its
 # name ("Actual: Retain").
-.table_frame <- function(tab) {
+.table_frame <- function(tab, prefix = TRUE) {
   tab <- as.table(tab)
   dn <- dimnames(tab)
   vars <- names(dn)
@@ -354,10 +403,24 @@
   out <- data.frame(stub = dn[[1]], stringsAsFactors = FALSE)
   names(out) <- if (nzchar(vars[1])) vars[1] else " "
   for (j in seq_along(dn[[2]])) {
-    head <- if (nzchar(vars[2])) paste0(vars[2], ": ", dn[[2]][j]) else dn[[2]][j]
+    head <- if (prefix && nzchar(vars[2])) paste0(vars[2], ": ", dn[[2]][j]) else dn[[2]][j]
     out[[head]] <- format(as.vector(tab[, j]), trim = TRUE)
   }
   out
+}
+
+# Prints a contingency table. Every cell is the result, so no column is
+# dropped for width (#111). Its own fallback (rule 6 above .print_table()):
+# when columns headed "Actual: Retain" do not fit, they are headed by the
+# category alone, and a line above the table names the column variable once.
+.print_cross_tab <- function(tab) {
+  frame <- .table_frame(tab)
+  var <- names(dimnames(as.table(tab)))[2]
+  if (!.fits_console(frame) && length(var) && !is.na(var) && nzchar(var)) {
+    frame <- .table_frame(tab, prefix = FALSE)
+    cat("  Columns: ", .sentence_case(var), "\n", sep = "")
+  }
+  .print_table(frame, keep = names(frame))
 }
 
 # A heading in sentence case: "item" becomes "Item", "mean Psa" becomes

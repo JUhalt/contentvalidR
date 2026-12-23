@@ -109,12 +109,15 @@ be computed prints as `--`, and the printout says why. The `results` table
 keeps every value at full precision.
 
 In a narrow console, columns that do not fit are left out from the right,
-never the item, its decision or the statistic the decision rests on, and a
-line beneath the table names them and the call that shows them. If the table
-is still too wide, long item names are shortened in the middle, keeping their
-start and end, and a line says so. Names are shortened only when that makes
-the table fit and they stay distinct; otherwise the table prints wider than
-the console.
+and a line beneath the table names them and the call that shows them. A table
+never leaves out the item, its decision, or what the decision is read from:
+its test, or its count and the criterion the count is compared with. A table
+that makes no decision keeps the statistic it reports. So the relevance table
+may leave out Aiken's V but never the I-CVI that its decision reads. If the
+table is still too wide, long item names are shortened in the middle, keeping
+their start and end, and a line says so. Names are shortened only when that
+makes the table fit and they stay distinct; otherwise the table prints wider
+than the console. nomologR follows the same rule.
 
 The status words read across this package and nomologR as follows (the same
 table is in `?contentvalidR`):
