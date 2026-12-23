@@ -607,15 +607,14 @@ judge_validity <- function(ratings,
   )
 }
 
-# Prints that table, or one wrapped sentence for each item when long judge
-# names would push a row past the console width.
+# Prints that table, or one wrapped sentence for each item when the table
+# would not fit the console: long judge names, or a narrow console. The
+# judges named are the point of the table, so it is never printed without
+# them (#111).
 .print_fragile_items <- function(items) {
   tab <- .fragile_items_table(items)
-  widths <- vapply(names(tab), function(nm) {
-    max(nchar(c(nm, tab[[nm]])))
-  }, numeric(1))
-  if (sum(widths) + length(widths) <= 78) {
-    .print_table(tab)
+  if (.fits_console(tab)) {
+    .print_table(tab, keep = names(tab))
     return(invisible(NULL))
   }
   for (i in seq_len(nrow(tab))) {
@@ -924,6 +923,7 @@ print.summary.contentvalid_judge <- function(x, digits = 2, ...) {
   if (nrow(gt$judges_needed) && !identical(gt$status, "Insufficient data")) {
     .section("Judges needed to reach each coefficient")
     .print_table(.judges_needed_table(gt$judges_needed, digits),
+                 keep = c(.table_keep, "relative (G)"),
                  more = "x$gtheory$judges_needed")
   }
 

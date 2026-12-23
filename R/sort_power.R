@@ -95,7 +95,8 @@ print.contentvalid_sort_power <- function(x, digits = 2, ...) {
   }
   cat("\n")
   # A power column left out for width is in x$table as rows, not as a column.
-  .print_table(tab, more = "x$table (one row per panel size and rate)")
+  .print_table(tab, keep = c(.table_keep, "required"),
+               more = "x$table (one row per panel size and rate)")
   cat("\n")
   .say("Required: target assignments an item needs to be retained. Minimum",
        "Psa: the same as a proportion (Psa = proportion of substantive",

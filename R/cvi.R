@@ -219,7 +219,8 @@ print.contentvalid_cvi <- function(x, digits = 2, ...) {
   }
   tab$Pc <- .fmt_p(it$Pc)
   tab$kappa <- .fmt(it$kappa_mod, digits)
-  .print_table(tab, more = "x$item_level")
+  # The table makes no decision, so it keeps the statistic it reports (#111).
+  .print_table(tab, keep = c(.table_keep, "I-CVI"), more = "x$item_level")
   cat("\n")
   .say("Agree: experts rating the item relevant, out of those who rated it.",
        "Pc: the probability that this many experts would agree by chance.",

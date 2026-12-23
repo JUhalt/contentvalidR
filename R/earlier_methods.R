@@ -268,9 +268,10 @@
     abs(ext_cut - .yao_cut) > 1e-9
   if (show_ext) tab$`extension*` <- .verdict(it$extension_meets)
   # Each earlier rule's verdict is the point of the table, so a narrow console
-  # loses the cut columns first.
+  # keeps it and what it is read from, Csv and the A&G cut, and loses Psa
+  # first (#111).
   .print_table(tab, keep = c(.table_keep, "A&G (1991)", "Yao et al. (2008)",
-                             "extension*"),
+                             "extension*", "Csv", "A&G critical"),
                more = "x$details$earlier_methods$items")
   cat("\n")
 
@@ -367,7 +368,9 @@
   }
   tab$`Lawshe (1975)` <- .verdict(it$lawshe_meets)
   tab$`Wilson et al. (2012)` <- .verdict(it$wilson_meets)
-  .print_table(tab, keep = c(.table_keep, "Lawshe (1975)", "Wilson et al. (2012)"),
+  # Both verdicts are read from the CVR and their minimums (#111).
+  .print_table(tab, keep = c(.table_keep, "Lawshe (1975)", "Wilson et al. (2012)",
+                             "CVR", "Lawshe min", "Wilson min"),
                more = "x$details$earlier_methods$items")
   cat("\n")
 

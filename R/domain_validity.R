@@ -433,7 +433,8 @@ print.contentvalid_domain <- function(x, digits = 2, ...) {
                      items = r$n_items, share = pct(r$share),
                      expected = pct(r$expected_share),
                      stringsAsFactors = FALSE, check.names = FALSE)
-  .print_table(show)
+  # The flags are read from the count and the two shares (#111).
+  .print_table(show, keep = c(.table_keep, "items", "share", "expected"))
 
   if (!isTRUE(s$domain_supplied)) {
     cat("\n")

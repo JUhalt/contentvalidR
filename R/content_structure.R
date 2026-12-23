@@ -450,7 +450,7 @@ print.contentvalid_structure <- function(x, digits = 2, ...) {
 
   if (!is.null(x$cross_tab)) {
     .section("Blueprint cell by recovered cluster (counts of items)")
-    .print_table(.table_frame(x$cross_tab))
+    .print_cross_tab(x$cross_tab)
     cat("\n")
     .say("Adjusted Rand index:",
          if (is.na(x$adjusted_rand)) "not defined" else
