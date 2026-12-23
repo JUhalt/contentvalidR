@@ -39,7 +39,7 @@ expert_validity(
   na.rm = FALSE,
   target_col = "target_objective",
   ioc_cut = 0.7,
-  proportion_ci = c("wilson", "agresti_coull", "exact", "none"),
+  proportion_ci = c("wilson", "agresti_coull", "exact", "jeffreys", "none"),
   agreement = c("krippendorff", "ac1", "none"),
   agreement_level = c("ordinal", "nominal", "interval"),
   agreement_B = 1000,
@@ -112,8 +112,8 @@ expert_validity(
 - proportion_ci:
 
   Interval method for I-CVI in relevance mode: `"wilson"` (default),
-  `"agresti_coull"`, `"exact"`, or `"none"`. The interval uses the same
-  `alpha` as Aiken's V. See `ci` in
+  `"agresti_coull"`, `"exact"`, `"jeffreys"`, or `"none"`. The interval
+  uses the same `alpha` as Aiken's V. See `ci` in
   [`cvi()`](https://juhalt.github.io/contentvalidR/reference/cvi.md) for
   the methods and the evidence for each.
 

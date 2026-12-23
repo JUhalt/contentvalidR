@@ -81,7 +81,7 @@ finite set of judges, so an interval is reported alongside it; see <code>ci</cod
 <span>  rater_col <span class="op">=</span> <span class="st">"rater"</span>,</span>
 <span>  assigned_col <span class="op">=</span> <span class="st">"assigned_construct"</span>,</span>
 <span>  target_col <span class="op">=</span> <span class="st">"target_construct"</span>,</span>
-<span>  ci <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"wilson"</span>, <span class="st">"agresti_coull"</span>, <span class="st">"exact"</span>, <span class="st">"none"</span><span class="op">)</span>,</span>
+<span>  ci <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"wilson"</span>, <span class="st">"agresti_coull"</span>, <span class="st">"exact"</span>, <span class="st">"jeffreys"</span>, <span class="st">"none"</span><span class="op">)</span>,</span>
 <span>  alpha <span class="op">=</span> <span class="fl">0.05</span>,</span>
 <span>  posterior <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
@@ -103,8 +103,8 @@ rater, assigned construct, and intended target construct.</p></dd>
 <dt id="arg-ci">ci<a class="anchor" aria-label="anchor" href="#arg-ci"></a></dt>
 <dd><p>Interval method for Psa: <code>"wilson"</code> (default), the score interval
 of Wilson (1927); <code>"agresti_coull"</code>, the adjusted Wald interval of Agresti
-and Coull (1998); <code>"exact"</code>, the Clopper and Pearson (1934) interval; or
-<code>"none"</code>. Newcombe (1998) compared seven methods and recommends score
+and Coull (1998); <code>"exact"</code>, the Clopper and Pearson (1934) interval;
+<code>"jeffreys"</code>, the Jeffreys interval of Brown et al. (2001); or <code>"none"</code>. Newcombe (1998) compared seven methods and recommends score
 intervals over the Wald interval; the evidence for each is described
 under <code>ci</code> in <code><a href="cvi.html">cvi()</a></code>.</p></dd>
 
@@ -148,6 +148,9 @@ their substantive validities. <em>Journal of Applied Psychology, 76</em>(5),
 critical values for Lawshe's content validity ratio. <em>Measurement and
 Evaluation in Counseling and Development, 52</em>(1), 69–73.
 <a href="https://doi.org/10.1080/07481756.2017.1308227" class="external-link">doi:10.1080/07481756.2017.1308227</a></p>
+<p>Brown, L. D., Cai, T. T., &amp; DasGupta, A. (2001). Interval estimation for a
+binomial proportion. <em>Statistical Science, 16</em>(2), 101–133.
+<a href="https://doi.org/10.1214/ss/1009213286" class="external-link">doi:10.1214/ss/1009213286</a></p>
 <p>Clopper, C. J., &amp; Pearson, E. S. (1934). The use of confidence or fiducial
 limits illustrated in the case of the binomial. <em>Biometrika, 26</em>(4),
 404–413. <a href="https://doi.org/10.1093/biomet/26.4.404" class="external-link">doi:10.1093/biomet/26.4.404</a></p>

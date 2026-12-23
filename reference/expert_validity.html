@@ -122,7 +122,7 @@ which would say the experts had disagreed.</p>
 <span>  na.rm <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  target_col <span class="op">=</span> <span class="st">"target_objective"</span>,</span>
 <span>  ioc_cut <span class="op">=</span> <span class="fl">0.7</span>,</span>
-<span>  proportion_ci <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"wilson"</span>, <span class="st">"agresti_coull"</span>, <span class="st">"exact"</span>, <span class="st">"none"</span><span class="op">)</span>,</span>
+<span>  proportion_ci <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"wilson"</span>, <span class="st">"agresti_coull"</span>, <span class="st">"exact"</span>, <span class="st">"jeffreys"</span>, <span class="st">"none"</span><span class="op">)</span>,</span>
 <span>  agreement <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"krippendorff"</span>, <span class="st">"ac1"</span>, <span class="st">"none"</span><span class="op">)</span>,</span>
 <span>  agreement_level <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"ordinal"</span>, <span class="st">"nominal"</span>, <span class="st">"interval"</span><span class="op">)</span>,</span>
 <span>  agreement_B <span class="op">=</span> <span class="fl">1000</span>,</span>
@@ -194,7 +194,8 @@ package does not do.</p></dd>
 
 <dt id="arg-proportion-ci">proportion_ci<a class="anchor" aria-label="anchor" href="#arg-proportion-ci"></a></dt>
 <dd><p>Interval method for I-CVI in relevance mode:
-<code>"wilson"</code> (default), <code>"agresti_coull"</code>, <code>"exact"</code>, or <code>"none"</code>. The
+<code>"wilson"</code> (default), <code>"agresti_coull"</code>, <code>"exact"</code>, <code>"jeffreys"</code>, or
+<code>"none"</code>. The
 interval uses the same <code>alpha</code> as Aiken's V. See <code>ci</code> in <code><a href="cvi.html">cvi()</a></code> for the
 methods and the evidence for each.</p></dd>
 

@@ -26,6 +26,15 @@ old value ([\#111](https://github.com/JUhalt/contentvalidR/issues/111)).
 
 ### New
 
+- `proportion_ci = "jeffreys"` (`ci` in
+  [`cvi()`](https://juhalt.github.io/contentvalidR/reference/cvi.md) and
+  [`compute_psa()`](https://juhalt.github.io/contentvalidR/reference/compute_psa.md))
+  gives the Jeffreys interval for I-CVI and Psa, which Brown et
+  al. (2001) recommend with the Wilson interval for samples of 40 or
+  fewer. It is Bayesian and never the default. The printout names its
+  prior, Beta(0.5, 0.5), and says how far the limits would move under a
+  uniform prior. No decision changes
+  ([\#127](https://github.com/JUhalt/contentvalidR/issues/127)).
 - [`cvr()`](https://juhalt.github.io/contentvalidR/reference/cvr.md) and
   `expert_validity(mode = "essentiality")` gain `posterior`, off by
   default. It adds the posterior probability that more than half of

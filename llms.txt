@@ -430,6 +430,9 @@ Works cited in this README, the help pages, and the vignettes.
   *Measurement and Evaluation in Counseling and Development, 52*(1),
   69–73. <https://doi.org/10.1080/07481756.2017.1308227>
 - Brennan, R. L. (2001). *Generalizability theory*. Springer.
+- Brown, L. D., Cai, T. T., & DasGupta, A. (2001). Interval estimation
+  for a binomial proportion. *Statistical Science, 16*(2), 101–133.
+  <https://doi.org/10.1214/ss/1009213286>
   <https://doi.org/10.1007/978-1-4757-3456-0>
 - Chaffin, W. W., & Talley, W. K. (1980). Individual stability in Delphi
   studies. *Technological Forecasting and Social Change, 16*(1), 67–73.

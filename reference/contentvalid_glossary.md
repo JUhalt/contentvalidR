@@ -81,7 +81,9 @@ contentvalid_glossary()
 #>   psa_low/psa_high -- Interval for Psa. Lower and upper limits of an interval
 #>       around Psa. A wide interval means few judges sorted the item, so a
 #>       different sample of judges could plausibly give a quite different Psa.
-#>       (between 0 and 1; the method and level are named in the output)
+#>       With proportion_ci = "jeffreys" it is a Bayesian interval under the
+#>       Jeffreys prior, and the output names the prior. (between 0 and 1; the
+#>       method and level are named in the output)
 #>   Decisions
 #>     Retain -- met the exact target-assignment criterion.
 #>     Review -- did not meet the exact target-assignment criterion; the
@@ -122,8 +124,10 @@ contentvalid_glossary()
 #>   I_CVI_low/I_CVI_high -- Interval for I-CVI. Lower and upper limits of an
 #>       interval around I-CVI. Expert panels are usually small, so these
 #>       intervals are often wide: a single I-CVI value can look more settled
-#>       than the number of experts behind it supports. (between 0 and 1; the
-#>       method and level are named in the output)
+#>       than the number of experts behind it supports. With proportion_ci =
+#>       "jeffreys" it is a Bayesian interval under the Jeffreys prior, and the
+#>       output names the prior. (between 0 and 1; the method and level are named
+#>       in the output)
 #>   kappa_mod -- Modified kappa. I-CVI adjusted for the chance that experts
 #>       would have agreed even if rating at random. With small panels, chance
 #>       agreement is substantial, which is why the raw I-CVI alone can overstate
@@ -342,7 +346,9 @@ contentvalid_glossary("item-sort")
 #>   psa_low/psa_high -- Interval for Psa. Lower and upper limits of an interval
 #>       around Psa. A wide interval means few judges sorted the item, so a
 #>       different sample of judges could plausibly give a quite different Psa.
-#>       (between 0 and 1; the method and level are named in the output)
+#>       With proportion_ci = "jeffreys" it is a Bayesian interval under the
+#>       Jeffreys prior, and the output names the prior. (between 0 and 1; the
+#>       method and level are named in the output)
 #>   Decisions
 #>     Retain -- met the exact target-assignment criterion.
 #>     Review -- did not meet the exact target-assignment criterion; the

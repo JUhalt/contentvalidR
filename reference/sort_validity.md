@@ -39,7 +39,7 @@ sort_validity(
   alpha = 0.05,
   orbiting_r = NULL,
   judge_type = c("naive", "expert"),
-  proportion_ci = c("wilson", "agresti_coull", "exact", "none"),
+  proportion_ci = c("wilson", "agresti_coull", "exact", "jeffreys", "none"),
   legacy = FALSE,
   n_constructs = NULL,
   posterior = FALSE
@@ -90,9 +90,9 @@ sort_validity(
 - proportion_ci:
 
   Interval method for Psa: `"wilson"` (default), `"agresti_coull"`,
-  `"exact"`, or `"none"`. The interval is two-sided at level
-  `1 - alpha`, while the exact test is one-sided, so the interval of an
-  item that just meets the criterion can still include `p0`. The
+  `"exact"`, `"jeffreys"`, or `"none"`. The interval is two-sided at
+  level `1 - alpha`, while the exact test is one-sided, so the interval
+  of an item that just meets the criterion can still include `p0`. The
   decision comes from the test, not from the interval, and the printout
   says so when a retained item's interval includes `p0`. See `ci` in
   [`cvi()`](https://juhalt.github.io/contentvalidR/reference/cvi.md) for
