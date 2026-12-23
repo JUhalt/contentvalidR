@@ -15,7 +15,7 @@ expert_validity(
   na.rm = FALSE,
   target_col = "target_objective",
   ioc_cut = 0.7,
-  proportion_ci = c("wilson", "agresti_coull", "exact", "none"),
+  proportion_ci = c("wilson", "agresti_coull", "exact", "jeffreys", "none"),
   agreement = c("krippendorff", "ac1", "none"),
   agreement_level = c("ordinal", "nominal", "interval"),
   agreement_B = 1000,
@@ -64,7 +64,8 @@ the index to items written for more than one objective, which this
 package does not do.}
 
 \item{proportion_ci}{Interval method for I-CVI in relevance mode:
-\code{"wilson"} (default), \code{"agresti_coull"}, \code{"exact"}, or \code{"none"}. The
+\code{"wilson"} (default), \code{"agresti_coull"}, \code{"exact"}, \code{"jeffreys"}, or
+\code{"none"}. The
 interval uses the same \code{alpha} as Aiken's V. See \code{ci} in \code{\link[=cvi]{cvi()}} for the
 methods and the evidence for each.}
 

@@ -14,8 +14,8 @@
 #'   rater, assigned construct, and intended target construct.
 #' @param ci Interval method for Psa: `"wilson"` (default), the score interval
 #'   of Wilson (1927); `"agresti_coull"`, the adjusted Wald interval of Agresti
-#'   and Coull (1998); `"exact"`, the Clopper and Pearson (1934) interval; or
-#'   `"none"`. Newcombe (1998) compared seven methods and recommends score
+#'   and Coull (1998); `"exact"`, the Clopper and Pearson (1934) interval;
+#'   `"jeffreys"`, the Jeffreys interval of Brown et al. (2001); or `"none"`. Newcombe (1998) compared seven methods and recommends score
 #'   intervals over the Wald interval; the evidence for each is described
 #'   under `ci` in [cvi()].
 #' @param alpha Two-sided alpha level for the interval; `0.05` gives a 95%
@@ -52,6 +52,10 @@
 #' Evaluation in Counseling and Development, 52*(1), 69–73.
 #' \doi{10.1080/07481756.2017.1308227}
 #'
+#' Brown, L. D., Cai, T. T., & DasGupta, A. (2001). Interval estimation for a
+#' binomial proportion. *Statistical Science, 16*(2), 101–133.
+#' \doi{10.1214/ss/1009213286}
+#'
 #' Clopper, C. J., & Pearson, E. S. (1934). The use of confidence or fiducial
 #' limits illustrated in the case of the binomial. *Biometrika, 26*(4),
 #' 404–413. \doi{10.1093/biomet/26.4.404}
@@ -85,7 +89,8 @@ compute_psa <- function(assignments,
                         rater_col = "rater",
                         assigned_col = "assigned_construct",
                         target_col = "target_construct",
-                        ci = c("wilson", "agresti_coull", "exact", "none"),
+                        ci = c("wilson", "agresti_coull", "exact",
+                               "jeffreys", "none"),
                         alpha = 0.05,
                         posterior = FALSE) {
   ci <- .choose(ci)

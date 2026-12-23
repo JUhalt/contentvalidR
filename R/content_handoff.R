@@ -89,6 +89,7 @@
          wilson = "Wilson score",
          agresti_coull = "Agresti-Coull",
          exact = "Clopper-Pearson exact",
+         jeffreys = "Jeffreys",
          NA_character_)
 }
 

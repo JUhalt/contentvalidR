@@ -14,7 +14,7 @@ sort_validity(
   alpha = 0.05,
   orbiting_r = NULL,
   judge_type = c("naive", "expert"),
-  proportion_ci = c("wilson", "agresti_coull", "exact", "none"),
+  proportion_ci = c("wilson", "agresti_coull", "exact", "jeffreys", "none"),
   legacy = FALSE,
   n_constructs = NULL,
   posterior = FALSE
@@ -49,7 +49,7 @@ If omitted, the overall Colquitt et al. norms are used.}
 \code{"expert"}. Colquitt benchmark labels are not applied to expert judges.}
 
 \item{proportion_ci}{Interval method for Psa: \code{"wilson"} (default),
-\code{"agresti_coull"}, \code{"exact"}, or \code{"none"}. The interval is two-sided at
+\code{"agresti_coull"}, \code{"exact"}, \code{"jeffreys"}, or \code{"none"}. The interval is two-sided at
 level \code{1 - alpha}, while the exact test is one-sided, so the interval of
 an item that just meets the criterion can still include \code{p0}. The
 decision comes from the test, not from the interval, and the printout

@@ -10,7 +10,7 @@ compute_psa(
   rater_col = "rater",
   assigned_col = "assigned_construct",
   target_col = "target_construct",
-  ci = c("wilson", "agresti_coull", "exact", "none"),
+  ci = c("wilson", "agresti_coull", "exact", "jeffreys", "none"),
   alpha = 0.05,
   posterior = FALSE
 )
@@ -23,8 +23,8 @@ rater, assigned construct, and intended target construct.}
 
 \item{ci}{Interval method for Psa: \code{"wilson"} (default), the score interval
 of Wilson (1927); \code{"agresti_coull"}, the adjusted Wald interval of Agresti
-and Coull (1998); \code{"exact"}, the Clopper and Pearson (1934) interval; or
-\code{"none"}. Newcombe (1998) compared seven methods and recommends score
+and Coull (1998); \code{"exact"}, the Clopper and Pearson (1934) interval;
+\code{"jeffreys"}, the Jeffreys interval of Brown et al. (2001); or \code{"none"}. Newcombe (1998) compared seven methods and recommends score
 intervals over the Wald interval; the evidence for each is described
 under \code{ci} in \code{\link[=cvi]{cvi()}}.}
 
@@ -85,6 +85,10 @@ Baghestani, A. R., Ahmadi, F., Tanha, A., & Meshkat, M. (2019). Bayesian
 critical values for Lawshe's content validity ratio. \emph{Measurement and
 Evaluation in Counseling and Development, 52}(1), 69–73.
 \doi{10.1080/07481756.2017.1308227}
+
+Brown, L. D., Cai, T. T., & DasGupta, A. (2001). Interval estimation for a
+binomial proportion. \emph{Statistical Science, 16}(2), 101–133.
+\doi{10.1214/ss/1009213286}
 
 Clopper, C. J., & Pearson, E. S. (1934). The use of confidence or fiducial
 limits illustrated in the case of the binomial. \emph{Biometrika, 26}(4),

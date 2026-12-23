@@ -15,6 +15,12 @@ value ([#111](https://github.com/JUhalt/contentvalidR/issues/111)).
 
 ## New
 
+* `proportion_ci = "jeffreys"` (`ci` in `cvi()` and `compute_psa()`) gives the
+  Jeffreys interval for I-CVI and Psa, which Brown et al. (2001) recommend
+  with the Wilson interval for samples of 40 or fewer. It is Bayesian and
+  never the default. The printout names its prior, Beta(0.5, 0.5), and says how
+  far the limits would move under a uniform prior. No decision changes
+  ([#127](https://github.com/JUhalt/contentvalidR/issues/127)).
 * `cvr()` and `expert_validity(mode = "essentiality")` gain `posterior`, off
   by default. It adds the posterior probability that more than half of
   experts would call an item essential, under the Jeffreys and the uniform

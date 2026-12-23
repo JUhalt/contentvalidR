@@ -168,7 +168,7 @@
 #' @param judge_type Either `"naive"` (the Anderson-Gerbing/Colquitt design) or
 #'   `"expert"`. Colquitt benchmark labels are not applied to expert judges.
 #' @param proportion_ci Interval method for Psa: `"wilson"` (default),
-#'   `"agresti_coull"`, `"exact"`, or `"none"`. The interval is two-sided at
+#'   `"agresti_coull"`, `"exact"`, `"jeffreys"`, or `"none"`. The interval is two-sided at
 #'   level `1 - alpha`, while the exact test is one-sided, so the interval of
 #'   an item that just meets the criterion can still include `p0`. The
 #'   decision comes from the test, not from the interval, and the printout
@@ -389,7 +389,8 @@ sort_validity <- function(assignments,
                           alpha = 0.05,
                           orbiting_r = NULL,
                           judge_type = c("naive", "expert"),
-                          proportion_ci = c("wilson", "agresti_coull", "exact", "none"),
+                          proportion_ci = c("wilson", "agresti_coull", "exact",
+                                            "jeffreys", "none"),
                           legacy = FALSE,
                           n_constructs = NULL,
                           posterior = FALSE) {
@@ -693,7 +694,9 @@ print.contentvalid_sort <- function(x, digits = 2, legacy = NULL, ...) {
   cat("\n")
   .say("Judges: assignments to the target construct, out of the judges who",
        "sorted the item.")
-  if (!is.null(s$proportion_ci)) .say(.proportion_ci_note(s$proportion_ci, s$alpha))
+  if (!is.null(s$proportion_ci)) {
+    .say(.proportion_ci_note(s$proportion_ci, s$alpha, r$n_target, r$n))
+  }
   ci_note <- if (has_ci) .sort_interval_note(r, s)
   if (length(ci_note)) .say(ci_note)
   if ("posterior" %in% shown) .say(.posterior_note(r, "psa", p0 = s$p0))

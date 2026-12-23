@@ -7,7 +7,7 @@
 cvi(
   binary,
   na.rm = FALSE,
-  ci = c("wilson", "agresti_coull", "exact", "none"),
+  ci = c("wilson", "agresti_coull", "exact", "jeffreys", "none"),
   alpha = 0.05
 )
 }
@@ -31,6 +31,17 @@ interval.
 clipped so they stay between 0 and 1.
 \item \code{"exact"}: the Clopper and Pearson (1934) interval. It is conservative:
 Agresti and Coull (1998) show its coverage runs above the nominal level.
+\item \code{"jeffreys"}: the Jeffreys interval, the equal-tailed interval of the
+posterior under the Jeffreys prior, Beta(0.5, 0.5), with the lower limit
+0 when no expert agreed and the upper limit 1 when all did (Brown et
+al., 2001, Section 3.1.3). For samples of 40 or fewer, Brown et al.
+found it comparable to the Wilson interval in coverage and length and
+recommend either, so it is not stronger evidence than Wilson's. Both
+have narrow dips in coverage for true proportions very near 0 or 1,
+which Brown et al. remove with modified versions; contentvalidR gives
+the unmodified intervals they recommend. It is Bayesian and never the
+default; the printout names the prior and how far the limits would move
+under a uniform prior, Beta(1, 1).
 \item \code{"none"}: no interval is computed, and the interval columns are \code{NA}.
 }}
 
@@ -83,6 +94,10 @@ cvi(M, ci = "exact")
 Agresti, A., & Coull, B. A. (1998). Approximate is better than "exact" for
 interval estimation of binomial proportions. \emph{The American Statistician,
 52}(2), 119–126. \doi{10.1080/00031305.1998.10480550}
+
+Brown, L. D., Cai, T. T., & DasGupta, A. (2001). Interval estimation for a
+binomial proportion. \emph{Statistical Science, 16}(2), 101–133.
+\doi{10.1214/ss/1009213286}
 
 Clopper, C. J., & Pearson, E. S. (1934). The use of confidence or fiducial
 limits illustrated in the case of the binomial. \emph{Biometrika, 26}(4),
