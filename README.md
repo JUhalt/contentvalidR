@@ -14,8 +14,9 @@ only](https://img.shields.io/badge/License-GPL--3.0--only-blue.svg)](https://git
 stable](https://img.shields.io/badge/lifecycle-stable-brightgreen.svg)](https://lifecycle.r-lib.org/articles/stages.html)
 <!-- badges: end -->
 
-**Current stable release: 1.3.0.** [Installation](#installation) says
-how to get it from CRAN, R-universe, or GitHub.
+**Current stable release: 1.3.0**, on GitHub and R-universe. CRAN has
+1.0.2, because it is updated less often. [Installation](#installation)
+says how to install from each.
 
 Development plans:
 [Roadmap](https://github.com/JUhalt/contentvalidR/blob/master/ROADMAP.md)
@@ -411,8 +412,10 @@ Works cited in this README, the help pages, and the vignettes.
   *Measurement and Evaluation in Counseling and Development, 52*(1),
   69–73. <https://doi.org/10.1080/07481756.2017.1308227>
 - Brennan, R. L. (2001). *Generalizability theory*. Springer.
-- Brown, L. D., Cai, T. T., & DasGupta, A. (2001). Interval estimation for a binomial proportion. *Statistical Science, 16*(2), 101–133. https://doi.org/10.1214/ss/1009213286
   <https://doi.org/10.1007/978-1-4757-3456-0>
+- Brown, L. D., Cai, T. T., & DasGupta, A. (2001). Interval estimation
+  for a binomial proportion. *Statistical Science, 16*(2), 101–133.
+  <https://doi.org/10.1214/ss/1009213286>
 - Chaffin, W. W., & Talley, W. K. (1980). Individual stability in Delphi
   studies. *Technological Forecasting and Social Change, 16*(1), 67–73.
   <https://doi.org/10.1016/0040-1625(80)90074-8>
