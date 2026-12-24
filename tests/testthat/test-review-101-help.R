@@ -264,7 +264,7 @@ test_that("each page says which form of benchmark_set its workflow stores", {
     rating_fit <- rating_validity(rv1_ratings(), scale_min = 1,
                                   scale_max = 5, orbiting_r = keyed)
     label <- colquitt_benchmarks("psa", orbiting_r = r)$benchmark_label[1]
-    # The values are documented as they are stored: since 1.2.0 both
+    # The values are documented as they are stored: since 1.3.0 both
     # workflows store the code, and the label as `benchmark_label`.
     expect_identical(unique(sort_fit$scale_summary$benchmark_set), code)
     expect_identical(unique(rating_fit$scale_summary$benchmark_set), code)

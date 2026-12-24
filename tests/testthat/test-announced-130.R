@@ -1,4 +1,4 @@
-# Two changes announced in 1.1.0 and made in 1.2.0 (#111): `benchmark_set`
+# Two changes announced in 1.1.0 and made in 1.3.0 (#111): `benchmark_set`
 # holds the short code in both workflows, and tied competitors in an item sort
 # are joined by " / ". The label stays available as `benchmark_label`.
 

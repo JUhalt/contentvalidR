@@ -92,7 +92,7 @@ missing.}
 \item{\code{competitor}}{The other construct judges chose most often, with
 ties joined by \code{" / "}, in alphabetical order, as in
 \code{\link[=rating_validity]{rating_validity()}}; \code{NA} when no judge chose another construct.
-Before 1.2.0 ties were joined by \code{"; "}.}
+Before 1.3.0 ties were joined by \code{"; "}.}
 \item{\code{n_other_max}}{Assignments to the competitor.}
 \item{\code{psa}}{Psa, \code{n_target / n}.}
 \item{\code{psa_low}, \code{psa_high}}{The interval for Psa at level
@@ -139,7 +139,7 @@ the levels, as its short code: \code{"overall"} when \code{orbiting_r} was not
 given, and otherwise \code{"weaker"} (\emph{r} of .34 or less), \code{"moderate"}
 (above .34 to .50), or \code{"stronger"} (above .50). \code{\link[=rating_validity]{rating_validity()}},
 \code{\link[=colquitt_benchmarks]{colquitt_benchmarks()}} and \code{\link[=interpret_colquitt]{interpret_colquitt()}} use the same codes.
-Before 1.2.0 this column held the label.}
+Before 1.3.0 this column held the label.}
 \item{\code{benchmark_label}}{The label of the benchmark set, the same in
 both workflows: \code{"Overall (not correlation-normed)"},
 \code{"Weaker focal-orbiting correlation (r <= .34)"},

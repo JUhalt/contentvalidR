@@ -14,7 +14,7 @@ only](https://img.shields.io/badge/License-GPL--3.0--only-blue.svg)](https://git
 stable](https://img.shields.io/badge/lifecycle-stable-brightgreen.svg)](https://lifecycle.r-lib.org/articles/stages.html)
 <!-- badges: end -->
 
-**Current stable release: 1.1.0.** [Installation](#installation) says
+**Current stable release: 1.3.0.** [Installation](#installation) says
 how to get it from CRAN, R-universe, or GitHub.
 
 Development plans:

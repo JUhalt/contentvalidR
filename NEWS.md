@@ -1,9 +1,18 @@
-# contentvalidR (development version)
+# contentvalidR 1.3.0
+
+Released on GitHub and R-universe; CRAN keeps 1.0.2 for now. No 1.2.0 was
+released: this release makes the two changes 1.1.0 announced for it, together
+with the work planned for 1.3.0. It adds optional Bayesian summaries of
+counts, none of them a default and none changing a decision, and tables in a
+narrow console follow one written rule, shared with nomologR. The handoff to
+nomologR keeps schema version 1; its `interval_method` can now read
+"Jeffreys".
 
 ## Changes announced in 1.1.0
 
-Both were announced in 1.1.0, and each could break code that reads the old
-value ([#111](https://github.com/JUhalt/contentvalidR/issues/111)).
+Both were announced in 1.1.0 for 1.2.0. No 1.2.0 was released, so they arrive
+in this release. Each could break code that reads the old value
+([#111](https://github.com/JUhalt/contentvalidR/issues/111)).
 
 * `benchmark_set` in the `scale_summary` of `sort_validity()` holds the short
   code, `"overall"`, `"weaker"`, `"moderate"` or `"stronger"`, as it does in
