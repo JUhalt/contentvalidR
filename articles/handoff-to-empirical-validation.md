@@ -46,7 +46,7 @@ fit$results[, c("item", "N", "V", "I_CVI", "kappa_mod", "status")]
 handoff <- content_handoff(fit)
 handoff
 #> <contentvalid_handoff> Handoff to empirical validation (schema version 1)
-#> Workflow: expert-panel (relevance) | contentvalidR 1.1.0.9000 | 2026-12-23
+#> Workflow: expert-panel (relevance) | contentvalidR 1.3.0 | 2026-12-24
 #> Items carried forward: 3 of 5
 #> Carried when status is: Supported
 #> Constructs: none in this design; the panel rated one item set.

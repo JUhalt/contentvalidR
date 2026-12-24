@@ -1,6 +1,6 @@
 # contentvalidR
 
-**Current stable release: 1.1.0.** [Installation](#installation) says
+**Current stable release: 1.3.0.** [Installation](#installation) says
 how to get it from CRAN, R-universe, or GitHub.
 
 Development plans:

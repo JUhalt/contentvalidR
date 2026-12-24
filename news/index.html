@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">contentvalidR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.3.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -54,17 +54,18 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="development version" id="contentvalidr-development-version">contentvalidR (development version)<a class="anchor" aria-label="anchor" href="#contentvalidr-development-version"></a></h2>
+<h2 class="pkg-version" data-toc-text="1.3.0" id="contentvalidr-130">contentvalidR 1.3.0<a class="anchor" aria-label="anchor" href="#contentvalidr-130"></a></h2>
+<p>Released on GitHub and R-universe; CRAN keeps 1.0.2 for now. No 1.2.0 was released: this release makes the two changes 1.1.0 announced for it, together with the work planned for 1.3.0. It adds optional Bayesian summaries of counts, none of them a default and none changing a decision, and tables in a narrow console follow one written rule, shared with nomologR. The handoff to nomologR keeps schema version 1; its <code>interval_method</code> can now read “Jeffreys”.</p>
 <div class="section level3">
-<h3 id="changes-announced-in-development-version">Changes announced in 1.1.0<a class="anchor" aria-label="anchor" href="#changes-announced-in-development-version"></a></h3>
-<p>Both were announced in 1.1.0, and each could break code that reads the old value (<a href="https://github.com/JUhalt/contentvalidR/issues/111" class="external-link">#111</a>).</p>
+<h3 id="changes-announced-in-1-3-0">Changes announced in 1.1.0<a class="anchor" aria-label="anchor" href="#changes-announced-in-1-3-0"></a></h3>
+<p>Both were announced in 1.1.0 for 1.2.0. No 1.2.0 was released, so they arrive in this release. Each could break code that reads the old value (<a href="https://github.com/JUhalt/contentvalidR/issues/111" class="external-link">#111</a>).</p>
 <ul><li>
 <code>benchmark_set</code> in the <code>scale_summary</code> of <code><a href="../reference/sort_validity.html">sort_validity()</a></code> holds the short code, <code>"overall"</code>, <code>"weaker"</code>, <code>"moderate"</code> or <code>"stronger"</code>, as it does in <code><a href="../reference/rating_validity.html">rating_validity()</a></code>. It held the label, which is now in <code>benchmark_label</code>.</li>
 <li>
 <code>competitor</code> in the results of <code><a href="../reference/sort_validity.html">sort_validity()</a></code> and <code><a href="../reference/compute_csv.html">compute_csv()</a></code> joins tied constructs with <code>" / "</code>, in alphabetical order, as <code><a href="../reference/rating_validity.html">rating_validity()</a></code>, <code><a href="../reference/htd.html">htd()</a></code> and <code><a href="../reference/anova_content.html">anova_content()</a></code> do. It joined them with <code>"; "</code>. Code that splits the value should split on <code>" / "</code>.</li>
 </ul></div>
 <div class="section level3">
-<h3 id="new-development-version">New<a class="anchor" aria-label="anchor" href="#new-development-version"></a></h3>
+<h3 id="new-1-3-0">New<a class="anchor" aria-label="anchor" href="#new-1-3-0"></a></h3>
 <ul><li>
 <code>proportion_ci = "jeffreys"</code> (<code>ci</code> in <code><a href="../reference/cvi.html">cvi()</a></code> and <code><a href="../reference/compute_psa.html">compute_psa()</a></code>) gives the Jeffreys interval for I-CVI and Psa, which Brown et al. (2001) recommend with the Wilson interval for samples of 40 or fewer. It is Bayesian and never the default. The printout names its prior, Beta(0.5, 0.5), and says how far the limits would move under a uniform prior. No decision changes (<a href="https://github.com/JUhalt/contentvalidR/issues/127" class="external-link">#127</a>).</li>
 <li>
@@ -73,7 +74,7 @@
 <code><a href="../reference/sort_validity.html">sort_validity()</a></code> and <code><a href="../reference/compute_psa.html">compute_psa()</a></code> gain the same <code>posterior</code> option: the probability that more than half of judges would assign an item to its target construct. It is a contentvalidR extension of the same model, and the output and the help label it as one. It is always for .5, the default <code>p0</code> of the exact test, and decides nothing (<a href="https://github.com/JUhalt/contentvalidR/issues/127" class="external-link">#127</a>).</li>
 </ul></div>
 <div class="section level3">
-<h3 id="tables-in-a-narrow-console-development-version">Tables in a narrow console<a class="anchor" aria-label="anchor" href="#tables-in-a-narrow-console-development-version"></a></h3>
+<h3 id="tables-in-a-narrow-console-1-3-0">Tables in a narrow console<a class="anchor" aria-label="anchor" href="#tables-in-a-narrow-console-1-3-0"></a></h3>
 <p>contentvalidR and nomologR now follow one written rule for a table wider than the console (<a href="https://github.com/JUhalt/contentvalidR/issues/111" class="external-link">#111</a>). It changes only what a narrow console shows; no value or decision changes.</p>
 <ul><li>A table never leaves out its decision or what the decision is read from: its test, or its count and the criterion the count is compared with. A table that makes no decision keeps the statistic it reports. These tables changed:
 <ul><li>
@@ -89,7 +90,7 @@
 <li>The items whose status changes when one judge is removed print as sentences when their table would not fit the console. Before, a narrow console printed the table without the judges’ names.</li>
 </ul></div>
 <div class="section level3">
-<h3 id="bug-fixes-development-version">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-development-version"></a></h3>
+<h3 id="bug-fixes-1-3-0">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-1-3-0"></a></h3>
 <p>Four faults in the tables printed in a narrow console, found by the nomologR maintainers (<a href="https://github.com/JUhalt/contentvalidR/issues/111" class="external-link">#111</a>).</p>
 <ul><li>When shortened item names would not fit the console, or would read alike, a table shortened them anyway and said “Long names are shortened in the middle to fit”. The names are now shortened only when the table then fits, and the line is printed only then.</li>
 <li>Names in Chinese, Japanese or Korean were not shortened, because each character was counted as one column. Names are now measured in console columns.</li>

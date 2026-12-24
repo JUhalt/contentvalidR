@@ -165,7 +165,7 @@ user-facing interpretation; see
   The other construct judges chose most often, with ties joined by
   `" / "`, in alphabetical order, as in
   [`rating_validity()`](https://juhalt.github.io/contentvalidR/reference/rating_validity.md);
-  `NA` when no judge chose another construct. Before 1.2.0 ties were
+  `NA` when no judge chose another construct. Before 1.3.0 ties were
   joined by `"; "`.
 
 - `n_other_max`:
@@ -268,7 +268,7 @@ construct:
   [`colquitt_benchmarks()`](https://juhalt.github.io/contentvalidR/reference/colquitt_benchmarks.md)
   and
   [`interpret_colquitt()`](https://juhalt.github.io/contentvalidR/reference/interpret_colquitt.md)
-  use the same codes. Before 1.2.0 this column held the label.
+  use the same codes. Before 1.3.0 this column held the label.
 
 - `benchmark_label`:
 

@@ -41,7 +41,7 @@ A data.frame with one row per item and columns `item`, `target`,
 `n_total`, `n`, `n_missing`, `n_target`, `competitor`, `n_other_max`,
 and `csv`. Tied competitors are joined by `" / "`, as in
 [`htd()`](https://juhalt.github.io/contentvalidR/reference/htd.md);
-before 1.2.0 they were joined by `"; "`. It prints as a formatted table
+before 1.3.0 they were joined by `"; "`. It prints as a formatted table
 in APA style; the values themselves are unrounded, and
 [`as.data.frame()`](https://rdrr.io/r/base/as.data.frame.html) returns
 the plain data frame.

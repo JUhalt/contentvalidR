@@ -1409,17 +1409,27 @@ for the joint 1.0
 ([nomologR#53](https://github.com/JUhalt/nomologR/issues/53)).
 
 Add `benchmark_label` to the `scale_summary` of both workflows, and
-announce the two changes below
+announce the two changes made in 1.3.0
 ([\#111](https://github.com/JUhalt/contentvalidR/issues/111)).
 
 Release 1.1.0 once CRAN has decided on 1.0.2 (it accepted 1.0.2 on
 2026-12-21).
 
-## v1.2.0 - The announced changes
+## v1.3.0 - The announced changes and optional Bayesian summaries
 
-**Status:** In progress; the maintainer decides when to release it
-**Version:** `1.2.0` **Milestone:**
-[v1.2.0](https://github.com/JUhalt/contentvalidR/milestone/12)
+**Status:** Released (1.3.0 on 2026-12-24, on GitHub and R-universe)
+**Version:** `1.3.0` **Milestone:**
+[v1.3.0](https://github.com/JUhalt/contentvalidR/milestone/11) **CRAN:**
+keeps 1.0.2. The next CRAN update is planned for 1.3.0 or a later
+version, about a month after this release, depending on what changes in
+that time (maintainer, 2026-12-24).
+
+No 1.2.0 was released. The changes planned for it and the work planned
+for 1.3.0 were finished together, and the maintainer chose on 2026-12-24
+to release them as 1.3.0, to match the milestones and this roadmap. The
+v1.2.0 milestone was folded into v1.3.0.
+
+### The changes announced in 1.1.0, and tables in a narrow console
 
 `benchmark_set` holds the short code in
 [`sort_validity()`](https://juhalt.github.io/contentvalidR/reference/sort_validity.md)
@@ -1442,11 +1452,7 @@ the maintainer’s decisions (a) to (i) of 2026-12-23
 adopts it in its release after 1.0.1
 ([nomologR#198](https://github.com/JUhalt/nomologR/issues/198)).
 
-## v1.3.0 - Optional Bayesian summaries of counts
-
-**Status:** Complete on master (2026-12-23) **Version:** `1.3.0`
-**Milestone:**
-[v1.3.0](https://github.com/JUhalt/contentvalidR/milestone/11)
+### Optional Bayesian summaries of counts
 
 Closed-form summaries in base R, scoped in
 [\#127](https://github.com/JUhalt/contentvalidR/issues/127) after a
@@ -1542,8 +1548,12 @@ offered.
 
 **Which columns a narrow console drops first**
 ([\#111](https://github.com/JUhalt/contentvalidR/issues/111)): one
-written order, agreed with nomologR, which shares the style of the table
-printer. The other two items of \#111 are under v1.1.0 and v1.2.0.
+written rule, shared with nomologR, which shares the style of the table
+printer. Settled on 2026-12-23 and released in 1.3.0
+([\#137](https://github.com/JUhalt/contentvalidR/pull/137)); nomologR
+adopts it in
+[nomologR#198](https://github.com/JUhalt/nomologR/issues/198). The other
+two items of \#111 are under v1.1.0 and v1.3.0.
 
 Interactive teaching applications, a methodological package paper, and
 research on whether guided output improves applied decisions. These are
