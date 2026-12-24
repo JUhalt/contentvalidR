@@ -1,5 +1,12 @@
 # Changelog
 
+## contentvalidR (development version)
+
+- The list of references in the README gave the DOI of Brennan (2001) to
+  Brown et al. (2001), the entry added in 1.3.0, and left Brennan
+  without one. Each now has its own. The README also says which version
+  CRAN has.
+
 ## contentvalidR 1.3.0
 
 Released on GitHub and R-universe; CRAN keeps 1.0.2 for now. No 1.2.0

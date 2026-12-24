@@ -450,7 +450,7 @@ a fitted workflow:
 ``` r
 
 packageVersion("contentvalidR")
-#> [1] '1.3.0'
+#> [1] '1.3.0.9000'
 sort_fit$settings
 #> $method
 #> [1] "Anderson-Gerbing Psa/Csv with Howard-Melloy exact inference"

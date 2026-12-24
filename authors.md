@@ -7,16 +7,16 @@
 ## Citation
 
 Source:
-[`inst/CITATION`](https://github.com/JUhalt/contentvalidR/blob/v1.3.0/inst/CITATION)
+[`inst/CITATION`](https://github.com/JUhalt/contentvalidR/blob/master/inst/CITATION)
 
 Uhalt, J. (2026). contentvalidR: Tools for substantive and content
-validity pretesting (R package version 1.3.0) \[Computer software\].
-https://github.com/JUhalt/contentvalidR
+validity pretesting (R package version 1.3.0.9000) \[Computer
+software\]. https://github.com/JUhalt/contentvalidR
 
     @Manual{,
       title = {{contentvalidR}: Tools for substantive and content validity pretesting},
       author = {Joshua Uhalt},
       year = {2026},
-      note = {R package version 1.3.0},
+      note = {R package version 1.3.0.9000},
       url = {https://github.com/JUhalt/contentvalidR},
     }
