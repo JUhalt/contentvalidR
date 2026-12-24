@@ -134,8 +134,9 @@ use instead. An argument warns when it is passed; a returned field cannot
 warn when it is read, so its documentation carries the notice instead.
 \item The notice stands for \strong{at least one minor release}, so code has a
 version in which it both runs and tells you what to change.
-\item The removal or change follows in a later minor release: what 1.1.0
-announces, 1.2.0 may change. This holds for all three tiers.
+\item The removal or change follows in a later minor release. The two changes
+1.1.0 announced were made in 1.3.0, the next minor release, since no
+1.2.0 was released. This holds for all three tiers.
 \item \code{NEWS.md} records both the notice and the change, with the replacement.
 }
 

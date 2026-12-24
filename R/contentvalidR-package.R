@@ -120,8 +120,9 @@
 #'    warn when it is read, so its documentation carries the notice instead.
 #' 2. The notice stands for **at least one minor release**, so code has a
 #'    version in which it both runs and tells you what to change.
-#' 3. The removal or change follows in a later minor release: what 1.1.0
-#'    announces, 1.2.0 may change. This holds for all three tiers.
+#' 3. The removal or change follows in a later minor release. The two changes
+#'    1.1.0 announced were made in 1.3.0, the next minor release, since no
+#'    1.2.0 was released. This holds for all three tiers.
 #' 4. `NEWS.md` records both the notice and the change, with the replacement.
 #'
 #' Version 1.0 asked Tiers 1 and 2 to wait for a major release instead. From

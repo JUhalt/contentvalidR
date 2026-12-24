@@ -208,7 +208,7 @@
 #'     \item{`competitor`}{The other construct judges chose most often, with
 #'       ties joined by `" / "`, in alphabetical order, as in
 #'       [rating_validity()]; `NA` when no judge chose another construct.
-#'       Before 1.2.0 ties were joined by `"; "`.}
+#'       Before 1.3.0 ties were joined by `"; "`.}
 #'     \item{`n_other_max`}{Assignments to the competitor.}
 #'     \item{`psa`}{Psa, `n_target / n`.}
 #'     \item{`psa_low`, `psa_high`}{The interval for Psa at level
@@ -256,7 +256,7 @@
 #'       given, and otherwise `"weaker"` (*r* of .34 or less), `"moderate"`
 #'       (above .34 to .50), or `"stronger"` (above .50). [rating_validity()],
 #'       [colquitt_benchmarks()] and [interpret_colquitt()] use the same codes.
-#'       Before 1.2.0 this column held the label.}
+#'       Before 1.3.0 this column held the label.}
 #'     \item{`benchmark_label`}{The label of the benchmark set, the same in
 #'       both workflows: `"Overall (not correlation-normed)"`,
 #'       `"Weaker focal-orbiting correlation (r <= .34)"`,
